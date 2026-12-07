@@ -2185,6 +2185,517 @@ body textarea:focus {
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"LodgingBusiness","name":"Jumeirah Palms & Resort","url":"https://jumeirahpalms.co.ke","telephone":"+254 713 299 299","email":"jumeirahpalmsreservation@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Mount Kenya Road, near Reef Hotel","postalCode":"00100","addressLocality":"Nyali, Mombasa","addressCountry":"KE"}}
   </script>
+
+<style id="jp-navigation-login-review-refinement">
+/* A single access menu: visible on desktop and mobile. */
+.jp-login-menu { position:relative; flex:0 0 auto; z-index:90; }
+.jp-login-menu > summary { list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:9px; min-height:42px; padding:0 15px; border:1px solid rgba(255,255,255,.45); border-radius:999px; color:#fff; background:rgba(255,255,255,.09); font-size:.69rem; font-weight:700; letter-spacing:.13em; text-transform:uppercase; transition:background .25s,border-color .25s,transform .25s; }
+.jp-login-menu > summary::-webkit-details-marker { display:none; }
+.jp-login-menu > summary:hover,.jp-login-menu[open] > summary { background:rgba(168,187,193,.22); border-color:rgba(255,255,255,.72); transform:translateY(-1px); }
+.jp-login-menu > summary > .icon:last-child { width:13px; height:13px; transition:transform .25s; }
+.jp-login-menu[open] > summary > .icon:last-child { transform:rotate(180deg); }
+.jp-login-mark { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; background:rgba(168,187,193,.25); }
+.jp-login-mark .icon { width:13px; height:13px; }
+.header.solid .jp-login-menu > summary { color:#17394B; border-color:rgba(39,76,96,.24); background:rgba(255,255,255,.55); }
+.header.solid .jp-login-menu > summary:hover,.header.solid .jp-login-menu[open] > summary { background:rgba(168,187,193,.25); border-color:rgba(39,76,96,.36); }
+.jp-login-popover { position:absolute; top:calc(100% + 12px); right:0; width:min(310px,calc(100vw - 28px)); padding:15px; border:1px solid rgba(255,255,255,.54); border-radius:20px; background:rgba(248,247,242,.94); color:#17394B; box-shadow:0 22px 65px rgba(5,28,40,.25); backdrop-filter:blur(24px) saturate(155%); -webkit-backdrop-filter:blur(24px) saturate(155%); animation:jpLoginDrop .22s ease-out both; }
+@keyframes jpLoginDrop { from { opacity:0; transform:translateY(-7px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
+.jp-login-eyebrow { margin:3px 8px 8px; color:rgba(23,57,75,.52); font-size:.58rem; font-weight:700; letter-spacing:.19em; }
+.jp-login-option { display:flex; align-items:center; gap:11px; min-height:57px; padding:8px; border-bottom:1px solid rgba(39,76,96,.1); border-radius:11px; color:#17394B; transition:background .2s,transform .2s; }
+.jp-login-option:last-of-type { border-bottom:0; }
+.jp-login-option:hover { background:rgba(168,187,193,.19); transform:translateX(3px); }
+.jp-login-option > span:nth-child(2) { display:grid; gap:3px; flex:1; }
+.jp-login-option b { font-size:.77rem; letter-spacing:.02em; }
+.jp-login-option small { color:rgba(23,57,75,.62); font-size:.65rem; }
+.jp-login-option > .icon:last-child { width:15px; height:15px; color:#79583F; }
+.jp-login-option-icon { width:34px; height:34px; display:grid; place-items:center; border-radius:12px; color:#274C60; background:linear-gradient(145deg,rgba(168,187,193,.35),rgba(233,229,220,.8)); }
+.jp-login-option-icon .icon { width:17px; height:17px; }
+.jp-login-note { margin:10px 7px 2px; padding-top:10px; border-top:1px solid rgba(39,76,96,.12); color:rgba(23,57,75,.58); font-size:.59rem; line-height:1.5; }
+@media(max-width:680px) {
+  .jp-login-menu > summary { min-height:38px; padding:0 11px; gap:6px; font-size:.61rem; letter-spacing:.09em; }
+  .jp-login-mark { width:19px; height:19px; }
+  .jp-login-popover { right:-49px; }
+}
+
+/* Review ticker at the first screen: score only comes from approved, real reviews. */
+.jp-home-review { position:absolute; z-index:8; top:82px; left:clamp(14px,4.5vw,64px); right:clamp(14px,4.5vw,64px); min-height:67px; display:grid; grid-template-columns:165px minmax(0,1fr) 126px; align-items:center; overflow:hidden; border:1px solid rgba(255,255,255,.25); border-radius:18px; background:linear-gradient(105deg,rgba(10,35,48,.73),rgba(23,57,75,.5) 56%,rgba(121,88,63,.28)); color:#FDFCF8; box-shadow:0 12px 40px rgba(5,25,35,.13); backdrop-filter:blur(16px) saturate(140%); -webkit-backdrop-filter:blur(16px) saturate(140%); }
+.jp-home-review-score { display:grid; grid-template-columns:auto 1fr; align-items:center; column-gap:8px; padding:9px 13px 9px 17px; border-right:1px solid rgba(255,255,255,.2); }
+.jp-home-review-label { grid-column:1/-1; color:rgba(253,252,248,.72); font-size:.54rem; font-weight:700; letter-spacing:.19em; }
+.jp-home-review-score strong { color:#F2D9A0; font-family:var(--font-serif); font-size:1.58rem; font-weight:500; line-height:1.1; }
+.jp-home-review-score strong small { color:rgba(253,252,248,.7); font-family:var(--font-sans); font-size:.57rem; }
+.jp-home-review-stars { color:#E9C983; font-size:.72rem; letter-spacing:.11em; white-space:nowrap; }
+.jp-home-review-count { grid-column:1/-1; color:rgba(253,252,248,.66); font-size:.56rem; margin-top:2px; }
+.jp-home-review-marquee { min-width:0; overflow:hidden; mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); }
+.jp-home-review-track { width:max-content; display:flex; align-items:center; gap:24px; padding:0 18px; animation:jpReviewTravel 34s linear infinite; }
+.jp-home-review-track span { color:rgba(253,252,248,.88); font-size:.62rem; font-weight:600; letter-spacing:.12em; white-space:nowrap; text-transform:uppercase; }
+.jp-home-review-track i { color:#D6B77B; font-style:normal; font-size:.68rem; }
+.jp-home-review:hover .jp-home-review-track { animation-play-state:paused; }
+@keyframes jpReviewTravel { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+.jp-home-review-link { display:flex; align-items:center; justify-content:center; gap:6px; align-self:stretch; border-left:1px solid rgba(255,255,255,.2); color:#F4E6C7; font-size:.57rem; font-weight:700; letter-spacing:.12em; white-space:nowrap; }
+.jp-home-review-link .icon { width:13px; height:13px; }
+@media(max-width:680px) {
+  .jp-home-review { top:77px; left:12px; right:12px; min-height:62px; grid-template-columns:117px minmax(0,1fr) 0; border-radius:14px; }
+  .jp-home-review-score { padding:7px 8px 7px 11px; column-gap:5px; }
+  .jp-home-review-score strong { font-size:1.32rem; }
+  .jp-home-review-label { font-size:.48rem; }
+  .jp-home-review-stars { font-size:.58rem; letter-spacing:.04em; }
+  .jp-home-review-count { font-size:.49rem; }
+  .jp-home-review-track { gap:15px; padding:0 11px; animation-duration:28s; }
+  .jp-home-review-track span { font-size:.53rem; }
+  .jp-home-review-link { display:none; }
+  .jp-hero .hero-inner { padding-top:164px; }
+}
+@media(max-width:360px) {
+  .jp-home-review { grid-template-columns:105px minmax(0,1fr) 0; }
+  .jp-home-review-score { padding-left:8px; }
+  .jp-home-review-score strong { font-size:1.18rem; }
+  .jp-home-review-stars { font-size:.53rem; }
+  .jp-hero .hero-inner { padding-top:158px; }
+}
+
+/* Guest navigation: a centered, rounded glass dock instead of a full-width footer strip. */
+.bottom-nav { left:50% !important; right:auto !important; bottom:calc(12px + env(safe-area-inset-bottom)) !important; width:min(560px,calc(100vw - 24px)) !important; transform:translateX(-50%); padding:7px !important; border:1px solid rgba(255,255,255,.58) !important; border-radius:26px !important; background:rgba(249,248,243,.78) !important; box-shadow:0 15px 48px rgba(12,35,47,.2),inset 0 1px rgba(255,255,255,.7) !important; backdrop-filter:blur(24px) saturate(165%) !important; -webkit-backdrop-filter:blur(24px) saturate(165%) !important; }
+.bottom-nav ul { display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; max-width:none !important; }
+.bottom-nav li { min-width:0; }
+.bottom-nav a { min-height:52px; display:flex !important; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:5px 3px !important; border-radius:18px; color:rgba(23,57,75,.74) !important; font-size:.58rem !important; font-weight:700; letter-spacing:.04em; transition:background .22s,color .22s,transform .22s; }
+.bottom-nav a .icon { width:18px; height:18px; }
+.bottom-nav a[aria-current="page"] { color:#FDFCF8 !important; background:linear-gradient(135deg,#17394B,#315C6D) !important; box-shadow:0 5px 16px rgba(23,57,75,.22); }
+.bottom-nav a:active { transform:scale(.94); }
+body:not(.staff-mode) { padding-bottom:calc(88px + env(safe-area-inset-bottom)); }
+
+/* Staff portal: dock the existing role-filtered section navigation at the bottom on phones. */
+@media(max-width:1023px) {
+  .s-shell { display:block !important; padding:0 14px calc(112px + env(safe-area-inset-bottom)) !important; }
+  .s-side { position:fixed !important; top:auto !important; bottom:calc(12px + env(safe-area-inset-bottom)) !important; left:10px !important; right:10px !important; z-index:80 !important; display:flex !important; flex-direction:row !important; align-items:center; gap:5px !important; width:auto !important; margin:0 !important; padding:7px !important; overflow-x:auto !important; overflow-y:hidden !important; border:1px solid rgba(255,255,255,.64) !important; border-radius:25px !important; background:rgba(249,248,243,.82) !important; box-shadow:0 15px 48px rgba(12,35,47,.23),inset 0 1px rgba(255,255,255,.74) !important; backdrop-filter:blur(24px) saturate(165%) !important; -webkit-backdrop-filter:blur(24px) saturate(165%) !important; scrollbar-width:none; }
+  .s-side::-webkit-scrollbar { display:none; }
+  .s-side button { flex:0 0 auto; min-width:67px; min-height:55px; display:flex !important; flex-direction:column !important; justify-content:center; align-items:center; gap:4px !important; padding:5px 8px !important; border-radius:17px !important; background:transparent; color:rgba(23,57,75,.76) !important; font-size:.58rem !important; line-height:1.1; text-align:center !important; }
+  .s-side button[aria-current="page"] { color:#fff !important; background:linear-gradient(135deg,#17394B,#315C6D) !important; box-shadow:0 5px 16px rgba(23,57,75,.2) !important; }
+  .s-side button[aria-current="page"] .icon { color:#E9C983 !important; }
+  .s-side button .icon { width:18px !important; height:18px !important; }
+  .s-side button em { position:absolute; margin:0 0 0 28px; font-size:.48rem; padding:1px 5px; }
+  .s-side hr { display:none !important; }
+  .s-main { padding-top:12px !important; }
+  .s-top { position:sticky; top:0; backdrop-filter:blur(18px); }
+  .s-top-in { padding:12px 16px !important; }
+  .s-body { padding-bottom:20px !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .jp-home-review-track { animation:none !important; }
+  .jp-login-popover { animation:none !important; }
+}
+</style>
+
+
+<style id="jp-pinterest-information-upgrade">
+/* Circular navigation is now the primary menu on phones, tablets and desktop. */
+.nav-links { display:none !important; }
+.drawer { display:none !important; }
+.menu-btn { display:inline-flex !important; width:44px; height:44px; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.48); border-radius:50%; background:rgba(255,255,255,.10); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:0 8px 26px rgba(7,28,39,.15); }
+.header.solid .menu-btn { border-color:rgba(39,76,96,.22); background:rgba(255,255,255,.64); }
+@media (min-width:1360px) { .menu-btn { display:inline-flex !important; } .nav-links { display:none !important; } }
+.radial-menu { display:none !important; }
+.radial-menu.open {
+  display:flex !important; position:fixed; inset:0; z-index:49; overflow:hidden; isolation:isolate; color:#FDFCF8;
+  background:radial-gradient(ellipse at 50% 45%,rgba(168,187,193,.25),transparent 36%),radial-gradient(ellipse at 8% 92%,rgba(121,88,63,.5),transparent 38%),radial-gradient(ellipse at 92% 10%,rgba(77,145,164,.22),transparent 35%),linear-gradient(135deg,#102E3D 0%,#17394B 38%,#274C60 72%,#493B32 120%);
+  animation:jpMenuVeil .42s ease both;
+}
+.radial-backdrop { position:absolute; inset:0; pointer-events:auto; background-image:radial-gradient(rgba(253,252,248,.12) .7px,transparent .7px); background-size:19px 19px; opacity:.22; }
+.radial-content { position:relative; z-index:1; width:100%; height:100%; min-height:100svh; max-width:1500px; margin:0 auto; padding:calc(112px + env(safe-area-inset-top)) 20px calc(92px + env(safe-area-inset-bottom)); }
+.radial-heading { position:absolute; top:clamp(92px,11vh,132px); left:16px; right:16px; text-align:center; }
+.radial-heading > span { display:block; color:#D9C7AB; font-size:.62rem; font-weight:750; letter-spacing:.28em; }
+.radial-heading h2 { margin-top:10px; color:#FDFCF8; font-family:var(--font-serif); font-size:clamp(1.65rem,3.6vw,2.55rem); font-weight:500; line-height:1.05; }
+.radial-heading p { margin-top:8px; color:rgba(253,252,248,.68); font-size:.74rem; letter-spacing:.06em; }
+.radial-wheel { position:absolute; left:50%; top:53%; width:min(88vw,760px); height:min(72vh,700px); transform:translate(-50%,-50%); }
+.radial-orbit { position:absolute; left:50%; top:50%; pointer-events:none; border-radius:50%; transform:translate(-50%,-50%); }
+.radial-orbit-outer { width:min(68vw,560px); height:min(68vw,560px); border:1px solid rgba(233,229,220,.28); box-shadow:0 0 0 12px rgba(233,229,220,.025),0 0 70px rgba(168,187,193,.13),inset 0 0 48px rgba(168,187,193,.04); }
+.radial-orbit-inner { width:min(34vw,300px); height:min(34vw,300px); border:1px dashed rgba(233,229,220,.20); transform:translate(-50%,-50%) rotate(-18deg) scaleX(1.16); }
+.radial-track { position:absolute; inset:0; transform-origin:50% 50%; }
+.radial-menu.open .radial-track { animation:jpOrbitLaunch 1.25s cubic-bezier(.16,.82,.18,1) both; }
+.radial-item {
+  --rx:clamp(145px,22vw,272px); --ry:clamp(145px,22vh,236px); --dx:clamp(100px,15vw,190px); --dy:clamp(86px,15vh,160px);
+  position:absolute; left:calc(50% + var(--x,0px)); top:calc(50% + var(--y,0px)); z-index:2; display:block; width:58px; height:58px;
+  transform:translate(-50%,-50%); color:#FDFCF8; text-align:center; -webkit-tap-highlight-color:transparent;
+  animation:jpRadialPop .64s cubic-bezier(.2,.8,.2,1) both; animation-delay:var(--delay,0ms);
+}
+.radial-item.pos-top { --x:0px; --y:calc(-1 * var(--ry)); --delay:30ms; }
+.radial-item.pos-top-right { --x:var(--dx); --y:calc(-1 * var(--dy)); --delay:80ms; }
+.radial-item.pos-right { --x:var(--rx); --y:0px; --delay:130ms; }
+.radial-item.pos-bottom-right { --x:var(--dx); --y:var(--dy); --delay:180ms; }
+.radial-item.pos-bottom { --x:0px; --y:var(--ry); --delay:230ms; }
+.radial-item.pos-bottom-left { --x:calc(-1 * var(--dx)); --y:var(--dy); --delay:280ms; }
+.radial-item.pos-left { --x:calc(-1 * var(--rx)); --y:0px; --delay:330ms; }
+.radial-item.pos-top-left { --x:calc(-1 * var(--dx)); --y:calc(-1 * var(--dy)); --delay:380ms; }
+.radial-icon { position:relative; isolation:isolate; display:flex; width:58px; height:58px; align-items:center; justify-content:center; overflow:visible; border:1px solid rgba(255,255,255,.56); border-radius:50%; background:linear-gradient(145deg,rgba(253,252,248,.25),rgba(168,187,193,.14)); color:#fff; box-shadow:0 0 20px rgba(168,187,193,.20),0 0 36px rgba(121,88,63,.13),0 14px 34px rgba(5,23,34,.32),inset 0 1px 0 rgba(255,255,255,.42); transition:transform .3s ease,background .3s ease,box-shadow .3s ease; }
+.radial-icon::before { content:""; position:absolute; z-index:-1; inset:-9px; border-radius:50%; background:conic-gradient(from 0deg,rgba(168,187,193,.96),rgba(253,252,248,.03) 23%,rgba(121,88,63,.96) 49%,rgba(80,174,184,.83) 74%,rgba(168,187,193,.96)); filter:blur(10px); opacity:.72; animation:jpTrailSpin 3.4s linear infinite; }
+.radial-icon::after { content:""; position:absolute; inset:-3px; border:1px solid rgba(221,235,235,.55); border-radius:50%; opacity:.52; transform:scale(1.05); }
+.radial-icon .icon { width:22px; height:22px; }
+.radial-item:nth-child(2n) .radial-icon::before { animation-direction:reverse; animation-duration:4.2s; }
+.radial-item:nth-child(3n) .radial-icon::before { background:conic-gradient(from 120deg,rgba(121,88,63,.95),rgba(253,252,248,.03) 25%,rgba(168,187,193,.95) 55%,rgba(67,150,172,.82) 78%,rgba(121,88,63,.95)); }
+.radial-item:hover .radial-icon,.radial-item:focus-visible .radial-icon { transform:scale(1.12); box-shadow:0 0 0 5px rgba(233,214,182,.14),0 0 42px rgba(168,187,193,.4),0 15px 38px rgba(5,23,34,.38); }
+.radial-item[aria-current="page"] .radial-icon { border-color:#F4DEC4; background:linear-gradient(145deg,rgba(121,88,63,.92),rgba(39,76,96,.94)); box-shadow:0 0 0 5px rgba(233,214,182,.15),0 0 38px rgba(168,187,193,.38),0 12px 32px rgba(5,23,34,.38); }
+.radial-label { position:absolute; top:50%; left:calc(100% + 12px); width:clamp(105px,12vw,148px); transform:translateY(-50%); color:#fff; font-size:.66rem; font-weight:750; line-height:1.25; letter-spacing:.04em; text-align:left; text-shadow:0 3px 16px rgba(4,21,31,.95),0 0 10px rgba(168,187,193,.5); }
+.radial-item.pos-left .radial-label,.radial-item.pos-top-left .radial-label,.radial-item.pos-bottom-left .radial-label { left:auto; right:calc(100% + 12px); text-align:right; }
+.radial-item.pos-top .radial-label { top:50%; left:calc(100% + 12px); }
+.radial-item.pos-bottom .radial-label { left:auto; right:calc(100% + 12px); text-align:right; }
+.radial-hub { position:absolute; left:50%; top:50%; display:flex; width:clamp(118px,15vw,154px); height:clamp(118px,15vw,154px); flex-direction:column; align-items:center; justify-content:center; gap:5px; transform:translate(-50%,-50%); border:1px solid rgba(253,252,248,.72); border-radius:50%; background:linear-gradient(145deg,rgba(253,252,248,.97),rgba(233,229,220,.91)); color:#274C60; box-shadow:0 16px 48px rgba(12,31,42,.34),inset 0 1px 0 rgba(255,255,255,.95),0 0 0 9px rgba(253,252,248,.04); }
+.radial-hub .mark { width:42px; height:42px; color:#79583F; }
+.radial-hub b { font-family:var(--font-serif); font-size:.82rem; font-weight:600; letter-spacing:.035em; }
+.radial-hub small { color:#79583F; font-size:.47rem; font-weight:750; letter-spacing:.19em; }
+.radial-footer { position:absolute; left:clamp(18px,4vw,56px); right:clamp(18px,4vw,56px); bottom:calc(18px + env(safe-area-inset-bottom)); display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.radial-currency { display:flex; flex-direction:column; gap:5px; }
+.radial-currency > span { color:rgba(253,252,248,.7); font-size:.58rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
+.radial-menu .currency { border-color:rgba(253,252,248,.28); color:#FDFCF8; }
+.radial-menu .currency button { padding:8px 12px; }
+.radial-menu .currency button[aria-pressed="true"] { background:#E9E5DC; color:#274C60; }
+.radial-book .btn,.radial-book button { min-height:46px; border:1px solid rgba(253,252,248,.5); border-radius:999px; background:linear-gradient(120deg,#E9E5DC,#FDFCF8); color:#274C60; box-shadow:0 10px 28px rgba(12,31,42,.24); font-size:.7rem; font-weight:800; letter-spacing:.08em; }
+@media(max-width:767px) {
+  .radial-content { padding:calc(78px + env(safe-area-inset-top)) 8px calc(82px + env(safe-area-inset-bottom)); }
+  .radial-heading { top:calc(79px + env(safe-area-inset-top)); }
+  .radial-heading > span { font-size:.55rem; }
+  .radial-heading h2 { font-size:clamp(1.4rem,6vw,1.85rem); }
+  .radial-heading p { font-size:.64rem; }
+  .radial-wheel { top:53%; width:100%; max-width:410px; height:min(420px,58vh); }
+  .radial-orbit-outer { width:min(78vw,320px); height:min(78vw,320px); }
+  .radial-orbit-inner { width:156px; height:156px; }
+  .radial-item { --rx:min(34vw,130px); --ry:min(16vh,118px); --dx:min(26vw,96px); --dy:min(10.5vh,78px); width:46px; height:46px; }
+  .radial-icon { width:46px; height:46px; }
+  .radial-icon .icon { width:19px; height:19px; }
+  .radial-label { width:98px; font-size:.55rem; left:calc(100% + 7px); }
+  .radial-item.pos-left .radial-label,.radial-item.pos-top-left .radial-label,.radial-item.pos-bottom-left .radial-label { right:calc(100% + 7px); }
+  .radial-hub { width:96px; height:96px; }
+  .radial-hub .mark { width:31px; height:31px; }
+  .radial-hub b { font-size:.62rem; }
+  .radial-hub small { font-size:.38rem; }
+  .radial-footer { left:13px; right:13px; bottom:calc(11px + env(safe-area-inset-bottom)); }
+  .radial-currency > span { font-size:.48rem; }
+  .radial-menu .currency button { padding:7px 9px; }
+  .radial-book .btn,.radial-book button { min-height:40px; padding-inline:13px; font-size:.59rem; }
+}
+@media(max-width:380px) {
+  .radial-item { --rx:clamp(108px,33vw,122px); --ry:clamp(96px,15vh,108px); --dx:clamp(79px,24vw,88px); --dy:clamp(64px,9vh,72px); }
+  .radial-label { width:88px; font-size:.5rem; }
+  .radial-heading p { display:none; }
+  .radial-wheel { top:54%; height:55vh; }
+}
+@media(min-width:768px) and (max-height:760px) {
+  .radial-heading { top:88px; }
+  .radial-wheel { top:55%; height:67vh; }
+  .radial-footer { bottom:14px; }
+}
+@media(prefers-reduced-motion:reduce) { .radial-menu.open,.radial-menu.open .radial-track,.radial-item,.radial-icon::before { animation:none !important; transition:none !important; } }
+@keyframes jpMenuVeil { from {opacity:0;backdrop-filter:blur(0)} to {opacity:1;backdrop-filter:blur(3px)} }
+@keyframes jpOrbitLaunch { 0% { opacity:0; transform:rotate(-360deg) scale(.58); } 72% { opacity:1; transform:rotate(18deg) scale(1.03); } 100% { opacity:1; transform:rotate(0deg) scale(1); } }
+@keyframes jpRadialPop { from {opacity:0;scale:.58;} to {opacity:1;scale:1;} }
+@keyframes jpTrailSpin { to { transform:rotate(360deg); } }
+
+/* Pinterest-informed editorial discovery: image-led, asymmetric and open rather than nested cards. */
+.jp-coast-guide { position:relative; overflow:hidden; background:linear-gradient(145deg,#FDFCF8 0%,#E9E5DC 54%,rgba(168,187,193,.3) 100%); }
+.jp-coast-intro { display:grid; grid-template-columns:1fr minmax(260px,.72fr); gap:clamp(28px,7vw,110px); align-items:end; margin-bottom:44px; }
+.jp-coast-intro h2,.jp-plan-head h2,.jp-reference-head h2 { margin-top:10px; color:#17394B; font-family:var(--font-serif); font-size:clamp(2.3rem,5vw,4.6rem); font-weight:500; line-height:.98; letter-spacing:-.035em; }
+.jp-coast-intro > p,.jp-plan-head > p:last-child,.jp-reference-head > p { color:rgba(23,57,75,.72); font-size:.95rem; line-height:1.8; }
+.jp-coast-grid { display:grid; grid-template-columns:1.12fr .88fr; gap:clamp(26px,4vw,58px) clamp(24px,4vw,54px); align-items:start; }
+.jp-coast-story { min-width:0; border-bottom:1px solid rgba(39,76,96,.22); padding-bottom:22px; }
+.jp-coast-story-main { grid-row:span 2; }
+.jp-coast-image { display:block; overflow:hidden; aspect-ratio:16/10; background:#D9E0DE; }
+.jp-coast-story-main .jp-coast-image { aspect-ratio:4/5; }
+.jp-coast-image img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .9s cubic-bezier(.2,.8,.2,1),filter .7s; }
+.jp-coast-image:hover img { transform:scale(1.045); filter:saturate(1.05); }
+.jp-coast-copy { padding:17px 0 0; }
+.jp-coast-index { color:#79583F; font-size:.59rem; font-weight:800; letter-spacing:.19em; }
+.jp-coast-copy h3 { margin-top:8px; color:#17394B; font-family:var(--font-serif); font-size:clamp(1.6rem,2.5vw,2.25rem); font-weight:500; }
+.jp-coast-copy p { margin-top:8px; max-width:62ch; color:rgba(23,57,75,.72); font-size:.84rem; line-height:1.75; }
+.jp-coast-copy a { display:inline-flex; align-items:center; gap:7px; margin-top:15px; color:#79583F; font-size:.68rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+.jp-coast-copy a .icon { width:14px; height:14px; }
+.jp-coast-footnote { margin-top:24px; color:rgba(23,57,75,.55); font-size:.68rem; line-height:1.6; }
+.jp-plan-section { background:linear-gradient(115deg,#17394B 0%,#274C60 55%,#496B79 100%); color:#FDFCF8; }
+.jp-plan-head { max-width:760px; }
+.jp-plan-head .eyebrow { color:#D9C7AB; }
+.jp-plan-head h2 { color:#FDFCF8; }
+.jp-plan-head > p:last-child { margin-top:16px; color:rgba(253,252,248,.7); max-width:580px; }
+.jp-plan-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-top:46px; border-top:1px solid rgba(253,252,248,.23); border-bottom:1px solid rgba(253,252,248,.23); }
+.jp-plan-step { min-height:210px; padding:26px clamp(15px,3vw,38px) 30px 0; }
+.jp-plan-step + .jp-plan-step { border-left:1px solid rgba(253,252,248,.23); padding-left:clamp(15px,3vw,38px); }
+.jp-plan-step > span { color:#CDB58F; font-family:var(--font-serif); font-size:1.4rem; }
+.jp-plan-step h3 { margin-top:22px; color:#FDFCF8; font-family:var(--font-serif); font-size:1.55rem; font-weight:500; }
+.jp-plan-step p { margin-top:9px; max-width:38ch; color:rgba(253,252,248,.7); font-size:.78rem; line-height:1.75; }
+.jp-plan-actions { display:flex; flex-wrap:wrap; gap:12px 30px; margin-top:26px; }
+.jp-plan-actions a { display:inline-flex; align-items:center; gap:7px; color:#F4DEC4; font-size:.67rem; font-weight:800; letter-spacing:.11em; text-transform:uppercase; }
+.jp-plan-actions .icon { width:14px; height:14px; }
+.jp-brand-reference { background:linear-gradient(140deg,#F7F4ED 0%,#E9E5DC 100%); }
+.jp-reference-head { display:grid; grid-template-columns:1fr minmax(280px,.7fr); gap:40px; align-items:end; margin-bottom:32px; }
+.jp-reference-grid { display:grid; grid-template-columns:1.16fr .84fr .84fr; gap:18px; align-items:start; }
+.jp-reference-figure { min-width:0; margin:0; }
+.jp-reference-figure:nth-child(2) { margin-top:56px; }
+.jp-reference-figure:nth-child(3) { margin-top:104px; }
+.jp-reference-figure a { display:block; overflow:hidden; background:#d8d6cf; }
+.jp-reference-figure img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; transition:transform .8s ease; }
+.jp-reference-figure:nth-child(2) img { aspect-ratio:5/6; }
+.jp-reference-figure:nth-child(3) img { aspect-ratio:4/5; }
+.jp-reference-figure a:hover img { transform:scale(1.04); }
+.jp-reference-figure figcaption { padding-top:11px; color:#79583F; font-size:.63rem; font-weight:750; letter-spacing:.09em; text-transform:uppercase; }
+.jp-reference-credit { margin-top:30px; border-top:1px solid rgba(39,76,96,.18); padding-top:16px; color:rgba(23,57,75,.62); font-size:.67rem; line-height:1.7; }
+.jp-reference-credit a { color:#79583F; text-decoration:underline; text-underline-offset:3px; }
+@media(max-width:760px) {
+  .jp-coast-intro,.jp-reference-head { grid-template-columns:1fr; gap:14px; }
+  .jp-coast-grid { grid-template-columns:1fr; gap:28px; }
+  .jp-coast-story-main { grid-row:auto; }
+  .jp-coast-story-main .jp-coast-image { aspect-ratio:16/10; }
+  .jp-plan-steps { grid-template-columns:1fr; }
+  .jp-plan-step { min-height:0; padding:22px 0; }
+  .jp-plan-step + .jp-plan-step { border-left:0; border-top:1px solid rgba(253,252,248,.23); padding-left:0; }
+  .jp-plan-step h3 { margin-top:10px; }
+  .jp-reference-grid { grid-template-columns:1fr 1fr; gap:18px 12px; }
+  .jp-reference-figure:first-child { grid-column:1/-1; }
+  .jp-reference-figure:nth-child(2),.jp-reference-figure:nth-child(3) { margin-top:0; }
+  .jp-reference-figure img { aspect-ratio:4/3; }
+}
+@media(prefers-reduced-motion:reduce) { .jp-coast-image img,.jp-reference-figure img { transition:none; } }
+</style>
+
+<style id="jp-logo-skeleton-login-dock-and-holiday-ui">
+/* Branded Jumeirah image skeletons: emblem stays visible until the photo is decoded. */
+img.jp-image-loading,
+img.jp-image-error {
+  background-color: rgba(233,229,220,.96) !important;
+  background-image:
+    linear-gradient(110deg, rgba(39,76,96,.05) 12%, rgba(253,252,248,.84) 43%, rgba(168,187,193,.28) 54%, rgba(39,76,96,.05) 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23274C60' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 58V31a23 23 0 0 1 46 0v27'/%3E%3Cpath d='M32 42c.4-5 1.4-9.5 3-14'/%3E%3Cpath d='M35 28c-4-6-10-7-15-4 5-.5 9 1 12.5 4.5M35 28c4-6 10-7 15-4-5-.5-9 1-12.5 4.5M35 28c-1-6 1-11 5-14-1.5 4.5-1.8 8.5-1 12M35 28c-3-5-3-10-1-15 .5 4.5 2 8 3 11'/%3E%3Cpath d='M15 45q4.5-4 9 0t9 0 9 0 7-2M15 51q4.5-4 9 0t9 0 9 0 7-2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: -120% 0, center;
+  background-size: 220% 100%, 62px 62px;
+  animation: jpLogoSkeletonShimmer 1.55s ease-in-out infinite;
+  border-radius: inherit;
+  min-height: 54px;
+}
+img.jp-image-ready { opacity: 1; transition: opacity .6s ease; }
+img.jp-image-error { animation: none; background-position: center, center; background-size: 100% 100%, 62px 62px; opacity: .92; }
+@keyframes jpLogoSkeletonShimmer {
+  0% { background-position: -120% 0, center; }
+  100% { background-position: 220% 0, center; }
+}
+
+/* Login now lives inside the floating dock, not in the top header. */
+.jp-login-dock { position: relative; display: block; width: 100%; z-index: 95; }
+.jp-login-dock > summary {
+  list-style: none; cursor: pointer; min-height: 52px; width: 100%; padding: 5px 3px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  border: 0; border-radius: 18px; color: rgba(23,57,75,.74); background: transparent;
+  font-size: .58rem; font-weight: 750; letter-spacing: .04em; text-transform: none;
+  transition: background .22s,color .22s,transform .22s,box-shadow .22s;
+}
+.jp-login-dock > summary::-webkit-details-marker { display:none; }
+.jp-login-dock > summary .jp-login-mark { width:auto; height:auto; background:none; border-radius:0; display:flex; align-items:center; justify-content:center; }
+.jp-login-dock > summary .jp-login-mark .icon { width:18px; height:18px; }
+.jp-login-dock[open] > summary,
+.jp-login-dock > summary:hover,
+.jp-login-dock > summary:focus-visible {
+  color:#FDFCF8; background:linear-gradient(135deg,#79583F,#274C60);
+  box-shadow:0 5px 16px rgba(23,57,75,.22);
+}
+.jp-login-popover {
+  top:auto !important; bottom:calc(100% + 15px) !important; right:0 !important; left:auto !important;
+  width:min(300px,calc(100vw - 28px)) !important; transform-origin:bottom right;
+  z-index:120 !important;
+}
+.jp-login-option { min-height:54px; }
+.jp-login-option:focus-visible { outline:2px solid #79583F; outline-offset:-2px; }
+.jp-login-note { font-size:.6rem; }
+
+/* The guest dock is persistent on every screen size and has five equal states. */
+.bottom-nav {
+  display:block !important; position:fixed !important; left:50% !important; right:auto !important;
+  bottom:calc(12px + env(safe-area-inset-bottom)) !important;
+  width:min(680px,calc(100vw - 28px)) !important; transform:translateX(-50%) !important;
+  padding:7px !important; border:1px solid rgba(255,255,255,.68) !important;
+  border-radius:27px !important; background:rgba(249,248,243,.79) !important;
+  box-shadow:0 16px 50px rgba(12,35,47,.22),inset 0 1px 0 rgba(255,255,255,.8) !important;
+  backdrop-filter:blur(26px) saturate(175%) !important; -webkit-backdrop-filter:blur(26px) saturate(175%) !important;
+}
+.bottom-nav ul { display:grid !important; grid-template-columns:repeat(5,minmax(0,1fr)) !important; align-items:stretch; gap:4px; max-width:none !important; }
+.bottom-nav li { min-width:0; }
+.bottom-nav li > a { min-height:52px; padding:5px 3px !important; border-radius:18px; }
+.bottom-nav li > a span { display:block; line-height:1.1; }
+.bottom-nav li > a[aria-current="page"] { color:#FDFCF8 !important; background:linear-gradient(135deg,#17394B,#315C6D) !important; box-shadow:0 5px 16px rgba(23,57,75,.22); }
+.bottom-nav li > a:active,.jp-login-dock > summary:active { transform:scale(.94); }
+body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom)) !important; }
+.page-pad { padding-bottom:calc(110px + env(safe-area-inset-bottom)) !important; }
+.wa-fab { bottom:calc(104px + env(safe-area-inset-bottom)) !important; }
+@media (min-width:1024px) {
+  .bottom-nav { width:min(700px,calc(100vw - 56px)) !important; bottom:18px !important; }
+  .bottom-nav li > a,.jp-login-dock > summary { min-height:54px; font-size:.62rem !important; }
+  .jp-login-popover { right:0 !important; }
+  .wa-fab { bottom:calc(104px + env(safe-area-inset-bottom)) !important; }
+  body:not(.staff-mode) { padding-bottom:calc(112px + env(safe-area-inset-bottom)) !important; }
+}
+@media (max-width:380px) {
+  .bottom-nav { width:calc(100vw - 18px) !important; padding:5px !important; border-radius:23px !important; }
+  .bottom-nav li > a,.jp-login-dock > summary { min-height:48px; font-size:.52rem !important; }
+  .bottom-nav li > a .icon,.jp-login-dock .jp-login-mark .icon { width:16px !important; height:16px !important; }
+}
+
+/* Richer, colourful holiday-package section using the verified property photos. */
+.jp-holiday-section { overflow:hidden; background:linear-gradient(145deg,#E9E5DC 0%,#FDFCF8 48%,rgba(168,187,193,.5) 100%); }
+.jp-holiday-head { display:grid; grid-template-columns:1fr minmax(270px,.72fr); gap:clamp(28px,7vw,100px); align-items:end; margin-bottom:42px; }
+.jp-holiday-head h2 { margin-top:10px; color:#17394B; font-family:var(--font-serif); font-size:clamp(2.5rem,5vw,4.7rem); line-height:.96; font-weight:500; letter-spacing:-.035em; }
+.jp-holiday-head > p { color:rgba(23,57,75,.76); font-size:.9rem; line-height:1.8; }
+.jp-holiday-grid { display:grid; grid-template-columns:1.04fr .92fr 1.04fr; gap:clamp(18px,3vw,38px); align-items:start; }
+.jp-holiday-item { min-width:0; }
+.jp-holiday-item-2 { margin-top:42px; }
+.jp-holiday-item-3 { margin-top:84px; }
+.jp-holiday-image { position:relative; display:block; overflow:hidden; aspect-ratio:4/5; background:linear-gradient(135deg,#A8BBC1,#274C60 58%,#79583F); }
+.jp-holiday-image img { width:100%; height:100%; object-fit:cover; transition:transform .9s cubic-bezier(.2,.8,.2,1),filter .5s; }
+.jp-holiday-image:hover img { transform:scale(1.045); filter:saturate(1.13) contrast(1.03); }
+.jp-holiday-number { position:absolute; left:14px; top:14px; display:grid; place-items:center; width:39px; height:39px; border:1px solid rgba(255,255,255,.74); border-radius:50%; background:rgba(23,57,75,.56); color:#fff; font-family:var(--font-serif); font-size:1.05rem; backdrop-filter:blur(12px); }
+.jp-holiday-copy { padding:17px 0 0; border-bottom:1px solid rgba(39,76,96,.25); padding-bottom:20px; }
+.jp-holiday-stay { color:#79583F; font-size:.59rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
+.jp-holiday-copy h3 { margin-top:8px; color:#17394B; font-family:var(--font-serif); font-size:clamp(1.55rem,2.2vw,2.2rem); font-weight:500; }
+.jp-holiday-copy > p:not(.jp-holiday-stay) { margin-top:8px; color:rgba(23,57,75,.72); font-size:.79rem; line-height:1.7; }
+.jp-holiday-copy a { display:inline-flex; align-items:center; gap:7px; margin-top:14px; color:#79583F; font-size:.63rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+.jp-holiday-copy a .icon { width:14px; height:14px; }
+.jp-holiday-note { display:flex; align-items:flex-start; gap:18px; margin-top:36px; padding-top:18px; border-top:1px solid rgba(39,76,96,.2); }
+.jp-holiday-note span { flex:0 0 120px; color:#79583F; font-size:.58rem; font-weight:800; letter-spacing:.18em; }
+.jp-holiday-note p { color:rgba(23,57,75,.66); font-size:.7rem; line-height:1.65; }
+.jp-property-photo-grid .jp-reference-figure img { width:100%; height:100%; object-fit:cover; }
+.jp-reference-credit { max-width:1000px; }
+@media(max-width:760px) {
+  .jp-holiday-head { grid-template-columns:1fr; gap:15px; margin-bottom:28px; }
+  .jp-holiday-grid { grid-template-columns:1fr 1fr; gap:24px 15px; }
+  .jp-holiday-item-2,.jp-holiday-item-3 { margin-top:0; }
+  .jp-holiday-item-3 { grid-column:1 / -1; width:72%; margin-left:auto; }
+  .jp-holiday-image { aspect-ratio:4/4.5; }
+  .jp-holiday-note { flex-direction:column; gap:6px; }
+  .jp-holiday-note span { flex:auto; }
+}
+@media(prefers-reduced-motion:reduce) {
+  img.jp-image-loading { animation:none !important; }
+  .jp-holiday-image img { transition:none !important; }
+}
+</style>
+
+
+<style id="jp-functional-nav-chat-calendar">
+/* Six-action floating guest dock: clear tap targets, no duplicate WhatsApp bubble. */
+.bottom-nav { overflow:visible !important; }
+.bottom-nav ul { grid-template-columns:repeat(6,minmax(0,1fr)) !important; gap:4px !important; overflow:visible !important; }
+.bottom-nav li,.jp-login-nav-item,.jp-login-dock { min-width:0; overflow:visible !important; }
+.bottom-nav li > a,.jp-login-dock > summary { min-width:0; }
+.jp-wa-nav { color:#147B55 !important; }
+.jp-wa-nav .icon { color:#168A5B; }
+.jp-wa-nav:hover,.jp-wa-nav:focus-visible { background:rgba(37,211,102,.13) !important; }
+.jp-wa-nav:active { transform:scale(.94); }
+.jp-wa-nav-item { min-width:0; }
+.jp-login-popover {
+  position:absolute !important; top:auto !important; bottom:calc(100% + 14px) !important;
+  left:50% !important; right:auto !important; transform:translateX(-50%) !important;
+  transform-origin:bottom center !important; width:min(300px,calc(100vw - 28px)) !important;
+  max-height:min(68vh,440px); overflow-y:auto; z-index:150 !important;
+  animation:jpLoginRise .24s cubic-bezier(.2,.8,.2,1) both !important;
+}
+@keyframes jpLoginRise { from { opacity:0; transform:translate(-50%,10px) scale(.97); } to { opacity:1; transform:translate(-50%,0) scale(1); } }
+.jp-login-dock[open] { z-index:160 !important; }
+.jp-login-dock > summary { cursor:pointer; }
+.wa-fab { display:none !important; }
+@media(max-width:540px) {
+  .bottom-nav { width:calc(100vw - 18px) !important; padding:5px !important; }
+  .bottom-nav ul { gap:2px !important; }
+  .bottom-nav li > a,.jp-login-dock > summary { min-height:49px !important; padding-inline:1px !important; font-size:.52rem !important; letter-spacing:0 !important; }
+  .bottom-nav li > a .icon,.jp-login-dock .jp-login-mark .icon { width:17px !important; height:17px !important; }
+  .bottom-nav li > a span { white-space:nowrap; }
+  .jp-login-popover { left:auto !important; right:-2px !important; transform:none !important; transform-origin:bottom right !important; }
+  @keyframes jpLoginRise { from { opacity:0; transform:translateY(10px) scale(.97); } to { opacity:1; transform:translateY(0) scale(1); } }
+}
+
+/* Calendar-first date selectors: the visible control never shows dd/mm/yyyy. */
+.jp-date-control { position:relative; width:100%; }
+.jp-date-trigger {
+  width:100%; min-height:58px; display:flex; align-items:center; gap:13px; padding:10px 14px;
+  text-align:left; color:#17394B; border:1px solid rgba(39,76,96,.16); border-radius:15px;
+  background:linear-gradient(120deg,#FDFCF8,#E9F0F1); box-shadow:0 6px 20px rgba(17,55,73,.08);
+  transition:transform .2s,border-color .2s,box-shadow .2s,background .2s;
+}
+.jp-date-trigger:hover,.jp-date-trigger:focus-visible { outline:none; border-color:#A8BBC1; box-shadow:0 0 0 3px rgba(168,187,193,.3),0 10px 24px rgba(17,55,73,.12); transform:translateY(-1px); }
+.jp-date-trigger:active { transform:scale(.985); }
+.jp-date-trigger-icon { flex:0 0 36px; width:36px; height:36px; display:grid; place-items:center; border-radius:12px; color:#fff; background:linear-gradient(145deg,#274C60,#477A8C); box-shadow:0 5px 13px rgba(39,76,96,.22); }
+.jp-date-trigger-icon .icon { width:19px; height:19px; }
+.jp-date-trigger-copy { display:grid; gap:3px; flex:1; min-width:0; }
+.jp-date-trigger-copy b { color:#17394B; font-size:.88rem; font-weight:700; }
+.jp-date-trigger-copy small { color:rgba(23,57,75,.62); font-size:.62rem; letter-spacing:.04em; }
+.jp-date-trigger-open { color:#79583F; }
+.jp-date-trigger-open .icon { width:16px; height:16px; }
+.jp-date-native { position:absolute !important; width:1px !important; height:1px !important; opacity:0 !important; pointer-events:none !important; padding:0 !important; border:0 !important; clip-path:inset(50%) !important; overflow:hidden !important; }
+.jp-date-control:focus-within .jp-date-trigger { border-color:#A8BBC1; }
+
+/* Give the homepage availability panel a distinct coastal blue/gold surface. */
+.jp-search { position:relative; padding:clamp(28px,5vw,58px) 0 !important; background:linear-gradient(125deg,#102E3D 0%,#274C60 58%,#79583F 125%) !important; overflow:hidden; }
+.jp-search::before,.jp-search::after { content:""; position:absolute; border-radius:50%; pointer-events:none; filter:blur(2px); }
+.jp-search::before { width:380px; height:380px; right:-110px; top:-240px; background:radial-gradient(circle,rgba(168,187,193,.36),transparent 68%); }
+.jp-search::after { width:330px; height:330px; left:-130px; bottom:-230px; background:radial-gradient(circle,rgba(197,153,106,.2),transparent 70%); }
+.jp-search .container,.jp-search .search-card { position:relative; z-index:1; }
+.jp-search .search-card { border:1px solid rgba(255,255,255,.36) !important; background:linear-gradient(135deg,rgba(253,252,248,.98),rgba(233,229,220,.96)) !important; box-shadow:0 26px 65px rgba(4,25,37,.32) !important; }
+.jp-search .field > label,.jp-search .field > .lbl { color:#274C60 !important; font-weight:750; }
+.jp-search .field input:not([type=date]),.jp-search .field select { color:#17394B; background:#FDFCF8; }
+.jp-search .counter { background:#FDFCF8; border-color:rgba(39,76,96,.18); }
+.jp-search .end .btn { background:linear-gradient(120deg,#79583F,#274C60) !important; color:#fff !important; box-shadow:0 9px 22px rgba(39,76,96,.23); }
+
+/* Staff-only client communications area. Replies are composed here and sent in WhatsApp. */
+.s-chat-page { min-width:0; }
+.s-chat-page-head { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; padding:8px 0 24px; border-bottom:1px solid rgba(39,76,96,.16); }
+.s-chat-page-head h3 { margin-top:5px; font-size:clamp(1.8rem,4vw,2.6rem); color:#17394B; }
+.s-chat-count { padding:7px 11px; border-radius:999px; color:#274C60; background:rgba(168,187,193,.23); font-size:.68rem; font-weight:750; white-space:nowrap; }
+.s-chat-layout { display:grid; grid-template-columns:minmax(245px,.78fr) minmax(0,1.5fr); min-height:530px; border-bottom:1px solid rgba(39,76,96,.16); }
+.s-chat-inbox { min-width:0; border-right:1px solid rgba(39,76,96,.15); }
+.s-chat-inbox-head { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:18px 16px; border-bottom:1px solid rgba(39,76,96,.13); color:#17394B; }
+.s-chat-inbox-head b { font-size:.72rem; }
+.s-chat-contact { width:100%; min-width:0; display:flex; align-items:center; gap:10px; padding:14px 12px; text-align:left; color:#17394B; background:transparent; border:0; border-bottom:1px solid rgba(39,76,96,.1); transition:background .2s; }
+.s-chat-contact:hover,.s-chat-contact.is-active { background:linear-gradient(100deg,rgba(168,187,193,.25),rgba(233,229,220,.42)); }
+.s-chat-avatar { flex:0 0 38px; width:38px; height:38px; display:grid; place-items:center; border-radius:50%; color:#fff; background:linear-gradient(145deg,#274C60,#79583F); font-size:.75rem; font-weight:800; }
+.s-chat-avatar.large { width:44px; height:44px; flex-basis:44px; }
+.s-chat-contact-copy { display:grid; gap:4px; flex:1; min-width:0; }
+.s-chat-contact-copy b { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:.76rem; }
+.s-chat-contact-copy small { overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; color:rgba(23,57,75,.63); font-size:.64rem; line-height:1.4; }
+.s-chat-contact-time { color:rgba(23,57,75,.5); font-size:.56rem; white-space:nowrap; }
+.s-chat-thread { min-width:0; display:flex; flex-direction:column; }
+.s-chat-thread-head { display:flex; align-items:center; gap:12px; padding:18px 22px; border-bottom:1px solid rgba(39,76,96,.13); }
+.s-chat-thread-head > div { flex:1; min-width:0; display:grid; gap:4px; }
+.s-chat-thread-head b { color:#17394B; font-size:.85rem; }
+.s-chat-thread-head small { overflow:hidden; color:rgba(23,57,75,.6); font-size:.64rem; text-overflow:ellipsis; white-space:nowrap; }
+.s-chat-status { color:#79583F; font-size:.62rem; font-weight:750; text-transform:capitalize; }
+.s-chat-history { flex:1; min-height:230px; padding:24px; background:linear-gradient(150deg,rgba(233,229,220,.32),rgba(168,187,193,.13)); }
+.s-chat-date { display:block; margin-bottom:22px; color:rgba(23,57,75,.5); text-align:center; font-size:.6rem; }
+.s-chat-bubble { max-width:86%; padding:15px 17px; border:1px solid rgba(39,76,96,.12); border-radius:4px 18px 18px 18px; background:#FDFCF8; color:#17394B; box-shadow:0 8px 24px rgba(17,55,73,.07); }
+.s-chat-bubble small { color:#79583F; font-size:.58rem; font-weight:800; letter-spacing:.12em; }
+.s-chat-bubble p { margin-top:8px; font-size:.78rem; line-height:1.65; overflow-wrap:anywhere; }
+.s-chat-hint { max-width:460px; margin-top:20px; color:rgba(23,57,75,.55); font-size:.62rem; line-height:1.55; }
+.s-chat-composer { padding:18px 22px 22px; border-top:1px solid rgba(39,76,96,.14); }
+.s-chat-composer label { display:block; margin-bottom:8px; color:#274C60; font-size:.66rem; font-weight:750; }
+.s-chat-composer textarea { display:block; width:100%; min-height:82px; resize:vertical; padding:12px 0; border:0; border-bottom:1px solid rgba(39,76,96,.28); border-radius:0; background:transparent; color:#17394B; outline:none; font:inherit; font-size:.8rem; }
+.s-chat-composer textarea:focus { border-bottom:2px solid #79583F; }
+.s-chat-composer-foot { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-top:14px; }
+.s-chat-composer-foot > span { color:rgba(23,57,75,.55); font-size:.65rem; }
+.s-chat-send { display:inline-flex; align-items:center; gap:8px; min-height:42px; padding:0 16px; border-radius:999px; background:linear-gradient(120deg,#168A5B,#25A96B); color:#fff; font-size:.68rem; font-weight:800; box-shadow:0 8px 20px rgba(22,138,91,.2); }
+.s-chat-send .icon { width:16px; height:16px; }
+.s-chat-no-phone { color:#9a4d35; font-size:.66rem; }
+.s-chat-empty { padding:70px 20px; text-align:center; color:#17394B; }
+.s-chat-empty-mark { width:66px; height:66px; display:grid; place-items:center; margin:0 auto 20px; border-radius:50%; color:#fff; background:linear-gradient(145deg,#274C60,#79583F); box-shadow:0 12px 26px rgba(39,76,96,.2); }
+.s-chat-empty-mark .icon { width:28px; height:28px; }
+.s-chat-empty h3 { margin:8px 0; font-size:2rem; }
+.s-chat-empty p.small { max-width:420px; margin:0 auto; line-height:1.6; }
+.s-chat-refresh { display:inline-flex; align-items:center; gap:8px; margin-top:22px; padding:11px 16px; border:1px solid rgba(39,76,96,.2); border-radius:999px; color:#274C60; background:rgba(168,187,193,.15); font-size:.68rem; font-weight:700; }
+@media(max-width:760px) {
+  .s-chat-page-head { align-items:flex-start; }
+  .s-chat-layout { grid-template-columns:1fr; min-height:0; }
+  .s-chat-inbox { border-right:0; border-bottom:1px solid rgba(39,76,96,.15); max-height:300px; overflow:auto; }
+  .s-chat-contact-time { display:none; }
+  .s-chat-thread-head { padding:14px 12px; }
+  .s-chat-history { min-height:180px; padding:18px 12px; }
+  .s-chat-composer { padding:16px 12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .jp-login-popover { animation:none !important; }
+  .jp-date-trigger { transition:none !important; }
+}
+</style>
+
 </head>
 <body>
   <div id="nav-root"></div>
@@ -2353,20 +2864,61 @@ body textarea:focus {
 };
 
   var PHOTOS = {
-    exterior: { file: "", alt: "Jumeirah Palms & Resort exterior photograph pending" },
-    pool: { file: "", alt: "Jumeirah Palms swimming pool photograph pending" },
-    studio: { file: "", alt: "Studio apartment interior photograph pending" },
-    bedroom: { file: "", alt: "Apartment bedroom photograph pending" },
-    living: { file: "", alt: "Apartment living area photograph pending" },
-    kitchen: { file: "", alt: "Apartment kitchen photograph pending" },
-    "ocean-view": { file: "", alt: "Actual apartment balcony view photograph pending" },
-    penthouse: { file: "", alt: "Executive penthouse suite photograph pending" },
-    garden: { file: "", alt: "Resort grounds photograph pending" },
+    exterior: {
+      file: "https://cf.bstatic.com/xdata/images/hotel/max1024x768/630469837.jpg?k=e49085139d3143029ccb15c5981ff3cb02cb2913003afb95398a45b5d7dd8d4f&o=",
+      alt: "Jumeirah Palms Resort exterior, Nyali, Mombasa",
+      source: "https://www.booking.com/hotel/ke/jumeirah-palms-resort.html"
+    },
+    pool: {
+      file: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/50/33/46/caption.jpg?h=500&s=1&w=900",
+      alt: "Pool deck and ocean-facing relaxation area at Jumeirah Palms Resort, Mombasa",
+      source: "https://www.tripadvisor.com/Hotel_Review-g294210-d32835549-Reviews-Jumeirah_Palms_Resort-Mombasa_Coast_Province.html"
+    },
+    studio: {
+      file: "https://resortjumeirahpalmsmombasa.ke-hotel.com/data/Photos/OriginalPhoto/16332/1633286/1633286828/photo-jumeirah-palms-resort-mombasa-22.JPEG",
+      alt: "Jumeirah Palms Resort apartment living and kitchenette interior, Mombasa",
+      source: "https://resortjumeirahpalmsmombasa.ke-hotel.com/en/"
+    },
+    bedroom: {
+      file: "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTM0OTk1MjA2OTM4NzE2MzczMA%3D%3D/original/5cc0023f-3365-4e63-82b9-41b7045c3542.jpeg",
+      alt: "Bedroom in a Jumeirah Palms Resort beachfront apartment, Nyali, Mombasa",
+      source: "https://www.airbnb.com/rooms/1349952069387163730"
+    },
+    living: {
+      file: "https://media.vrbo.com/lodging/113000000/112100000/112096100/112096079/a829ae43.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575",
+      alt: "Living area in a Jumeirah Palms Resort one-bedroom apartment, Mombasa",
+      source: "https://www.vrbo.com/4376650"
+    },
+    kitchen: {
+      file: "https://resortjumeirahpalmsmombasa.ke-hotel.com/data/Photos/OriginalPhoto/16332/1633286/1633286828/photo-jumeirah-palms-resort-mombasa-22.JPEG",
+      alt: "Apartment kitchenette and dining area at Jumeirah Palms Resort, Mombasa",
+      source: "https://resortjumeirahpalmsmombasa.ke-hotel.com/en/"
+    },
+    "ocean-view": {
+      file: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/92/77/1b/caption.jpg?h=800&s=1&w=1400",
+      alt: "Jumeirah Palms Resort suite with balcony and Indian Ocean outlook, Mombasa",
+      source: "https://www.tripadvisor.com/Hotel_Review-g294210-d32835549-Reviews-Jumeirah_Palms_Resort-Mombasa_Coast_Province.html"
+    },
+    penthouse: { file: "", alt: "Executive penthouse photograph pending management-supplied image" },
+    garden: {
+      file: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/50/33/46/caption.jpg?h=500&s=1&w=900",
+      alt: "Pool deck and palm-framed outdoor area at Jumeirah Palms Resort, Mombasa",
+      source: "https://www.tripadvisor.com/Hotel_Review-g294210-d32835549-Reviews-Jumeirah_Palms_Resort-Mombasa_Coast_Province.html"
+    },
     drone: { file: "", alt: "Aerial photograph of the actual property pending" },
-    dining: { file: "", alt: "Resort dining photograph pending" },
+    dining: {
+      file: "https://cf.bstatic.com/xdata/images/hotel/max1024x768/586942863.jpg?k=03c8f29be81036601e9ce5a547979b33d7d5530253d9ab7ea5c925bea4229408&o=",
+      alt: "Dining table and seating area in a beachfront apartment at Jumeirah Palms Resort, Nyali, Mombasa",
+      source: "https://www.booking.com/hotel/ke/marina-beach-front-apt-nyali.html"
+    },
+    "hero-property": {
+      file: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/50/33/46/caption.jpg?h=500&s=1&w=900",
+      alt: "Jumeirah Palms Resort pool and ocean-facing deck, Nyali, Mombasa",
+      source: "https://www.tripadvisor.com/Hotel_Review-g294210-d32835549-Reviews-Jumeirah_Palms_Resort-Mombasa_Coast_Province.html"
+    },
     "hero-coast": {
       file: "https://upload.wikimedia.org/wikipedia/commons/4/41/Nyali_Beach%2C_Mombasa.jpg",
-      alt: "Nyali Beach shoreline, Mombasa, Kenya — nearby location photograph, not a Jumeirah Palms property photograph"
+      alt: "Nyali Beach shoreline, Mombasa, Kenya — nearby destination photograph"
     },
     "nyali-beach-palms": {
       file: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Nyali_Beach.JPG",
@@ -2486,8 +3038,14 @@ body textarea:focus {
       items: ["Secure parking", "Security", "Airport transfers (subject to arrangement)", "Accessibility"] }
   ];
 
-  var GALLERY_CATS = ["Nyali Beach", "Indian Ocean", "Coastal Life"];
+  var GALLERY_CATS = ["Jumeirah Palms", "Rooms & Interiors", "Pool & Views", "Nyali Beach", "Indian Ocean", "Coastal Life"];
   var GALLERY = [
+    { id: "property-01", slot: "exterior", alt: "Jumeirah Palms Resort exterior, Nyali, Mombasa", category: "Jumeirah Palms", aspect: "landscape" },
+    { id: "property-02", slot: "pool", alt: "Jumeirah Palms Resort pool deck", category: "Pool & Views", aspect: "landscape" },
+    { id: "property-03", slot: "bedroom", alt: "Bedroom at Jumeirah Palms Resort", category: "Rooms & Interiors", aspect: "landscape" },
+    { id: "property-04", slot: "living", alt: "Living area at Jumeirah Palms Resort", category: "Rooms & Interiors", aspect: "landscape" },
+    { id: "property-05", slot: "kitchen", alt: "Kitchenette at Jumeirah Palms Resort", category: "Rooms & Interiors", aspect: "landscape" },
+    { id: "property-06", slot: "ocean-view", alt: "Balcony and sea outlook at Jumeirah Palms Resort", category: "Pool & Views", aspect: "landscape" },
     { id: "nyali-01", slot: "hero-coast", alt: "Nyali Beach shoreline, Mombasa, Kenya", category: "Nyali Beach", aspect: "landscape" },
     { id: "nyali-02", slot: "nyali-beach-palms", alt: "Palm-framed white sand and Indian Ocean at Nyali Beach", category: "Indian Ocean", aspect: "landscape" },
     { id: "nyali-03", slot: "nyali-beach-2022", alt: "Nyali Beach, photographed in 2022", category: "Nyali Beach", aspect: "landscape" },
@@ -2806,7 +3364,7 @@ body textarea:focus {
     step: 0, stayError: null, guestErrors: {}, busy: false,
     contact: { v: { name: "", email: "", phone: "", message: "" }, e: {}, done: false },
     menu: false, modal: null,
-    staff: { tab: "dashboard", filter: "all", q: "", email: "", pass: "", err: null, period: "90", calY: null, calM: null, nu: { name: "", email: "", role: "staff", password: "", e: {}, err: null } }
+    staff: { tab: "dashboard", filter: "all", q: "", email: "", pass: "", err: null, period: "90", calY: null, calM: null, chatSelected: "", chatMessage: "", nu: { name: "", email: "", role: "staff", password: "", e: {}, err: null } }
   };
   var app, navRoot, modalRoot, footRoot;
 
@@ -2850,6 +3408,11 @@ body textarea:focus {
       ctl = "<select" + common + ">" + o.opts.map(function (op) { return '<option value="' + esc(op[0]) + '"' + (String(val) === String(op[0]) ? " selected" : "") + ">" + esc(op[1]) + "</option>"; }).join("") + "</select>";
     } else if (tag === "textarea") {
       ctl = "<textarea" + common + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : "") + ">" + esc(val) + "</textarea>";
+    } else if ((o.type || "text") === "date") {
+      var dateText = val ? formatDate(String(val)) : "Choose a date";
+      ctl = '<div class="jp-date-control"><button type="button" class="jp-date-trigger" data-act="date-open" data-target="' + id + '" aria-controls="' + id + '" aria-label="Choose ' + esc(o.label) + ' date">' +
+        '<span class="jp-date-trigger-icon">' + icon("calendar-days") + '</span><span class="jp-date-trigger-copy"><b>' + esc(dateText) + '</b><small>' + (val ? "Selected date · tap to change" : "Open calendar") + '</small></span><span class="jp-date-trigger-open">' + icon("chevron-down") + '</span></button>' +
+        '<input class="jp-date-native"' + common + ' type="date" value="' + esc(val) + '"' + (o.min ? ' min="' + o.min + '"' : "") + ' tabindex="-1" aria-hidden="true"></div>';
     } else {
       ctl = "<input" + common + ' type="' + (o.type || "text") + '" value="' + esc(val) + '"' + (o.min ? ' min="' + o.min + '"' : "") + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : "") + ">";
     }
@@ -2902,13 +3465,89 @@ body textarea:focus {
   /* ---------------------------------------------------------
      7. PAGES
      --------------------------------------------------------- */
+  function coastalGuideHtml() {
+    return '<section class="jp-coast-guide section-xl" id="discover-coast" aria-labelledby="jp-coast-title"><div class="container wide">' +
+      '<div class="jp-coast-intro"><div><p class="eyebrow">THE NORTH COAST · MOMBASA</p><h2 id="jp-coast-title">Make the coast part of your stay.</h2></div><p>Nyali places you on Mombasa’s north coast, with Indian Ocean shoreline, marine experiences and the city’s Swahili heritage all part of the wider destination. Here are a few ideas to help guests plan beyond the residence.</p></div>' +
+      '<div class="jp-coast-grid">' +
+      '<article class="jp-coast-story jp-coast-story-main"><a class="jp-coast-image" href="https://commons.wikimedia.org/wiki/File:Nyali_Beach.JPG" target="_blank" rel="noopener noreferrer"><img src="' + esc(photoSrc("nyali-beach-palms")) + '" alt="Palm-framed Nyali Beach on the Mombasa north coast" loading="lazy"></a><div class="jp-coast-copy"><span class="jp-coast-index">01 / THE SHORELINE</span><h3>Nyali Beach</h3><p>A stretch of Mombasa’s north-coast shoreline for beach walks, sea views and time beside the Indian Ocean. Sea conditions and tides change, so check local guidance before swimming or arranging water activities.</p><a href="' + landmarkUrl("Nyali Beach, Mombasa, Kenya") + '" target="_blank" rel="noopener noreferrer">Explore Nyali Beach ' + icon("arrow-up-right") + '</a></div></article>' +
+      '<article class="jp-coast-story"><a class="jp-coast-image" href="https://diwakasafaris.com/destination/mombasa-marine-national-park/" target="_blank" rel="noopener noreferrer"><img src="https://diwakasafaris.com/uploads/2025/02/mombasa-marine-national-park3.webp" alt="Underwater coral reef scene illustrating marine life around Mombasa" loading="lazy"></a><div class="jp-coast-copy"><span class="jp-coast-index">02 / UNDER THE SURFACE</span><h3>Mombasa Marine National Park</h3><p>Kenya Wildlife Service describes a protected marine environment with coral gardens and resident marine life. Snorkelling and diving are among the experiences available through authorised operators.</p><a href="https://kws.go.ke/park/mombasa-marine-national-park-reserve/" target="_blank" rel="noopener noreferrer">Visitor information · Kenya Wildlife Service ' + icon("arrow-up-right") + '</a></div></article>' +
+      '<article class="jp-coast-story"><a class="jp-coast-image" href="https://commons.wikimedia.org/wiki/File:Fort_Jesus,_Mombasa_Kenya.jpg" target="_blank" rel="noopener noreferrer"><img src="https://upload.wikimedia.org/wikipedia/commons/5/54/Fort_Jesus%2C_Mombasa_Kenya.jpg" alt="Fort Jesus, Mombasa, a historic coastal fort beside the Indian Ocean" loading="lazy"></a><div class="jp-coast-copy"><span class="jp-coast-index">03 / CULTURE & HERITAGE</span><h3>Fort Jesus & Old Town</h3><p>Explore Mombasa’s layered coastal history at Fort Jesus, built by the Portuguese in the late sixteenth century and inscribed on UNESCO’s World Heritage List in 2011.</p><a href="https://whc.unesco.org/en/list/1295/" target="_blank" rel="noopener noreferrer">Discover the UNESCO site ' + icon("arrow-up-right") + '</a></div></article>' +
+      '</div><p class="jp-coast-footnote">Destination photography is illustrative and shows nearby Mombasa attractions, not Jumeirah Palms &amp; Resort facilities. Attraction access, opening details and sea conditions should be confirmed with the relevant operator.</p>' +
+      '</div></section>';
+  }
+
+
+  function holidayPackagesHtml() {
+    var packages = [
+      { n: "01", name: "A coastal weekend", stay: "2 nights · 3 days", slot: "pool", alt: "Jumeirah Palms Resort pool deck", desc: "A short Nyali reset with time for the pool, beach walks and the wider Mombasa coastline." },
+      { n: "02", name: "A family coast break", stay: "3 nights · 4 days", slot: "bedroom", alt: "Jumeirah Palms Resort apartment bedroom", desc: "A relaxed base for families who want apartment-style space and easy access to Nyali attractions." },
+      { n: "03", name: "An extended escape", stay: "7 nights or more", slot: "ocean-view", alt: "Jumeirah Palms Resort sea-facing balcony", desc: "A longer coastal stay for remote work, relocation, repeat visits or simply more time by the ocean." }
+    ];
+    return '<section class="jp-holiday-section section-xl" aria-labelledby="jp-holiday-title"><div class="container wide"><div class="jp-holiday-head"><div><p class="eyebrow">PLAN YOUR MOMBASA HOLIDAY</p><h2 id="jp-holiday-title">A coast break, shaped around you.</h2></div><p>Choose a stay length to start the conversation. The reservations team will confirm available accommodation, final rates and any requested extras before a booking is accepted.</p></div><div class="jp-holiday-grid">' +
+      packages.map(function (p, i) { return '<article class="jp-holiday-item jp-holiday-item-' + (i + 1) + '"><a class="jp-holiday-image" href="#/accommodations"><img src="' + esc(photoSrc(p.slot)) + '" alt="' + esc(p.alt) + '" loading="lazy"><span class="jp-holiday-number">' + p.n + '</span></a><div class="jp-holiday-copy"><p class="jp-holiday-stay">' + p.stay + '</p><h3>' + p.name + '</h3><p>' + p.desc + '</p><a href="#/contact">Request a tailored quote ' + icon("arrow-up-right") + '</a></div></article>'; }).join("") +
+      '</div><div class="jp-holiday-note"><span>GOOD TO KNOW</span><p>Holiday-package prices and inclusions are quoted for your selected dates. Transfers, meals and excursions are not included unless confirmed in writing by the resort.</p></div></div></section>';
+  }
+
+  function stayPlanningHtml() {
+    var steps = [
+      ["01", "Choose a residence", "Compare the available accommodation types, listed capacity and features. Ask the team to confirm any details marked as provisional."],
+      ["02", "Set your dates", "Enter check-in, check-out and guest numbers to view an indicative estimate. The estimate is not a live availability confirmation."],
+      ["03", "Send a request", "Submit your preferred stay and the reservations team will confirm availability, final pricing and the next steps directly."]
+    ];
+    return '<section class="jp-plan-section section-lg" aria-labelledby="jp-plan-title"><div class="container wide"><div class="jp-plan-head"><p class="eyebrow">A SIMPLE WAY TO ARRANGE YOUR STAY</p><h2 id="jp-plan-title">From first look to confirmed plans.</h2><p>Clear information at every step, with the reservations team available when you need help.</p></div><div class="jp-plan-steps">' +
+      steps.map(function (st) { return '<article class="jp-plan-step"><span>' + st[0] + '</span><h3>' + st[1] + '</h3><p>' + st[2] + '</p></article>'; }).join("") +
+      '</div><div class="jp-plan-actions"><a href="#/accommodations">Compare residences ' + icon("arrow-up-right") + '</a><a href="#search" data-act="scroll-search">Check dates &amp; estimate ' + icon("arrow-up-right") + '</a><a href="#/contact">Ask the reservations team ' + icon("arrow-up-right") + '</a></div></div></section>';
+  }
+
+  function officialJumeirahReferenceHtml() {
+    var images = [
+      { slot: "exterior", alt: "Jumeirah Palms Resort exterior in Nyali, Mombasa", cap: "The property · Exterior" },
+      { slot: "pool", alt: "Jumeirah Palms Resort pool deck", cap: "Poolside · Outdoor relaxation" },
+      { slot: "bedroom", alt: "Bedroom in a Jumeirah Palms Resort apartment", cap: "The residence · Bedroom" },
+      { slot: "living", alt: "Living room in a Jumeirah Palms Resort apartment", cap: "The residence · Living area" },
+      { slot: "kitchen", alt: "Kitchenette in a Jumeirah Palms Resort apartment", cap: "The residence · Kitchenette" },
+      { slot: "ocean-view", alt: "Jumeirah Palms Resort apartment balcony and sea outlook", cap: "Coastal outlook · Balcony" }
+    ];
+    var credits = [
+      '<a href="https://www.booking.com/hotel/ke/jumeirah-palms-resort.html" target="_blank" rel="noopener noreferrer">Booking.com property gallery</a>',
+      '<a href="https://www.tripadvisor.com/Hotel_Review-g294210-d32835549-Reviews-Jumeirah_Palms_Resort-Mombasa_Coast_Province.html" target="_blank" rel="noopener noreferrer">Tripadvisor property gallery</a>',
+      '<a href="https://www.airbnb.com/rooms/1349952069387163730" target="_blank" rel="noopener noreferrer">Airbnb property listing</a>',
+      '<a href="https://www.vrbo.com/4376650" target="_blank" rel="noopener noreferrer">Vrbo property gallery</a>',
+      '<a href="https://resortjumeirahpalmsmombasa.ke-hotel.com/en/" target="_blank" rel="noopener noreferrer">Jumeirah Palms Mombasa room gallery</a>'
+    ];
+    return '<section class="jp-brand-reference section-lg" aria-labelledby="jp-reference-title"><div class="container wide"><div class="jp-reference-head"><div><p class="eyebrow">THE PROPERTY · NYALI, MOMBASA</p><h2 id="jp-reference-title">A closer look at Jumeirah Palms.</h2></div><p>Explore the residence, outdoor spaces and sea-facing setting through photographs published with Jumeirah Palms Resort property listings.</p></div><div class="jp-reference-grid jp-property-photo-grid">' +
+      images.map(function (im, i) { return '<figure class="jp-reference-figure jp-reference-' + (i + 1) + '"><a href="' + esc(photoSrc(im.slot)) + '" target="_blank" rel="noopener noreferrer"><img src="' + esc(photoSrc(im.slot)) + '" alt="' + esc(im.alt) + '" loading="lazy"></a><figcaption>' + esc(im.cap) + '</figcaption></figure>'; }).join("") +
+      '</div><p class="jp-reference-credit">Photo-source listings: ' + credits.join(' · ') + '. Images are displayed as property photographs; confirm commercial reuse permissions with the respective image rights holders before launch.</p></div></section>';
+  }
+
   function pHome() {
-    return heroHtml() + searchHtml() + homeProofStrip() + introHtml() + featuredHtml() + amenPreviewHtml() + offersPreviewHtml() + testimonialsHtml() + locPreviewHtml() + finalCta();
+    return heroHtml() + searchHtml() + homeProofStrip() + introHtml() + featuredHtml() + amenPreviewHtml() + holidayPackagesHtml() + stayPlanningHtml() + coastalGuideHtml() + officialJumeirahReferenceHtml() + offersPreviewHtml() + testimonialsHtml() + locPreviewHtml() + finalCta();
+  }
+
+  function homeReviewTicker() {
+    var approved = TESTIMONIALS.filter(function (t) {
+      return t && t.approved === true && Number(t.rating) >= 1 && Number(t.rating) <= 5 && t.quote && t.displayName;
+    });
+    var average = approved.length ? approved.reduce(function (sum, t) { return sum + Number(t.rating); }, 0) / approved.length : null;
+    var score = average == null ? "—" : average.toFixed(1);
+    var countLabel = approved.length ? approved.length + (approved.length === 1 ? " verified review" : " verified reviews") : "Verified reviews pending";
+    var entries = approved.length
+      ? approved.map(function (t) { return "“" + String(t.quote).replace(/\s+/g, " ").trim() + "”  —  " + t.displayName; })
+      : ["NYALI · MOMBASA", "SERVICED RESIDENCES", "SHORT & EXTENDED STAYS", "GUEST REVIEWS ARE PUBLISHED ONLY AFTER VERIFICATION"];
+    var doubled = entries.concat(entries);
+    return '<div class="jp-home-review" aria-label="Guest review rating and highlights">' +
+      '<div class="jp-home-review-score"><span class="jp-home-review-label">GUEST RATING</span><strong>' + score + '<small> / 5</small></strong>' +
+      '<span class="jp-home-review-stars" aria-label="' + (average == null ? 'No published rating yet' : score + ' out of 5 from approved guest reviews') + '">' + (average == null ? '☆☆☆☆☆' : '★'.repeat(Math.round(average)) + '☆'.repeat(5 - Math.round(average))) + '</span>' +
+      '<span class="jp-home-review-count">' + countLabel + '</span></div>' +
+      '<div class="jp-home-review-marquee" aria-live="off"><div class="jp-home-review-track">' + doubled.map(function (entry) { return '<span>' + esc(entry) + '</span><i aria-hidden="true">✦</i>'; }).join("") + '</div></div>' +
+      '<a class="jp-home-review-link" href="#guest-reviews">GUEST REVIEWS ' + icon("arrow-up-right") + '</a>' +
+      '</div>';
   }
 
   function heroHtml() {
-    var slides = [["hero-coast", "Nyali Beach shoreline, Mombasa"], ["nyali-beach-palms", "Palm-framed Nyali Beach"], ["nyali-fishing-boat", "Traditional fishing boat on the Nyali coast"]];
+    var slides = [["hero-property", "Jumeirah Palms Resort pool and ocean-facing deck, Nyali, Mombasa"], ["exterior", "Jumeirah Palms Resort exterior, Nyali, Mombasa"], ["nyali-beach-palms", "Nearby palm-framed Nyali Beach"]];
     return '<section class="hero on-dark jp-hero" aria-label="Welcome to Jumeirah Palms & Resort">' +
+      homeReviewTicker() +
       slides.map(function (s, i) { return '<img class="hero-slide' + (i === 0 ? " on" : "") + '" src="' + esc(photoSrc(s[0])) + '" alt="' + (i === 0 ? esc(s[1]) : "") + '"' + (i ? ' aria-hidden="true"' : "") + ' loading="' + (i === 0 ? 'eager' : 'lazy') + '">'; }).join("") +
       '<div class="jp-hero-glow" aria-hidden="true"></div><div class="jp-hero-grain" aria-hidden="true"></div>' +
       '<div class="hero-inner jp-hero-inner"><div class="jp-hero-copy"><p class="eyebrow">Nyali · Mombasa · Kenya</p>' +
@@ -2985,7 +3624,7 @@ body textarea:focus {
 
   function bento(preview) {
     return '<div class="bento">' + AMENITIES.map(function (c, i) {
-      var inner = '<img src="' + esc(photoSrc(c.image)) + '" alt="' + esc(c.title) + ' (placeholder image)" loading="lazy"><div class="txt"><span class="ico">' + icon(c.icon) + "</span><h3>" + esc(c.title) + "</h3><p>" + esc(c.description) + '</p><span class="more">' + (preview ? "Explore amenities" : "View details") + " " + icon("arrow-up-right") + "</span></div>";
+      var inner = '<img src="' + esc(photoSrc(c.image)) + '" alt="' + esc(photoAlt(c.image, c.title)) + '" loading="lazy" decoding="async"><div class="txt"><span class="ico">' + icon(c.icon) + "</span><h3>" + esc(c.title) + "</h3><p>" + esc(c.description) + '</p><span class="more">' + (preview ? "Explore amenities" : "View details") + " " + icon("arrow-up-right") + "</span></div>";
       var cls = "tile on-dark " + c.size + " reveal";
       var st = ' style="transition-delay:' + i * 60 + 'ms"';
       return preview ? '<a href="#/amenities" class="' + cls + '"' + st + ">" + inner + "</a>" : '<button type="button" class="' + cls + '"' + st + ' data-act="amenity" data-id="' + c.id + '" aria-haspopup="dialog">' + inner + "</button>";
@@ -3011,7 +3650,7 @@ body textarea:focus {
     }).join("") + "</div>";
   }
   function testimonialsHtml() {
-    return '<section class="section-xl bg-white"><div class="container">' + heading({ center: true, eyebrow: "Guest voices", title: "Words from our guests." }) + '<div class="mt-14">' + testimonialsBody() + "</div></div></section>";
+    return '<section id="guest-reviews" class="section-xl bg-white"><div class="container">' + heading({ center: true, eyebrow: "Guest voices", title: "Words from our guests." }) + '<div class="mt-14">' + testimonialsBody() + "</div></div></section>";
   }
 
   function mapBox(variant, cls) {
@@ -3044,7 +3683,7 @@ body textarea:focus {
       counts.map(function (f) { return '<button type="button" role="tab" class="pill" aria-selected="' + (S.filter === f.id) + '" data-act="filter" data-id="' + f.id + '">' + esc(f.label) + ' <span class="n">(' + f.count + ")</span></button>"; }).join("") + "</div>" +
       '<p class="small muted mt-6" aria-live="polite">Showing ' + list.length + " of " + vis.length + ' units</p><div class="card-grid xl-three mt-8">' + list.map(function (a, i) { return accCard(a, false, i); }).join("") + "</div>" +
       (!list.length ? '<p class="text-center muted mt-10">No units match this filter.</p>' : "") +
-      '<div class="mt-10">' + notice("All specifications and rates are supplied drafts awaiting management confirmation. Prices are per room per night and exclude optional add-ons.") + "</div></div></section>";
+      '<div class="mt-10">' + notice("All specifications and rates are supplied drafts awaiting management confirmation. Prices are per room per night and exclude optional add-ons.") + "</div></div></section>" + stayPlanningHtml();
   }
 
   function pDetail(id) {
@@ -3142,7 +3781,7 @@ body textarea:focus {
       '<h4 class="eyebrow mt-8" style="font-family:var(--font-sans)">Nearby</h4><ul class="nearby">' + MAPS.landmarks.map(function (l) {
         return '<li data-lm="' + l.id + '"><a href="' + landmarkUrl(l.query) + '" target="_blank" rel="noopener noreferrer" data-lm-link>' + esc(l.name) + icon("external") + '</a><button type="button" data-act="lm" data-id="' + l.id + '" hidden>' + esc(l.name) + "<small>Show on map</small></button></li>";
       }).join("") + "</ul></aside></div>" +
-      '<div class="mt-6">' + notice(MAPS.verifiedCoordinates ? "Map data provided by Google Maps." : "Property coordinates are not hard-coded. The pin is resolved by Google from the supplied address and must be verified by management before launch. Map data provided by Google Maps.") + "</div></div></section>";
+      '<div class="mt-6">' + notice(MAPS.verifiedCoordinates ? "Map data provided by Google Maps." : "Property coordinates are not hard-coded. The pin is resolved by Google from the supplied address and must be verified by management before launch. Map data provided by Google Maps.") + "</div></div></section>" + coastalGuideHtml() + stayPlanningHtml();
   }
 
   /* ---- contact ---- */
@@ -3291,7 +3930,7 @@ body textarea:focus {
   var ENQ_STATUS = { "new": "New", replied: "Replied", closed: "Closed" };
   var ROLE_LABEL = { staff: "Staff / worker", admin: "Admin", owner: "Owner" };
   var STAFF_TABS = [
-    ["dashboard", "Dashboard", "layout", 1], ["reservations", "Reservations", "calendar-check", 1], ["calendar", "Calendar", "calendar", 1], ["enquiries", "Enquiries", "message-square", 1],
+    ["dashboard", "Dashboard", "layout", 1], ["reservations", "Reservations", "calendar-check", 1], ["calendar", "Calendar", "calendar", 1], ["enquiries", "Enquiries", "message-square", 1], ["chat", "Client chat", "messages-square", 1],
     ["insights", "Owner insights", "bar-chart", 3], ["team", "Team", "users", 2], ["rates", "Rates", "sliders", 2], ["activity", "Activity log", "activity", 2]
   ];
   var PAY_METHODS = ["M-Pesa", "Cash", "Card", "Bank transfer", "Other"];
@@ -3350,7 +3989,7 @@ body textarea:focus {
   function connecting() { return '<section class="s-login"><div class="s-login-card text-center">' + logo("dark") + '<p class="small muted mt-6" role="status">Connecting to the reservations system…</p></div></section>'; }
   function staffLogin(local) {
     var st = S.staff;
-    return '<section class="s-login"><div class="s-login-card"><div class="s-login-logo">' + logo("dark") + '</div><h1>Staff portal</h1><p class="small muted mt-2">Sign in to manage reservations, enquiries and receipts.</p>' +
+    return '<section class="s-login"><div class="s-login-card"><div class="s-login-logo">' + logo("dark") + '</div><h1>Team sign in</h1><p class="small muted mt-2">One secure sign-in for staff, administrators and owners. Your access level is loaded from your authorised Firebase account.</p>' +
       '<form data-form="staff-login" novalidate class="mt-6" style="display:grid;gap:16px">' +
       (local ? "" : field({ label: "Email", type: "email", path: "staff.email", ac: "username" })) +
       field({ label: local ? "Passcode" : "Password", type: "password", path: "staff.pass", err: st.err, ac: "current-password" }) +
@@ -3551,6 +4190,40 @@ body textarea:focus {
       '<p class="team-permission-note"><b>Permission rule:</b> Admins can add and manage staff / workers. Owners can also create administrators and other owners.</p>' +
       '</section><section class="team-directory"><div class="team-directory-head"><div><p class="eyebrow">02 / ACCOUNT DIRECTORY</p><h4>People with access</h4></div><span class="team-count">' + users.length + ' total</span></div><ul class="team-users">' + userRows + '</ul></section></div></div>';
   }
+  function clientChatContacts() {
+    var enquiries = Data.listEnquiries().map(function (x) {
+      return { key: "enquiry:" + x.id, source: "Enquiry", name: x.name || "Website guest", email: x.email || "", phone: x.phone || "", message: x.message || "No message was included.", status: x.status || "new", at: x.createdAt || "", reference: x.id, type: x.type || "general" };
+    });
+    var bookings = Data.listBookings().map(function (b) {
+      var g = b.guest || {}, a = findAcc(b.accommodationId);
+      var detail = "Reservation " + b.reference + " for " + (a ? a.name : (b.accommodationId || "accommodation")) + ", " + formatDate(b.checkIn) + " to " + formatDate(b.checkOut) + ".";
+      if (g.specialRequests) detail += " Guest note: " + g.specialRequests;
+      return { key: "booking:" + b.reference, source: "Reservation", name: g.fullName || "Booking guest", email: g.email || "", phone: g.whatsapp || g.phone || "", message: detail, status: b.status || "pending", at: b.createdAt || "", reference: b.reference, type: "booking" };
+    });
+    return enquiries.concat(bookings).sort(function (a, b) { return new Date(b.at || 0) - new Date(a.at || 0); });
+  }
+  function clientChatHtml() {
+    var contacts = clientChatContacts(), selected = contacts.filter(function (c) { return c.key === S.staff.chatSelected; })[0];
+    if (!selected && contacts.length) { selected = contacts[0]; S.staff.chatSelected = selected.key; }
+    if (!contacts.length) return '<section class="s-chat-empty"><div class="s-chat-empty-mark">' + icon("messages-square") + '</div><p class="eyebrow">GUEST COMMUNICATIONS</p><h3 class="serif">Client chat</h3><p class="small muted">New website enquiries and reservations will appear here when Firebase is connected. Select a guest to prepare a WhatsApp reply.</p><button type="button" class="s-chat-refresh" data-act="staff-tab" data-id="chat">Refresh inbox ' + icon("refresh-cw") + '</button></section>';
+    var inbox = '<div class="s-chat-inbox-head"><p class="eyebrow">INBOX</p><b>' + contacts.length + ' conversations</b></div>' + contacts.map(function (c) {
+      var active = selected && selected.key === c.key;
+      var initials = (c.name || "G").trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join("");
+      return '<button type="button" class="s-chat-contact' + (active ? ' is-active' : '') + '" data-act="chat-select" data-id="' + esc(c.key) + '"><span class="s-chat-avatar">' + esc(initials) + '</span><span class="s-chat-contact-copy"><b>' + esc(c.name) + '</b><small>' + esc(c.source) + ' · ' + esc(c.message.slice(0, 66)) + (c.message.length > 66 ? '…' : '') + '</small></span><span class="s-chat-contact-time">' + esc(fmtStamp(c.at)) + '</span></button>';
+    }).join("");
+    var defaultReply = "Hello " + selected.name + ", this is Jumeirah Palms & Resort. Thank you for contacting us. How can we assist you further?";
+    var phone = selected.phone || "";
+    var message = S.staff.chatMessage || defaultReply;
+    var action = phone
+      ? '<a id="jp-chat-send" class="s-chat-send" data-phone="' + esc(phone) + '" data-default="' + esc(defaultReply) + '" href="' + esc(waTo(phone, message)) + '" target="_blank" rel="noopener noreferrer">' + icon("send") + ' Continue in WhatsApp</a>'
+      : '<span class="s-chat-no-phone">No phone or WhatsApp number was supplied for this guest.</span>';
+    return '<section class="s-chat-page"><header class="s-chat-page-head"><div><p class="eyebrow">GUEST COMMUNICATIONS</p><h3 class="serif">Client chat</h3><p class="small muted">Choose a reservation or enquiry, then continue the conversation with the guest through WhatsApp.</p></div><span class="s-chat-count">' + contacts.length + ' contacts</span></header>' +
+      '<div class="s-chat-layout"><aside class="s-chat-inbox" aria-label="Guest conversations">' + inbox + '</aside>' +
+      '<section class="s-chat-thread" aria-label="Selected guest conversation"><header class="s-chat-thread-head"><span class="s-chat-avatar large">' + esc((selected.name || "G").trim().charAt(0).toUpperCase()) + '</span><div><b>' + esc(selected.name) + '</b><small>' + esc(selected.source) + ' · ' + esc(selected.email || selected.phone || "Contact details not supplied") + '</small></div><span class="s-chat-status">' + esc(selected.status) + '</span></header>' +
+      '<div class="s-chat-history"><span class="s-chat-date">' + esc(fmtStamp(selected.at) || "Website message") + '</span><div class="s-chat-bubble"><small>' + esc(selected.source === "Reservation" ? "RESERVATION DETAILS" : "GUEST MESSAGE") + '</small><p>' + esc(selected.message) + '</p></div><p class="s-chat-hint">This inbox shows website enquiries and reservations. Replies are opened in WhatsApp; the WhatsApp conversation history is not stored in this dashboard.</p></div>' +
+      '<div class="s-chat-composer"><label for="jp-chat-message">Prepare a reply</label><textarea id="jp-chat-message" rows="3" data-bind="staff.chatMessage" placeholder="Write a message to the guest…">' + esc(S.staff.chatMessage) + '</textarea><div class="s-chat-composer-foot"><span>' + esc(phone ? phone : "Guest contact missing") + '</span>' + action + '</div></div></section></div></section>';
+  }
+
   function ratesHtml() {
     var rows = visibleAcc().map(function (a) {
       return "<tr><th scope=\"row\">" + esc(a.name) + "</th>" + ["low", "mid", "easter", "festive"].map(function (s) { return '<td><input type="number" min="0" step="100" inputmode="numeric" data-rate="' + a.id + ":" + s + '" value="' + a.rates[s] + '" aria-label="' + esc(a.name + " " + SEASON_LABELS[s]) + '"></td>'; }).join("") + "</tr>";
@@ -3586,6 +4259,7 @@ body textarea:focus {
     if (st.tab === "dashboard") body = dashboardHtml();
     else if (st.tab === "reservations") body = listTools([["all", "All"], ["pending", "Pending"], ["confirmed", "Confirmed"], ["completed", "Completed"], ["cancelled", "Cancelled"]]);
     else if (st.tab === "enquiries") body = listTools([["all", "All"], ["new", "New"], ["replied", "Replied"], ["closed", "Closed"]]);
+    else if (st.tab === "chat") body = clientChatHtml();
     else if (st.tab === "calendar") body = calendarHtml();
     else if (st.tab === "insights") body = insightsHtml();
     else if (st.tab === "team") body = teamHtml();
@@ -3694,6 +4368,7 @@ body textarea:focus {
     switch (act) {
       case "staff-tab": S.staff.tab = id; S.staff.filter = "all"; S.staff.q = ""; render(); return true;
       case "staff-filter": S.staff.filter = id; render(); return true;
+      case "chat-select": S.staff.chatSelected = id; S.staff.chatMessage = ""; render(); return true;
       case "period": S.staff.period = id; render(); return true;
       case "cal-nav": var mm = S.staff.calM + Number(t.getAttribute("data-d")), yy = S.staff.calY; if (mm < 0) { mm = 11; yy--; } if (mm > 11) { mm = 0; yy++; } S.staff.calM = mm; S.staff.calY = yy; render(); return true;
       case "staff-logout": if (staffMode() === "cloud") { Data.stopCloud(); window.JPFB.signOut(); } else { try { sessionStorage.removeItem("jpr-staff"); } catch (x) { /* ignore */ } } S.staff.pass = ""; S.staff.tab = "dashboard"; render(); return true;
@@ -3842,12 +4517,14 @@ body textarea:focus {
       '<div class="footer-cols">' + cols.map(function (c) { return '<nav aria-label="' + c[0] + '"><h2>' + c[0] + "</h2><ul>" + c[1].map(function (l) { return '<li><a href="#' + l[0] + '">' + l[1] + "</a></li>"; }).join("") + "</ul></nav>"; }).join("") + "</div></div>" +
       '<div class="footer-bottom"><div><p>Rates, specifications and policies shown are subject to management confirmation. Estimates on this website are not live availability and exchange rates are illustrative.</p>' +
       '<p class="photo-attribution"><strong>Coastal photography:</strong> Nyali Beach — <a href="https://commons.wikimedia.org/wiki/File:Nyali_Beach,_Mombasa.jpg" target="_blank" rel="noopener noreferrer">Victor Ochieng</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>); Nyali Beach at Voyager — <a href="https://commons.wikimedia.org/wiki/File:Nyali_Beach.JPG" target="_blank" rel="noopener noreferrer">FredD</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>); Nyali Beach 2022 — <a href="https://commons.wikimedia.org/wiki/File:Nyali_Beach_2022.jpg" target="_blank" rel="noopener noreferrer">LightYear2020</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>); fishing boat — <a href="https://commons.wikimedia.org/wiki/File:Fishing_boat_as_viewed_from_Nyali_Beach_next_to_the_Mombasa_Beach_Hotel_during_low_tide_and_still_conditions_in_Mombasa,_Kenya_(edited).jpg" target="_blank" rel="noopener noreferrer">Christopher T Cooper</a> (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>, edited).</p>' +
-      '<p>These are nearby Nyali coastal photographs, not images of Jumeirah Palms property facilities.</p><p>&copy; ' + new Date().getFullYear() + " Jumeirah Palms &amp; Resort, Nyali, Mombasa. " + SITE.domain + "</p></div></div></footer></div>" +
-      '<a class="wa-fab" id="wa-fab" href="' + esc(waFabHref()) + '" target="_blank" rel="noopener noreferrer" aria-label="Chat with Jumeirah Palms on WhatsApp">' + icon("message-circle") + "</a>" +
+      '<p>Property photographs show Jumeirah Palms Resort in Nyali and are sourced from publicly available property-listing galleries. Nearby destination photographs are identified separately. Commercial image-use permissions should be confirmed with the respective rights holders.</p><p>&copy; ' + new Date().getFullYear() + " Jumeirah Palms &amp; Resort, Nyali, Mombasa. " + SITE.domain + "</p></div></div></footer></div>" +
       '<nav aria-label="Quick navigation" class="bottom-nav"><ul>' + items.map(function (i) {
         var on = i[0] === "/" ? route.path === "/" : isActive(i[0]);
-        return '<li><a href="#' + i[0] + '"' + (on ? ' aria-current="page"' : "") + ">" + icon(i[2]) + i[1] + "</a></li>";
-      }).join("") + "</ul></nav>";
+        return '<li><a href="#' + i[0] + '"' + (on ? ' aria-current="page"' : "") + ">" + icon(i[2]) + '<span>' + i[1] + '</span></a></li>';
+      }).join("") +
+      '<li class="jp-wa-nav-item"><a class="jp-wa-nav" href="' + esc(waUrl(DEFAULT_WA)) + '" target="_blank" rel="noopener noreferrer" aria-label="Chat with Jumeirah Palms on WhatsApp">' + icon("message-circle") + '<span>WhatsApp</span></a></li>' +
+      '<li class="jp-login-nav-item"><details class="jp-login-menu jp-login-dock"><summary aria-label="Open login options" aria-haspopup="true"><span class="jp-login-mark">' + icon("users") + '</span><span>Login</span></summary><div class="jp-login-popover"><p class="jp-login-eyebrow">CHOOSE YOUR ACCESS</p><a href="#/" class="jp-login-option"><span class="jp-login-option-icon">' + icon("compass") + '</span><span><b>Guest</b><small>Browse, enquire and reserve</small></span>' + icon("arrow-up-right") + '</a><a href="#/staff" class="jp-login-option"><span class="jp-login-option-icon">' + icon("briefcase") + '</span><span><b>Staff</b><small>Day-to-day operations</small></span>' + icon("arrow-up-right") + '</a><a href="#/staff" class="jp-login-option"><span class="jp-login-option-icon">' + icon("shield") + '</span><span><b>Admin</b><small>Management and team access</small></span>' + icon("arrow-up-right") + '</a><a href="#/staff" class="jp-login-option"><span class="jp-login-option-icon">' + icon("building") + '</span><span><b>Owner</b><small>Full property oversight</small></span>' + icon("arrow-up-right") + '</a><p class="jp-login-note">Team permissions are determined by your authorised account, not by this menu.</p></div></details></li>' +
+      "</ul></nav>";
   }
   function waFabHref() {
     var d = S.draft, a = findAcc(d.accommodationId);
@@ -4128,6 +4805,13 @@ body textarea:focus {
       case "radial-link": e.preventDefault(); var radialHref = t.getAttribute("href"); S.menu = false; renderNav(); document.body.style.overflow = ""; if (radialHref && location.hash !== radialHref) location.hash = radialHref; break;
       case "skip": e.preventDefault(); var mn = $("#main"); if (mn) { mn.setAttribute("tabindex", "-1"); mn.focus(); } break;
       case "scroll-search": e.preventDefault(); var se = $("#search"); if (se) se.scrollIntoView({ behavior: "smooth" }); break;
+      case "date-open":
+        var dateInput = document.getElementById(t.getAttribute("data-target"));
+        if (dateInput) {
+          try { if (typeof dateInput.showPicker === "function") dateInput.showPicker(); else { dateInput.focus(); dateInput.click(); } }
+          catch (dateErr) { dateInput.focus(); dateInput.click(); }
+        }
+        break;
       case "cur": S.currency = t.getAttribute("data-v"); writeLocal("currency", S.currency); render(); renderModal(true); break;
       case "book": e.preventDefault(); S.menu = false; document.body.style.overflow = ""; if (S.modal) { S.modal = null; renderModal(true); } go("book", t.getAttribute("data-acc")); break;
       case "book-est": e.preventDefault(); go("book", t.getAttribute("data-acc"), { checkIn: S.est.checkIn, checkOut: S.est.checkOut, adults: S.est.adults, children: S.est.children }); break;
@@ -4174,6 +4858,10 @@ body textarea:focus {
     var el = e.target; if (!el.getAttribute || !el.getAttribute("data-bind")) return;
     if (el.hasAttribute("data-rr")) return; // handled on change
     var p = el.getAttribute("data-bind"); setPath(p, el.value);
+    if (p === "staff.chatMessage") {
+      var chatSend = $("#jp-chat-send");
+      if (chatSend) chatSend.href = waTo(chatSend.getAttribute("data-phone"), el.value || chatSend.getAttribute("data-default") || "");
+    }
     if (el.hasAttribute("data-live")) { var lst = $("#staff-list"); if (lst) lst.innerHTML = staffListHtml(); return; }
     if (p.indexOf("draft.") === 0) { var fab = $("#wa-fab"); if (fab) fab.href = waFabHref(); }
   });
@@ -4295,6 +4983,60 @@ body textarea:focus {
   });
 
   /* ---------------------------------------------------------
+     Branded image loading state — shimmer + Jumeirah emblem.
+     Applies to all real photo URLs, including route/modal content.
+     --------------------------------------------------------- */
+  function jpMarkImage(img) {
+    if (!img || img.tagName !== "IMG" || img.dataset.jpSkeleton === "1") return;
+    var src = img.getAttribute("src") || "";
+    if (!src || src.indexOf("data:image/svg+xml") === 0) return;
+    img.dataset.jpSkeleton = "1";
+    img.classList.add("jp-image-loading");
+    if (img.complete) {
+      if (img.naturalWidth > 0) {
+        img.classList.remove("jp-image-loading", "jp-image-error");
+        img.classList.add("jp-image-ready");
+      } else {
+        img.classList.remove("jp-image-loading", "jp-image-ready");
+        img.classList.add("jp-image-error");
+      }
+    }
+  }
+  function jpScanImages(root) {
+    if (!root) return;
+    if (root.nodeType === 1 && root.tagName === "IMG") jpMarkImage(root);
+    if (root.querySelectorAll) root.querySelectorAll("img").forEach(jpMarkImage);
+  }
+  document.addEventListener("load", function (e) {
+    var img = e.target;
+    if (img && img.tagName === "IMG" && img.dataset.jpSkeleton === "1") {
+      img.classList.remove("jp-image-loading", "jp-image-error");
+      img.classList.add("jp-image-ready");
+    }
+  }, true);
+  document.addEventListener("error", function (e) {
+    var img = e.target;
+    if (img && img.tagName === "IMG" && img.dataset.jpSkeleton === "1") {
+      img.classList.remove("jp-image-loading", "jp-image-ready");
+      img.classList.add("jp-image-error");
+    }
+  }, true);
+
+  document.addEventListener("click", function (e) {
+    var pickedRole = e.target.closest && e.target.closest(".jp-login-option");
+    if (pickedRole) {
+      var roleMenu = pickedRole.closest(".jp-login-menu");
+      if (roleMenu) roleMenu.removeAttribute("open");
+    }
+    $$(".jp-login-menu[open]").forEach(function (menu) {
+      if (!menu.contains(e.target)) menu.removeAttribute("open");
+    });
+  });
+  window.addEventListener("hashchange", function () {
+    $$(".jp-login-menu[open]").forEach(function (menu) { menu.removeAttribute("open"); });
+  });
+
+  /* ---------------------------------------------------------
      12. BOOT
      --------------------------------------------------------- */
   document.addEventListener("DOMContentLoaded", function () {
@@ -4302,6 +5044,17 @@ body textarea:focus {
     navRoot = $("#nav-root"); app = $("#main"); footRoot = $("#foot-root"); modalRoot = $("#modal-root");
     if (!location.hash || location.hash.charAt(1) !== "/") { if (location.hash) history.replaceState(null, "", location.pathname + location.search + "#/"); }
     onRoute();
+    jpScanImages(document);
+    if (window.MutationObserver) {
+      var jpImageObserver = new MutationObserver(function (records) {
+        records.forEach(function (record) {
+          record.addedNodes.forEach(function (node) {
+            if (node.nodeType === 1) jpScanImages(node);
+          });
+        });
+      });
+      jpImageObserver.observe(document.body, { childList: true, subtree: true });
+    }
   });
 })();
 
