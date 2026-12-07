@@ -1,0 +1,170 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    function hasProfile() {
+      return signedIn() && exists(userPath(request.auth.uid));
+    }
+
+    function profile() {
+      return get(userPath(request.auth.uid)).data;
+    }
+
+    function active() {
+      return hasProfile() && profile().active == true;
+    }
+
+    function role() {
+      return active() ? profile().role : '';
+    }
+
+    function isStaff() {
+      return active() && role() in ['staff', 'admin', 'owner'];
+    }
+
+    function isAdmin() {
+      return active() && role() in ['admin', 'owner'];
+    }
+
+    function isOwner() {
+      return active() && role() == 'owner';
+    }
+
+    function validTeamRole(value) {
+      return value in ['staff', 'admin', 'owner'];
+    }
+
+    match /guestProfiles/{uid} {
+      // Guest profile data is private to that guest, even from resort management.
+      allow read, create, update, delete: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /teamRequests/{uid} {
+      // An applicant can request access only for their own authenticated account.
+      allow create: if signedIn()
+                    && request.auth.uid == uid
+                    && request.resource.data.uid == uid
+                    && request.resource.data.status == 'pending'
+                    && validTeamRole(request.resource.data.requestedRole)
+                    && request.resource.data.email is string
+                    && request.resource.data.email.size() > 3
+                    && request.resource.data.email.size() < 255
+                    && request.resource.data.name is string
+                    && request.resource.data.name.size() > 0
+                    && request.resource.data.name.size() < 120;
+
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+
+      // An applicant may resubmit only after a previous request was rejected.
+      allow update: if (
+                      signedIn()
+                      && request.auth.uid == uid
+                      && resource.data.status == 'rejected'
+                      && request.resource.data.status == 'pending'
+                      && validTeamRole(request.resource.data.requestedRole)
+                      && request.resource.data.diff(resource.data).affectedKeys()
+                           .hasOnly(['uid', 'name', 'email', 'requestedRole', 'provider', 'status', 'createdAt', 'updatedAt'])
+                    )
+                    || (
+                      isOwner()
+                      && request.resource.data.status in ['approved', 'rejected']
+                      && request.resource.data.diff(resource.data).affectedKeys()
+                           .hasOnly(['status', 'approvedRole', 'approvedAt', 'approvedBy', 'reviewedAt', 'reviewedBy', 'updatedAt'])
+                      && (request.resource.data.status != 'approved'
+                          || request.resource.data.approvedRole == resource.data.requestedRole)
+                    )
+                    || (
+                      isAdmin()
+                      && resource.data.requestedRole == 'staff'
+                      && request.resource.data.status in ['approved', 'rejected']
+                      && request.resource.data.diff(resource.data).affectedKeys()
+                           .hasOnly(['status', 'approvedRole', 'approvedAt', 'approvedBy', 'reviewedAt', 'reviewedBy', 'updatedAt'])
+                      && (request.resource.data.status != 'approved'
+                          || request.resource.data.approvedRole == 'staff')
+                    );
+
+      allow delete: if isOwner();
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+
+      // The owner may bootstrap or assign any role. Admin-created accounts are
+      // provisioned by the callable Cloud Function; request approvals are atomic.
+      allow create: if isOwner()
+                    || (
+                      isAdmin()
+                      && request.resource.data.role == 'staff'
+                      && getAfter(/databases/$(database)/documents/teamRequests/$(uid)).data.status == 'approved'
+                      && getAfter(/databases/$(database)/documents/teamRequests/$(uid)).data.approvedRole == 'staff'
+                      && getAfter(/databases/$(database)/documents/teamRequests/$(uid)).data.approvedBy == request.auth.uid
+                    );
+
+      allow update: if isOwner()
+                    || (
+                      isAdmin()
+                      && resource.data.role == 'staff'
+                      && request.resource.data.role == 'staff'
+                      && request.resource.data.diff(resource.data).affectedKeys()
+                           .hasOnly(['active', 'name'])
+                    );
+
+      allow delete: if isOwner();
+    }
+
+    match /bookings/{id} {
+      // Public guests may submit a pending request; it is not a confirmed booking.
+      allow create: if request.resource.data.status == 'pending'
+                    && request.resource.data.reference == id
+                    && request.resource.data.guest.fullName is string
+                    && request.resource.data.guest.fullName.size() < 120;
+
+      allow read: if isStaff();
+
+      // Staff can process operational fields. Financial and pricing changes are
+      // restricted to administrators and the owner.
+      allow update: if isAdmin()
+                    || (
+                      isStaff()
+                      && request.resource.data.diff(resource.data).affectedKeys()
+                           .hasOnly(['status', 'notes', 'updatedAt'])
+                    );
+
+      allow delete: if isAdmin();
+    }
+
+    match /enquiries/{id} {
+      allow create: if request.resource.data.status == 'new'
+                    && request.resource.data.message is string
+                    && request.resource.data.message.size() < 2000;
+
+      allow read: if isStaff();
+
+      allow update: if isAdmin()
+                    || (
+                      isStaff()
+                      && request.resource.data.diff(resource.data).affectedKeys()
+                           .hasOnly(['status', 'updatedAt'])
+                    );
+
+      allow delete: if isAdmin();
+    }
+
+    match /activity/{id} {
+      allow create: if isStaff();
+      allow read: if isAdmin();
+    }
+
+    match /settings/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}
