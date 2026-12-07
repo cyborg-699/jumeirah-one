@@ -2694,6 +2694,220 @@ body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom))
   .jp-login-popover { animation:none !important; }
   .jp-date-trigger { transition:none !important; }
 }
+
+/* ======================================================================
+   ROLE-SPECIFIC WORKSPACES — Jumeirah Palms
+   Staff: calm operational workspace. Admin: management console.
+   Owner: dark executive board with business intelligence hierarchy.
+   ====================================================================== */
+.staff-portal { min-height:100vh; --portal-bg:#eef2ee; --portal-surface:#fff; --portal-ink:#263a32; --portal-muted:#718077; --portal-accent:#6f8d79; --portal-line:rgba(47,73,58,.13); background:var(--portal-bg); color:var(--portal-ink); }
+.staff-portal .s-top { background:#243a31; border-bottom:1px solid rgba(255,255,255,.08); }
+.staff-portal .s-tag { border-color:rgba(255,255,255,.19); color:rgba(255,255,255,.7); }
+.staff-portal .s-live { color:#c6e5cf; }
+.portal-top-spacer { flex:1; }
+.staff-portal .s-shell { max-width:1580px; }
+.staff-portal .s-side { background:transparent; }
+.staff-portal .s-side button { color:var(--portal-muted); border:1px solid transparent; }
+.staff-portal .s-side button:hover { background:rgba(255,255,255,.75); color:var(--portal-ink); }
+.staff-portal .s-side button[aria-current="page"] { color:#fff; background:var(--portal-ink); box-shadow:0 12px 28px rgba(31,51,42,.16); }
+.staff-portal .s-side button[aria-current="page"] .icon { color:#d7c59b; }
+.staff-portal .s-side em { background:#d8e5d9; color:#2e4a39; }
+.portal-intro { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin:8px 0 26px; padding:8px 0 22px; border-bottom:1px solid var(--portal-line); }
+.portal-intro-kicker { font-size:.62rem; font-weight:800; letter-spacing:.2em; color:var(--portal-accent); margin-bottom:9px; }
+.portal-intro h1 { font-family:var(--font-serif); font-size:clamp(2.1rem,4vw,3.35rem); line-height:.98; letter-spacing:-.025em; color:var(--portal-ink); }
+.portal-intro > div:first-child > p:last-child { color:var(--portal-muted); font-size:.86rem; max-width:620px; line-height:1.7; margin-top:12px; }
+.portal-date { text-align:right; flex:0 0 auto; display:grid; gap:4px; color:var(--portal-muted); font-size:.7rem; }
+.portal-date span { font-size:.56rem; font-weight:800; letter-spacing:.16em; }
+.portal-date b { color:var(--portal-ink); font-size:.77rem; font-weight:700; }
+.portal-content { min-width:0; padding-bottom:26px; }
+.staff-portal .s-stat,.staff-portal .s-panel,.staff-portal .s-card,.staff-portal .s-empty { background:var(--portal-surface); color:var(--portal-ink); border:1px solid var(--portal-line); box-shadow:0 12px 32px rgba(34,52,42,.045); }
+.staff-portal .s-stat { border-top:3px solid var(--portal-accent); }
+.staff-portal .s-panel h3 { color:var(--portal-ink); }
+.staff-portal .s-mini li + li { border-color:var(--portal-line); }
+.staff-portal .s-mini button:hover { color:var(--portal-accent); }
+.staff-portal .s-row { background:var(--portal-surface); color:var(--portal-ink); border:1px solid var(--portal-line); box-shadow:0 8px 20px rgba(34,52,42,.035); }
+.staff-portal .s-row small,.staff-portal .s-row span>small { color:var(--portal-muted); }
+.staff-portal .s-head { background:transparent; border:0; box-shadow:none; color:var(--portal-muted); }
+.staff-portal .s-tools .pill[aria-selected="true"] { background:var(--portal-ink); color:#fff; border-color:var(--portal-ink); }
+.staff-portal .s-search input { background:var(--portal-surface); border-color:var(--portal-line); }
+.staff-portal .s-login { background:linear-gradient(140deg,#1d352d,#496b58); }
+.staff-portal .s-login-card { border:1px solid rgba(255,255,255,.55); box-shadow:0 28px 85px rgba(9,27,18,.25); }
+
+/* Front-line operations: sage, linen and clear task hierarchy. */
+.staff-portal--operations { --portal-bg:#edf2ed; --portal-surface:#fffefa; --portal-ink:#263a32; --portal-muted:#718077; --portal-accent:#6f8d79; --portal-line:rgba(47,73,58,.13); }
+.staff-portal--operations .s-top { background:linear-gradient(115deg,#20372e,#3e5f4c); }
+.staff-portal--operations .portal-intro { border-bottom-color:rgba(62,95,76,.18); }
+.ops-summary-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; }
+.ops-stat { min-width:0; padding:16px 17px; border-radius:18px; border:1px solid rgba(63,91,69,.12); background:rgba(255,254,250,.94); display:grid; gap:7px; box-shadow:0 9px 24px rgba(44,68,50,.04); }
+.ops-stat-icon { width:31px; height:31px; display:grid; place-items:center; border-radius:11px; background:#e7eee6; color:#4e7157; }
+.ops-stat-icon .icon { width:16px; height:16px; }
+.ops-stat p { color:#758078; font-size:.67rem; line-height:1.35; min-height:2em; }
+.ops-stat b { font-family:var(--font-serif); font-size:2.05rem; line-height:1; color:#263a32; }
+.ops-panel { border-radius:20px; }
+.ops-panel-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:8px; }
+.ops-panel-heading .eyebrow { margin-bottom:4px; }
+.ops-text-link { color:#587c61; font-weight:700; font-size:.72rem; white-space:nowrap; }
+.ops-enquiry-list { list-style:none; padding:0; margin:4px 0 0; }
+.ops-enquiry-list li { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; border-top:1px solid var(--portal-line); }
+.ops-enquiry-list li span { min-width:0; }
+.ops-enquiry-list b,.ops-enquiry-list small { display:block; }
+.ops-enquiry-list b { font-size:.8rem; }
+.ops-enquiry-list small { color:var(--portal-muted); font-size:.67rem; margin-top:3px; }
+.ops-enquiry-list button { color:#4e7157; font-size:.7rem; font-weight:800; }
+.ops-shift-note { display:flex; align-items:flex-start; gap:13px; margin-top:18px; padding:17px 19px; border:1px solid rgba(72,106,80,.14); border-radius:17px; background:#e4ece3; color:#344b39; }
+.ops-shift-note>span { width:32px; height:32px; display:grid; place-items:center; background:#fff; border-radius:11px; flex:none; }
+.ops-shift-note>span .icon { width:17px; }
+.ops-shift-note b { font-size:.81rem; }
+.ops-shift-note p { color:#617367; font-size:.73rem; line-height:1.6; margin-top:3px; }
+
+/* Management: structured console, cool slate and restrained brass. */
+.staff-portal--management { --portal-bg:#eef0f3; --portal-surface:#fff; --portal-ink:#1d3441; --portal-muted:#6e7b83; --portal-accent:#987a53; --portal-line:rgba(29,52,65,.13); }
+.staff-portal--management .s-top { background:linear-gradient(110deg,#182f3c,#2b4b5a 72%,#7a6247); }
+.staff-portal--management .s-side button[aria-current="page"] { background:linear-gradient(120deg,#1b3442,#315566); }
+.staff-portal--management .s-side em { background:#e9dfd0; color:#725b3e; }
+.staff-portal--management .s-stat { border-top-color:#9a7c54; }
+.staff-portal--management .s-tools .pill[aria-selected="true"] { background:#213d4b; border-color:#213d4b; }
+.management-stats .s-stat { min-height:122px; }
+.management-shortcuts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; }
+.management-shortcuts button { display:grid; gap:7px; text-align:left; padding:18px; border-radius:17px; border:1px solid rgba(29,52,65,.13); background:#fff; color:#1d3441; box-shadow:0 9px 24px rgba(29,52,65,.04); }
+.management-shortcuts button:hover { transform:translateY(-2px); border-color:rgba(152,122,83,.48); }
+.management-shortcuts button>span { width:34px; height:34px; display:grid; place-items:center; border-radius:11px; background:#f0ece5; color:#856b48; }
+.management-shortcuts button .icon { width:17px; height:17px; }
+.management-shortcuts b { font-size:.8rem; }
+.management-shortcuts small { color:#73808a; font-size:.68rem; line-height:1.5; }
+
+/* Owner board: executive dark mode with a business-first information hierarchy. */
+.staff-portal--executive { --portal-bg:#171916; --portal-surface:#222620; --portal-ink:#f4eee2; --portal-muted:#aaa99e; --portal-accent:#c5a66c; --portal-line:rgba(218,195,151,.15); background:#171916; color:#f4eee2; }
+.staff-portal--executive .s-top { background:linear-gradient(110deg,#171916,#28251e 74%,#493a28); border-bottom:1px solid rgba(218,195,151,.2); }
+.staff-portal--executive .s-tag { color:#c6b58f; border-color:rgba(218,195,151,.22); }
+.staff-portal--executive .s-live { color:#b6d6b9; }
+.staff-portal--executive .s-shell { grid-template-columns:250px minmax(0,1fr); }
+.staff-portal--executive .s-side { background:linear-gradient(180deg,#201f1a,#1b1d19); border:1px solid rgba(218,195,151,.13); border-radius:22px; padding:17px 12px; margin-top:28px; }
+.staff-portal--executive .s-side button { color:#b7b1a4; }
+.staff-portal--executive .s-side button:hover { background:rgba(197,166,108,.1); color:#f4eee2; }
+.staff-portal--executive .s-side button[aria-current="page"] { color:#1d1c17; background:linear-gradient(115deg,#d6bd86,#b4945b); box-shadow:0 9px 24px rgba(0,0,0,.22); }
+.staff-portal--executive .s-side button[aria-current="page"] .icon { color:#49371d; }
+.staff-portal--executive .s-side em { background:#312d23; color:#e0c991; }
+.staff-portal--executive .s-side hr { border-color:rgba(218,195,151,.17); }
+.staff-portal--executive .portal-intro { border-color:rgba(218,195,151,.19); }
+.staff-portal--executive .portal-intro-kicker { color:#c5a66c; }
+.staff-portal--executive .portal-intro h1 { color:#f4eee2; }
+.staff-portal--executive .portal-intro > div:first-child > p:last-child,.staff-portal--executive .portal-date { color:#aaa99e; }
+.staff-portal--executive .portal-date b { color:#e6d7b7; }
+.staff-portal--executive .s-stat,.staff-portal--executive .s-panel,.staff-portal--executive .s-card,.staff-portal--executive .s-empty { background:#222620; color:#f4eee2; border-color:rgba(218,195,151,.13); box-shadow:0 14px 38px rgba(0,0,0,.16); }
+.staff-portal--executive .s-stat { border-top-color:#c5a66c; }
+.staff-portal--executive .s-stat .eyebrow,.staff-portal--executive .s-panel .eyebrow { color:#c3a66f; }
+.staff-portal--executive .s-panel h3,.staff-portal--executive .s-mini button { color:#f4eee2; }
+.staff-portal--executive .s-mini li + li { border-color:rgba(218,195,151,.12); }
+.staff-portal--executive .s-mini li small,.staff-portal--executive .s-row small { color:#aaa99e; }
+.staff-portal--executive .s-row { background:#222620; color:#f4eee2; border-color:rgba(218,195,151,.13); }
+.staff-portal--executive .s-head { background:transparent; color:#aaa99e; border:0; }
+.staff-portal--executive .s-tools .pill[aria-selected="true"] { background:#c5a66c; border-color:#c5a66c; color:#211f19; }
+.staff-portal--executive .s-search input { background:#222620; color:#f4eee2; border-color:rgba(218,195,151,.22); }
+.staff-portal--executive .owner-executive-banner { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; padding:27px 30px; border-radius:22px; background:radial-gradient(circle at 80% 20%,rgba(197,166,108,.19),transparent 37%),linear-gradient(120deg,#28271f,#333025 70%,#51412a); border:1px solid rgba(218,195,151,.26); }
+.owner-kicker { color:#d2b77f; font-size:.59rem; font-weight:800; letter-spacing:.2em; margin-bottom:11px; }
+.staff-portal--executive .owner-executive-banner h2 { font-size:clamp(2rem,4vw,3.1rem); color:#f6eedf; }
+.staff-portal--executive .owner-executive-banner p:not(.owner-kicker) { color:#c0b9aa; font-size:.78rem; margin-top:8px; }
+.owner-banner-date { display:grid; gap:5px; text-align:right; color:#c0b9aa; }
+.owner-banner-date span { font-size:.55rem; letter-spacing:.18em; color:#c5a66c; font-weight:800; }
+.owner-banner-date b { color:#f1e4c8; font-size:.85rem; }
+.owner-banner-date small { font-size:.62rem; }
+.owner-kpi-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:15px; }
+.owner-kpi { min-width:0; padding:17px 18px; border-radius:17px; background:linear-gradient(145deg,#252923,#20231e); border:1px solid rgba(218,195,151,.14); }
+.owner-kpi>span { width:30px; height:30px; display:grid; place-items:center; border-radius:10px; background:rgba(197,166,108,.12); color:#d0b57d; }
+.owner-kpi .icon { width:16px; height:16px; }
+.owner-kpi p { color:#aaa99e; font-size:.65rem; margin-top:11px; line-height:1.4; min-height:2.6em; }
+.owner-kpi b { display:block; color:#f4ead5; font-family:var(--font-serif); font-size:clamp(1.25rem,2vw,1.9rem); line-height:1.1; margin-top:4px; overflow-wrap:anywhere; }
+.owner-board-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.owner-panel { border-radius:19px; }
+.owner-panel-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:10px; }
+.owner-link { color:#d3b77d; font-size:.68rem; font-weight:800; white-space:nowrap; }
+.owner-finance-lines { display:grid; margin-top:7px; }
+.owner-finance-lines>div { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:13px 0; border-top:1px solid rgba(218,195,151,.12); }
+.owner-finance-lines span { color:#aaa99e; font-size:.7rem; }
+.owner-finance-lines b { color:#efe2c7; font-size:.92rem; white-space:nowrap; }
+.owner-footnote { color:#88897f; font-size:.6rem; line-height:1.55; margin-top:9px; }
+.owner-control-list { display:grid; margin-top:8px; }
+.owner-control-list button { display:flex; align-items:center; gap:10px; padding:12px 0; border-top:1px solid rgba(218,195,151,.12); color:#eee4d0; font-size:.74rem; text-align:left; }
+.owner-control-list button>span { width:28px; height:28px; display:grid; place-items:center; border-radius:9px; background:rgba(197,166,108,.12); color:#d3b77d; }
+.owner-control-list .icon { width:15px; height:15px; }
+.owner-control-list button i { margin-left:auto; color:#c5a66c; font-style:normal; }
+.staff-portal--executive .s-badge.s-role-owner { background:#d1b779; color:#211f19; }
+
+@media (max-width:1100px) {
+  .ops-summary-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .owner-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:760px) {
+  .portal-intro { align-items:flex-start; flex-direction:column; margin-top:2px; gap:12px; }
+  .portal-date { text-align:left; }
+  .ops-summary-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .management-shortcuts { grid-template-columns:1fr; }
+  .owner-executive-banner { flex-direction:column; align-items:flex-start !important; padding:22px !important; }
+  .owner-banner-date { text-align:left; }
+  .owner-board-grid { grid-template-columns:1fr; }
+}
+@media (max-width:520px) {
+  .staff-portal .s-top-in { gap:8px; padding:10px 12px !important; }
+  .staff-portal .s-tag { font-size:.55rem; letter-spacing:.12em; padding-left:8px; }
+  .staff-portal .s-top .logo .word { display:none; }
+  .staff-portal .s-who { gap:5px; font-size:.65rem; }
+  .staff-portal .s-top .btn { padding:8px 10px; font-size:.62rem; }
+  .portal-intro h1 { font-size:2.35rem; }
+  .ops-summary-grid { gap:8px; }
+  .ops-stat { padding:13px; }
+  .ops-stat b { font-size:1.8rem; }
+  .owner-kpi-grid { gap:8px; }
+  .owner-kpi { padding:13px; }
+  .owner-kpi b { font-size:1.25rem; }
+  .owner-finance-lines>div { align-items:flex-start; flex-direction:column; gap:4px; }
+  .staff-portal--executive .s-side { background:rgba(34,38,32,.94) !important; border-color:rgba(218,195,151,.23) !important; }
+  .staff-portal--executive .s-side button { color:#c4bdaf !important; }
+  .staff-portal--executive .s-side button[aria-current="page"] { background:linear-gradient(120deg,#d6bd86,#b4945b) !important; color:#211f19 !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .management-shortcuts button { transition:none !important; }
+}
+
+
+/* ---------- Guest identity + approval-gated team registration ---------- */
+.auth-page { min-height:68vh; padding:clamp(104px,13vh,150px) 18px 80px; display:grid; place-items:center; background:radial-gradient(900px 480px at 50% 0,rgba(168,187,193,.28),transparent 65%),linear-gradient(180deg,#f8f7f2,#ece8df); }
+.auth-team-page { background:radial-gradient(900px 500px at 70% 0,rgba(197,166,108,.16),transparent 66%),linear-gradient(180deg,#eeeae1,#f8f6ef); }
+.auth-card { width:min(100%,560px); padding:clamp(24px,5vw,42px); border:1px solid rgba(39,76,96,.12); border-radius:28px; background:rgba(253,252,248,.94); box-shadow:0 28px 80px rgba(30,42,44,.12); }
+.auth-card h1 { font-size:clamp(2.2rem,6vw,3.6rem); color:#274c60; }
+.auth-back { display:inline-block; margin-bottom:30px; color:#79583f; font-size:.75rem; font-weight:700; }
+.auth-form { display:grid; gap:15px; }
+.auth-provider-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:24px; }
+.auth-provider { min-height:50px; display:flex; align-items:center; justify-content:center; gap:9px; padding:10px 12px; border:1px solid rgba(39,76,96,.18); border-radius:14px; background:#fff; color:#233e4b; font-size:.76rem; font-weight:700; transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
+.auth-provider:hover { transform:translateY(-2px); border-color:rgba(121,88,63,.5); box-shadow:0 9px 24px rgba(39,76,96,.1); }
+.auth-provider svg { width:19px; height:19px; flex:0 0 19px; }
+.auth-provider-note,.auth-privacy { color:rgba(39,76,96,.62); font-size:.67rem; line-height:1.6; margin-top:10px; }
+.auth-divider { display:flex; align-items:center; gap:12px; margin:22px 0 18px; color:rgba(39,76,96,.46); font-size:.65rem; text-transform:uppercase; letter-spacing:.13em; }
+.auth-divider:before,.auth-divider:after { content:""; height:1px; flex:1; background:rgba(39,76,96,.14); }
+.auth-switch { margin-top:20px; text-align:center; color:rgba(39,76,96,.7); font-size:.76rem; }
+.auth-switch a,.auth-prefilled a,.jp-team-request-link { color:#79583f; font-weight:800; text-decoration:underline; text-underline-offset:3px; }
+.auth-prefilled,.auth-account-hint { display:flex; align-items:center; gap:8px; padding:12px 14px; border:1px solid rgba(63,127,92,.2); border-radius:13px; background:rgba(63,127,92,.07); color:#315e48; font-size:.75rem; line-height:1.55; }
+.auth-prefilled a { margin-left:auto; white-space:nowrap; }
+.auth-account-hint { display:block; margin-top:18px; }
+.auth-prefilled .icon { flex:0 0 16px; }
+.auth-request-summary { display:grid; grid-template-columns:1fr auto; gap:9px 20px; margin-top:24px; padding:18px; border:1px solid rgba(39,76,96,.12); border-radius:16px; background:rgba(39,76,96,.035); font-size:.75rem; }
+.auth-request-summary span { color:rgba(39,76,96,.55); }
+.auth-status-pending { color:#9a6e24; }
+.auth-owner-only { color:#9a6e24; font-size:.69rem; font-weight:700; }
+.approval-page { display:grid; gap:18px; }
+.approval-list { display:grid; gap:10px; }
+.approval-row { display:grid; grid-template-columns:minmax(0,1fr) 160px auto; align-items:center; gap:16px; padding:15px 17px; border:1px solid rgba(39,76,96,.13); border-radius:16px; background:rgba(255,255,255,.72); }
+.approval-person { display:flex; align-items:center; gap:11px; min-width:0; }
+.approval-person>div { display:grid; gap:3px; min-width:0; }
+.approval-person b { font-size:.79rem; }
+.approval-person small { color:rgba(39,76,96,.58); font-size:.66rem; overflow-wrap:anywhere; }
+.approval-role { display:grid; gap:4px; }
+.approval-role span { color:rgba(39,76,96,.55); font-size:.62rem; text-transform:uppercase; letter-spacing:.09em; }
+.approval-role b { font-size:.75rem; }
+.approval-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:7px; }
+.jp-team-request-link { display:block; text-align:center; margin-top:12px; font-size:.72rem; }
+@media(max-width:650px) { .auth-provider-grid { grid-template-columns:1fr; } .auth-card { border-radius:22px; } .auth-prefilled { align-items:flex-start; flex-wrap:wrap; } .auth-prefilled a { margin-left:24px; } .approval-row { grid-template-columns:1fr; align-items:flex-start; } .approval-actions { justify-content:flex-start; } .approval-role { padding-left:48px; } .auth-request-summary { grid-template-columns:1fr; gap:4px; } .auth-request-summary b { margin-bottom:8px; } }
+
 </style>
 
 </head>
@@ -2727,11 +2941,38 @@ body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom))
         var list = function (snap) { return snap.docs.map(function (d) { return Object.assign({ _id: d.id }, d.data()); }); };
         window.JPFB = {
           ready: true,
-          onAuth: function (cb) { return Au.onAuthStateChanged(auth, function (u) { cb(u ? { uid: u.uid, email: u.email } : null); }); },
+          onAuth: function (cb) { return Au.onAuthStateChanged(auth, function (u) { cb(u ? { uid: u.uid, email: u.email, displayName: u.displayName || "", photoURL: u.photoURL || "", providerId: (u.providerData && u.providerData[0] && u.providerData[0].providerId) || "password" } : null); }); },
           signIn: function (e, p) { return Au.signInWithEmailAndPassword(auth, e, p); },
+          createAccount: function (e, p) { return Au.createUserWithEmailAndPassword(auth, e, p); },
+          signInProvider: function (kind) {
+            var provider;
+            if (kind === "google") { provider = new Au.GoogleAuthProvider(); provider.setCustomParameters({ prompt: "select_account" }); }
+            else if (kind === "apple") { provider = new Au.OAuthProvider("apple.com"); provider.addScope("email"); provider.addScope("name"); }
+            else if (kind === "microsoft") { provider = new Au.OAuthProvider("microsoft.com"); provider.addScope("email"); }
+            else if (kind === "facebook") { provider = new Au.FacebookAuthProvider(); provider.addScope("email"); }
+            else return Promise.reject(new Error("Unsupported sign-in provider."));
+            return Au.signInWithPopup(auth, provider);
+          },
           signOut: function () { return Au.signOut(auth); },
           resetPassword: function (e) { return Au.sendPasswordResetEmail(auth, e); },
           getProfile: async function (uid) { var s = await F.getDoc(F.doc(db, "users", uid)); return s.exists() ? s.data() : null; },
+          getGuestProfile: async function (uid) { var s = await F.getDoc(F.doc(db, "guestProfiles", uid)); return s.exists() ? s.data() : null; },
+          saveGuestProfile: function (uid, data) { return F.setDoc(F.doc(db, "guestProfiles", uid), Object.assign({}, data, { uid: uid, updatedAt: new Date().toISOString() }), { merge: true }); },
+          getTeamRequest: async function (uid) { var s = await F.getDoc(F.doc(db, "teamRequests", uid)); return s.exists() ? Object.assign({ uid: s.id }, s.data()) : null; },
+          createTeamRequest: async function (uid, data) {
+            var ref = F.doc(db, "teamRequests", uid), existing = await F.getDoc(ref);
+            if (existing.exists() && existing.data().status === "pending") return existing.data();
+            var payload = Object.assign({}, data, { uid: uid, status: "pending", createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() });
+            await F.setDoc(ref, payload, { merge: true }); return payload;
+          },
+          subscribeTeamRequests: function (cb, err) { return F.onSnapshot(F.query(F.collection(db, "teamRequests"), F.orderBy("createdAt", "desc"), F.limit(200)), function (snap) { cb(snap.docs.map(function (d) { return Object.assign({ uid: d.id }, d.data()); })); }, err); },
+          approveTeamRequest: function (uid, request, approver) {
+            var batch = F.writeBatch(db), userRef = F.doc(db, "users", uid), requestRef = F.doc(db, "teamRequests", uid), approvedAt = new Date().toISOString();
+            batch.set(userRef, { uid: uid, name: request.name || "", email: request.email || "", role: request.requestedRole, active: true, approvedAt: approvedAt, approvedBy: approver.uid || "", createdAt: request.createdAt || approvedAt }, { merge: true });
+            batch.update(requestRef, { status: "approved", approvedRole: request.requestedRole, approvedAt: approvedAt, approvedBy: approver.uid || "", updatedAt: approvedAt });
+            return batch.commit();
+          },
+          rejectTeamRequest: function (uid, approver) { return F.updateDoc(F.doc(db, "teamRequests", uid), { status: "rejected", reviewedAt: new Date().toISOString(), reviewedBy: approver.uid || "" }); },
           createBooking: function (b) { return F.setDoc(F.doc(db, "bookings", b.reference), b); },
           updateBooking: function (id, patch) { return F.updateDoc(F.doc(db, "bookings", id), patch); },
           subscribeBookings: function (cb, err) { return F.onSnapshot(F.query(F.collection(db, "bookings"), F.orderBy("createdAt", "desc"), F.limit(500)), function (s) { cb(list(s)); }, err); },
@@ -2830,9 +3071,6 @@ body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom))
   ];
   var MAX_ROOMS = 4, MAX_ADULTS = 8, MAX_CHILDREN = 6;
 
-  // Staff portal demo passcode (client-side only, NOT real security).
-  // FIREBASE: replace with Firebase Authentication (email/password) + Firestore security rules.
-  var STAFF_PASSCODE = "staff-demo";
 
   var SEASON_LABELS = { low: "Low season", mid: "Mid season", easter: "Easter", festive: "December festive" };
   var SEASON_CAL = [
@@ -3284,7 +3522,7 @@ body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom))
     return new Promise(function (res, rej) { var t = setTimeout(function () { rej(new Error("timeout")); }, ms); p.then(function (v) { clearTimeout(t); res(v); }, function (e) { clearTimeout(t); rej(e); }); });
   }
   var Data = (function () {
-    var listeners = [], bc = null, cloudOn = false, cache = { b: [], e: [], u: [], a: [] }, unsubs = [];
+    var listeners = [], bc = null, cloudOn = false, cache = { b: [], e: [], u: [], a: [], r: [] }, unsubs = [];
     try { bc = new BroadcastChannel("jpr-sync"); bc.onmessage = function () { emit(); }; } catch (e) { bc = null; }
     function emit() { listeners.forEach(function (f) { try { f(); } catch (e) { /* ignore */ } }); }
     window.addEventListener("storage", function (e) { if (e.key && e.key.indexOf(PREFIX) === 0) emit(); });
@@ -3306,13 +3544,15 @@ body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom))
         if (rank >= 2) {
           unsubs.push(f.subscribeUsers(function (l) { cache.u = l; emit(); }, onErr));
           unsubs.push(f.subscribeActivity(function (l) { cache.a = l; emit(); }, onErr));
+          unsubs.push(f.subscribeTeamRequests(function (l) { cache.r = l; emit(); }, onErr));
         }
       },
-      stopCloud: function () { unsubs.forEach(function (u) { try { u(); } catch (e) { /* ignore */ } }); unsubs = []; cloudOn = false; cache = { b: [], e: [], u: [], a: [] }; },
+      stopCloud: function () { unsubs.forEach(function (u) { try { u(); } catch (e) { /* ignore */ } }); unsubs = []; cloudOn = false; cache = { b: [], e: [], u: [], a: [], r: [] }; },
       listBookings: function () { return cloudOn ? cache.b : readLocal("bookings", []); },
       listEnquiries: function () { return cloudOn ? cache.e : readLocal("enquiries", []); },
       listUsers: function () { return cache.u; },
       listActivity: function () { return cloudOn ? cache.a : readLocal("activity", []); },
+      listTeamRequests: function () { return cloudOn ? cache.r : []; },
       // returns Promise<{sent:boolean, mode:"cloud"|"local"}>
       addBooking: function (b) {
         writeLocal("last-booking-request", b);
@@ -3363,8 +3603,9 @@ body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom))
     filter: "all", galCat: "All", lb: null, faqOpen: "f1",
     step: 0, stayError: null, guestErrors: {}, busy: false,
     contact: { v: { name: "", email: "", phone: "", message: "" }, e: {}, done: false },
+    guest: { mode: "login", email: "", password: "", name: "", phone: "", whatsapp: "", country: "Kenya", err: null, busy: false, profile: null },
     menu: false, modal: null,
-    staff: { tab: "dashboard", filter: "all", q: "", email: "", pass: "", err: null, period: "90", calY: null, calM: null, chatSelected: "", chatMessage: "", nu: { name: "", email: "", role: "staff", password: "", e: {}, err: null } }
+    staff: { tab: "dashboard", filter: "all", q: "", email: "", pass: "", err: null, period: "90", calY: null, calM: null, chatSelected: "", chatMessage: "", apply: { name: "", email: "", role: "staff", password: "", err: null, busy: false }, nu: { name: "", email: "", role: "staff", password: "", e: {}, err: null } }
   };
   var app, navRoot, modalRoot, footRoot;
 
@@ -3863,7 +4104,8 @@ body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom))
         (S.stayError ? '<p role="alert" class="err-text">' + esc(S.stayError) + "</p>" : "") + "<div>" + btn("Continue", { size: "lg", act: "step0" }) + "</div></div>";
     } else if (S.step === 1) {
       var e = S.guestErrors;
-      h += '<div class="stack-5"><h2>Guest details</h2>' + field({ label: "Full name", req: true, path: "draft.guest.fullName", err: e.fullName, ac: "name" }) +
+      var guestPrompt = S.auth.status === "guest" ? '<p class="auth-prefilled">' + icon("check-circle") + ' Saved guest profile loaded. <a href="#/account">Manage your details</a>.</p>' : '<p class="auth-prefilled">Already have an account? <a href="#/account?next=/booking">Sign in to autofill your details</a> or <a href="#/account?next=/booking" data-act="guest-open-signup">create an account</a>.</p>';
+      h += '<div class="stack-5"><h2>Guest details</h2>' + guestPrompt + field({ label: "Full name", req: true, path: "draft.guest.fullName", err: e.fullName, ac: "name" }) +
         '<div class="form-grid cols-2">' + field({ label: "Email", req: true, type: "email", path: "draft.guest.email", err: e.email, ac: "email" }) + field({ label: "Phone number", req: true, type: "tel", path: "draft.guest.phone", err: e.phone, ac: "tel" }) +
         field({ label: "WhatsApp number", type: "tel", path: "draft.guest.whatsapp", err: e.whatsapp, hint: "Optional. Leave blank if the same as phone." }) + field({ label: "Country", req: true, path: "draft.guest.country", err: e.country, ac: "country-name" }) + "</div>" +
         field({ label: "Special requests", tag: "textarea", path: "draft.guest.specialRequests", err: e.specialRequests }) +
@@ -3918,11 +4160,10 @@ body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom))
   var cloudInit = false;
   S.auth = { status: "loading", user: null, profile: null, err: null, busy: false };
   function isStaffRoute() { return route.parts[0] === "staff"; }
-  function staffMode() { return fbReady() ? "cloud" : (window.JPFB_FAILED ? "local" : "wait"); }
-  function localAuthed() { try { return sessionStorage.getItem("jpr-staff") === "1"; } catch (e) { return false; } }
-  function staffRole() { return staffMode() === "local" ? "owner" : (S.auth.profile ? S.auth.profile.role : null); }
+  function staffMode() { return fbReady() ? "cloud" : (window.JPFB_FAILED ? "unavailable" : "wait"); }
+  function staffRole() { return S.auth.profile ? S.auth.profile.role : null; }
   function staffRank() { return ROLE_RANK[staffRole()] || 0; }
-  function staffName() { return staffMode() === "local" ? "Demo user" : (S.auth.profile && (S.auth.profile.name || S.auth.profile.email)) || (S.auth.user && S.auth.user.email) || ""; }
+  function staffName() { return (S.auth.profile && (S.auth.profile.name || S.auth.profile.email)) || (S.auth.user && S.auth.user.email) || ""; }
   function kes(n) { return "KES " + Math.round(n || 0).toLocaleString("en-KE"); }
   function kesShort(n) { return n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e3 ? Math.round(n / 1e3) + "k" : String(Math.round(n)); }
 
@@ -3931,7 +4172,7 @@ body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom))
   var ROLE_LABEL = { staff: "Staff / worker", admin: "Admin", owner: "Owner" };
   var STAFF_TABS = [
     ["dashboard", "Dashboard", "layout", 1], ["reservations", "Reservations", "calendar-check", 1], ["calendar", "Calendar", "calendar", 1], ["enquiries", "Enquiries", "message-square", 1], ["chat", "Client chat", "messages-square", 1],
-    ["insights", "Owner insights", "bar-chart", 3], ["team", "Team", "users", 2], ["rates", "Rates", "sliders", 2], ["activity", "Activity log", "activity", 2]
+    ["insights", "Owner insights", "bar-chart", 3], ["team", "Team", "users", 2], ["approvals", "Access requests", "user-check", 2], ["rates", "Rates", "sliders", 2], ["activity", "Activity log", "activity", 2]
   ];
   var PAY_METHODS = ["M-Pesa", "Cash", "Card", "Bank transfer", "Other"];
 
@@ -3985,26 +4226,89 @@ body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom))
     return { lines: lines, total: b.estimatedTotal };
   }
 
-  /* ---- login / gates ---- */
-  function connecting() { return '<section class="s-login"><div class="s-login-card text-center">' + logo("dark") + '<p class="small muted mt-6" role="status">Connecting to the reservations system…</p></div></section>'; }
-  function staffLogin(local) {
-    var st = S.staff;
-    return '<section class="s-login"><div class="s-login-card"><div class="s-login-logo">' + logo("dark") + '</div><h1>Team sign in</h1><p class="small muted mt-2">One secure sign-in for staff, administrators and owners. Your access level is loaded from your authorised Firebase account.</p>' +
-      '<form data-form="staff-login" novalidate class="mt-6" style="display:grid;gap:16px">' +
-      (local ? "" : field({ label: "Email", type: "email", path: "staff.email", ac: "username" })) +
-      field({ label: local ? "Passcode" : "Password", type: "password", path: "staff.pass", err: st.err, ac: "current-password" }) +
-      btn(S.auth.busy ? "Signing in…" : "Sign in", { type: "submit", block: true, size: "lg", disabled: S.auth.busy }) + "</form>" +
-      (local ? "" : '<p class="xs mt-4"><a href="#" data-act="staff-reset" class="gold-deep-text" style="text-decoration:underline">Forgot your password?</a></p>') +
-      '<div class="mt-6">' + notice(local ? "Offline demo mode: Firebase could not load, so data stays in this browser and the passcode is not secure. Passcode: <b>staff-demo</b>." : "Access is limited to authorised team members. Accounts are created by the resort owner or an admin.") + '</div><p class="xs mt-6 text-center"><a href="#/" class="gold-deep-text">← Back to the guest website</a></p></div></section>';
+  /* ---- guest and team identity helpers ---- */
+  function authProviderButtons(context) {
+    return '<div class="auth-provider-grid" aria-label="Alternative sign-in methods">' +
+      '<button type="button" class="auth-provider" data-auth-provider="google" data-auth-context="' + esc(context) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.56c2.08-1.92 3.28-4.74 3.28-8.09Z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.56-2.76c-.99.66-2.25 1.06-3.72 1.06-2.86 0-5.28-1.93-6.15-4.52H2.17v2.84A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.85 14.12A6.6 6.6 0 0 1 5.5 12c0-.74.13-1.46.35-2.12V7.04H2.17A11 11 0 0 0 1 12c0 1.78.43 3.46 1.17 4.96l3.68-2.84Z"/><path fill="#EA4335" d="M12 5.36c1.62 0 3.07.56 4.21 1.67l3.16-3.16C17.45 2.22 14.97 1 12 1a11 11 0 0 0-9.83 6.04l3.68 2.84C6.72 7.29 9.14 5.36 12 5.36Z"/></svg><span>Continue with Google</span></button>' +
+      '<button type="button" class="auth-provider" data-auth-provider="apple" data-auth-context="' + esc(context) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.98c.02 2.1 1.84 2.8 1.86 2.81-.02.05-.29 1.01-.96 2-.58.86-1.18 1.72-2.13 1.74-.93.02-1.23-.56-2.29-.56-1.06 0-1.39.54-2.27.58-.91.04-1.6-.93-2.18-1.79-1.19-1.73-2.1-4.88-.88-7.01.6-1.06 1.67-1.73 2.83-1.75.88-.02 1.71.61 2.26.61.55 0 1.58-.75 2.67-.64.46.02 1.75.19 2.58 1.42-.07.04-1.54.9-1.53 2.59ZM14.62 6.95c.48-.58.8-1.38.71-2.18-.69.03-1.52.46-2.02 1.04-.44.51-.83 1.33-.73 2.11.77.06 1.56-.39 2.04-.97Z"/></svg><span>Continue with Apple</span></button>' +
+      '<button type="button" class="auth-provider" data-auth-provider="microsoft" data-auth-context="' + esc(context) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F25022" d="M2 2h9.2v9.2H2z"/><path fill="#7FBA00" d="M12.8 2H22v9.2h-9.2z"/><path fill="#00A4EF" d="M2 12.8h9.2V22H2z"/><path fill="#FFB900" d="M12.8 12.8H22V22h-9.2z"/></svg><span>Continue with Microsoft</span></button>' +
+      '<button type="button" class="auth-provider" data-auth-provider="facebook" data-auth-context="' + esc(context) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12a12 12 0 1 0-13.88 11.86v-8.4H7.08V12h3.04V9.36c0-3 1.79-4.66 4.52-4.66 1.31 0 2.68.23 2.68.23v2.95h-1.51c-1.49 0-1.95.92-1.95 1.86V12h3.32l-.53 3.46h-2.79v8.4A12 12 0 0 0 24 12z"/></svg><span>Continue with Facebook</span></button>' +
+      '</div><p class="auth-provider-note">Google, Apple, Microsoft and Facebook need to be enabled and configured in Firebase Authentication before their buttons can sign users in.</p>';
   }
-  var RULES_TEXT = "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{db}/documents {\n    function role() { return get(/databases/$(db)/documents/users/$(request.auth.uid)).data.role; }\n    function active() { return get(/databases/$(db)/documents/users/$(request.auth.uid)).data.active != false; }\n    function isStaff() { return request.auth != null && active() && role() in ['staff','admin','owner']; }\n    function isAdmin() { return request.auth != null && active() && role() in ['admin','owner']; }\n    function isOwner() { return request.auth != null && active() && role() == 'owner'; }\n\n    match /users/{uid} {\n      allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());\n      allow create, update: if isOwner() || (isAdmin() && request.resource.data.role == 'staff');\n      allow delete: if isOwner();\n    }\n    match /bookings/{id} {\n      allow create: if request.resource.data.status == 'pending'\n                    && request.resource.data.reference == id\n                    && request.resource.data.guest.fullName is string\n                    && request.resource.data.guest.fullName.size() < 120;\n      allow read, update: if isStaff();\n      allow delete: if isAdmin();\n    }\n    match /enquiries/{id} {\n      allow create: if request.resource.data.status == 'new'\n                    && request.resource.data.message is string\n                    && request.resource.data.message.size() < 2000;\n      allow read, update: if isStaff();\n      allow delete: if isAdmin();\n    }\n    match /activity/{id} {\n      allow create: if isStaff();\n      allow read: if isAdmin();\n    }\n    match /settings/{doc} {\n      allow read: if true;\n      allow write: if isAdmin();\n    }\n  }\n}";
+  function authDivider() { return '<div class="auth-divider"><span>or continue with email</span></div>'; }
+  function applyGuestProfile(p) {
+    p = p || {}; S.guest.profile = p;
+    S.guest.name = p.name || p.displayName || S.guest.name || "";
+    S.guest.email = p.email || (S.auth.user && S.auth.user.email) || S.guest.email || "";
+    S.guest.phone = p.phone || S.guest.phone || ""; S.guest.whatsapp = p.whatsapp || S.guest.whatsapp || "";
+    S.guest.country = p.country || S.guest.country || "Kenya";
+    S.draft.guest.fullName = S.guest.name; S.draft.guest.email = S.guest.email;
+    S.draft.guest.phone = S.guest.phone; S.draft.guest.whatsapp = S.guest.whatsapp; S.draft.guest.country = S.guest.country;
+  }
+  function guestAccountPage() {
+    var g = S.guest, signed = !!S.auth.user && S.auth.status === "guest";
+    if (S.auth.user && S.auth.profile && ROLE_RANK[S.auth.profile.role]) return '<section class="auth-page"><div class="auth-card"><p class="eyebrow">TEAM ACCOUNT</p><h1>You are signed in to the team system.</h1><p class="small muted mt-3">Your current account has ' + esc(ROLE_LABEL[S.auth.profile.role] || S.auth.profile.role) + ' access. Use the staff portal to open your workspace.</p><div class="mt-6">' + btn("Open staff portal", { href: "#/staff" }) + ' ' + btn("Sign out", { v: "outline", act: "guest-logout" }) + '</div></div></section>';
+    if (S.auth.user && S.auth.status === "loading") return '<section class="auth-page"><div class="auth-card"><p class="eyebrow">GUEST ACCOUNT</p><h1>Loading your details…</h1><p class="small muted mt-3">Connecting securely to your saved guest profile.</p></div></section>';
+    if (signed) return '<section class="auth-page"><div class="auth-card"><p class="eyebrow">YOUR JUMEIRAH PALMS ACCOUNT</p><h1>Welcome back.</h1><p class="small muted mt-2">Your guest details are saved securely and can be filled into future reservation requests.</p><form data-form="guest-profile" class="auth-form mt-6" novalidate>' +
+      field({ label: "Full name", req: true, path: "guest.name", ac: "name" }) + field({ label: "Email address", type: "email", path: "guest.email", ac: "email" }) +
+      '<div class="form-grid cols-2">' + field({ label: "Phone number", type: "tel", path: "guest.phone", ac: "tel" }) + field({ label: "WhatsApp number", type: "tel", path: "guest.whatsapp", ac: "tel" }) + '</div>' +
+      field({ label: "Country", path: "guest.country", ac: "country-name" }) + (g.err ? '<p class="err-text" role="alert">' + esc(g.err) + '</p>' : '') +
+      '<div class="flex flex-wrap gap-3">' + btn(g.busy ? "Saving…" : "Save guest details", { type: "submit", disabled: g.busy }) + btn("Continue booking", { v: "outline", href: "#/booking" }) + btn("Sign out", { v: "ghost", act: "guest-logout" }) + '</div></form></div></section>';
+    var signup = g.mode === "signup";
+    return '<section class="auth-page"><div class="auth-card"><a class="auth-back" href="#/">← Back to Jumeirah Palms</a><p class="eyebrow">GUEST ACCOUNT · NYALI</p><h1>' + (signup ? 'Create your guest account.' : 'Welcome back.') + '</h1><p class="small muted mt-2">' + (signup ? 'Save your details once and make future reservation requests faster.' : 'Sign in to use your saved guest details when making a reservation.') + '</p>' + authProviderButtons("guest") + authDivider() +
+      '<form data-form="' + (signup ? 'guest-signup' : 'guest-login') + '" class="auth-form" novalidate>' +
+      (signup ? field({ label: "Full name", req: true, path: "guest.name", ac: "name", err: g.errName }) : '') +
+      field({ label: "Email address", req: true, type: "email", path: "guest.email", ac: "email" }) +
+      (signup ? '<div class="form-grid cols-2">' + field({ label: "Phone number", type: "tel", path: "guest.phone", ac: "tel" }) + field({ label: "WhatsApp number", type: "tel", path: "guest.whatsapp", ac: "tel" }) + '</div>' + field({ label: "Country", path: "guest.country", ac: "country-name" }) : '') +
+      field({ label: "Password", req: true, type: "password", path: "guest.password", ac: signup ? "new-password" : "current-password", err: g.errPassword, hint: signup ? "Use at least 8 characters." : "" }) +
+      (g.err ? '<p class="err-text" role="alert">' + esc(g.err) + '</p>' : '') + btn(g.busy ? "Please wait…" : (signup ? "Create guest account" : "Sign in"), { type: "submit", size: "lg", block: true, disabled: g.busy }) +
+      '</form><p class="auth-switch">' + (signup ? 'Already registered? <a href="#/account" data-act="guest-mode" data-mode="login">Sign in</a>' : 'New to Jumeirah Palms? <a href="#/account" data-act="guest-mode" data-mode="signup">Create an account</a>') + '</p><p class="auth-privacy">Your profile is private to your account. It is used to prefill your own booking details.</p></div></section>';
+  }
+  function teamAccessPage() {
+    var a = S.staff.apply, signed = !!S.auth.user;
+    if (signed && S.auth.profile && ROLE_RANK[S.auth.profile.role]) { location.hash = "#/staff"; return connecting(); }
+    return '<section class="auth-page auth-team-page"><div class="auth-card"><a class="auth-back" href="#/staff">← Back to team sign in</a><p class="eyebrow">TEAM ACCESS APPLICATION</p><h1>Request resort access.</h1><p class="small muted mt-2">Create your sign-in or use Google, Apple, Microsoft or Facebook. Every new team account stays locked until an administrator or owner approves it.</p>' +
+      (signed ? '<div class="auth-account-hint">Signed in as <b>' + esc(S.auth.user.email || '') + '</b>. Submit your requested access level below.</div>' : authProviderButtons("team")) +
+      (!signed ? authDivider() : '') + '<form data-form="team-register" class="auth-form mt-6" novalidate>' +
+      field({ label: "Full name", req: true, path: "staff.apply.name", ac: "name" }) +
+      (signed ? '<p class="auth-prefilled">Account email: <b>' + esc(S.auth.user.email || '') + '</b></p>' : field({ label: "Work email address", req: true, type: "email", path: "staff.apply.email", ac: "email" })) +
+      field({ label: "Requested role", tag: "select", path: "staff.apply.role", opts: [["staff", "Staff / worker"], ["admin", "Administrator"], ["owner", "Owner"]] }) +
+      (!signed ? field({ label: "Create password", req: true, type: "password", path: "staff.apply.password", ac: "new-password", hint: "At least 8 characters. Your account remains inactive until approval." }) : '') +
+      (a.err ? '<p class="err-text" role="alert">' + esc(a.err) + '</p>' : '') + btn(a.busy ? "Submitting request…" : (signed ? "Submit access request" : "Create account & request access"), { type: "submit", block: true, size: "lg", disabled: a.busy }) +
+      '</form><p class="auth-privacy">Submitting a request does not grant access. Admins may approve staff accounts; admin and owner roles require owner approval.</p></div></section>';
+  }
+
+  /* ---- login / gates ---- */
+  function connecting() { return '<section class="s-login"><div class="s-login-card text-center">' + logo("dark") + '<p class="small muted mt-6" role="status">Connecting to the secure reservations system…</p></div></section>'; }
+  function staffUnavailable() { return '<section class="s-login"><div class="s-login-card"><div class="s-login-logo">' + logo("dark") + '</div><p class="eyebrow">SECURE TEAM ACCESS</p><h1>Portal temporarily unavailable</h1><p class="small muted mt-3">The secure sign-in service could not be reached. Staff, admin and owner access is disabled until Firebase Authentication reconnects. This protects private resort information.</p><div class="mt-6">' + notice("Check the Firebase configuration and network connection, then reload this page. The public guest website remains available.") + '</div><div class="mt-6">' + btn("Try again", { act: "staff-retry" }) + ' <a class="btn btn-outline" href="#/">Guest website</a></div></div></section>'; }
+  function staffLogin() {
+    var st = S.staff;
+    return '<section class="s-login"><div class="s-login-card"><div class="s-login-logo">' + logo("dark") + '</div><p class="eyebrow">SECURE TEAM ACCESS</p><h1>Welcome back.</h1><p class="small muted mt-2">Sign in with your authorised resort account. Your assigned role automatically opens the correct workspace.</p>' +
+      authProviderButtons("staff") + authDivider() +
+      '<form data-form="staff-login" novalidate class="mt-6" style="display:grid;gap:16px">' +
+      field({ label: "Work email", type: "email", path: "staff.email", ac: "username" }) +
+      field({ label: "Password", type: "password", path: "staff.pass", err: st.err, ac: "current-password" }) +
+      btn(S.auth.busy ? "Signing in…" : "Sign in", { type: "submit", block: true, size: "lg", disabled: S.auth.busy }) + "</form>" +
+      '<p class="xs mt-4"><a href="#" data-act="staff-reset" class="gold-deep-text" style="text-decoration:underline">Forgot your password?</a></p>' +
+      '<p class="auth-switch">New team member? <a href="#/team-access">Request an account</a></p>' +
+      '<div class="mt-6">' + notice("Staff, administrator and owner accounts are activated only after approval by the authorised management team.") + '</div><p class="xs mt-6 text-center"><a href="#/">← Back to the guest website</a></p></div></section>';
+  }
+  function pendingTeamApproval() {
+    var r = S.auth.request || {};
+    return '<section class="s-login"><div class="s-login-card"><div class="s-login-logo">' + logo("dark") + '</div><p class="eyebrow">APPLICATION RECEIVED</p><h1>Awaiting approval.</h1><p class="small muted mt-3" style="line-height:1.75">Your team account has been created, but it cannot open the resort workspace until an administrator or owner reviews your request.</p><div class="auth-request-summary"><span>Account</span><b>' + esc(S.auth.user && S.auth.user.email || r.email || '') + '</b><span>Requested access</span><b>' + esc(ROLE_LABEL[r.requestedRole] || r.requestedRole || 'Team member') + '</b><span>Application status</span><b class="auth-status-pending">Pending review</b></div><p class="small muted mt-5">You can sign out and return later. Once approved, sign in again with the same account.</p><div class="mt-6">' + btn("Sign out", { v: "outline", act: "staff-logout" }) + ' <a class="btn btn-gold" href="#/">Guest website</a></div></div></section>';
+  }
+  var RULES_TEXT = "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    function signedIn() {\n      return request.auth != null;\n    }\n\n    function userPath(uid) {\n      return /databases/$(database)/documents/users/$(uid);\n    }\n\n    function hasProfile() {\n      return signedIn() && exists(userPath(request.auth.uid));\n    }\n\n    function profile() {\n      return get(userPath(request.auth.uid)).data;\n    }\n\n    function active() {\n      return hasProfile() && profile().active == true;\n    }\n\n    function role() {\n      return active() ? profile().role : '';\n    }\n\n    function isStaff() {\n      return active() && role() in ['staff', 'admin', 'owner'];\n    }\n\n    function isAdmin() {\n      return active() && role() in ['admin', 'owner'];\n    }\n\n    function isOwner() {\n      return active() && role() == 'owner';\n    }\n\n    function validTeamRole(value) {\n      return value in ['staff', 'admin', 'owner'];\n    }\n\n    match /guestProfiles/{uid} {\n      // Guest profile data is private to that guest, even from resort management.\n      allow read, create, update, delete: if signedIn() && request.auth.uid == uid;\n    }\n\n    match /teamRequests/{uid} {\n      // An applicant can request access only for their own authenticated account.\n      allow create: if signedIn()\n                    && request.auth.uid == uid\n                    && request.resource.data.uid == uid\n                    && request.resource.data.status == 'pending'\n                    && validTeamRole(request.resource.data.requestedRole)\n                    && request.resource.data.email is string\n                    && request.resource.data.email.size() > 3\n                    && request.resource.data.email.size() < 255\n                    && request.resource.data.name is string\n                    && request.resource.data.name.size() > 0\n                    && request.resource.data.name.size() < 120;\n\n      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());\n\n      // An applicant may resubmit only after a previous request was rejected.\n      allow update: if (\n                      signedIn()\n                      && request.auth.uid == uid\n                      && resource.data.status == 'rejected'\n                      && request.resource.data.status == 'pending'\n                      && validTeamRole(request.resource.data.requestedRole)\n                      && request.resource.data.diff(resource.data).affectedKeys()\n                           .hasOnly(['uid', 'name', 'email', 'requestedRole', 'provider', 'status', 'createdAt', 'updatedAt'])\n                    )\n                    || (\n                      isOwner()\n                      && request.resource.data.status in ['approved', 'rejected']\n                      && request.resource.data.diff(resource.data).affectedKeys()\n                           .hasOnly(['status', 'approvedRole', 'approvedAt', 'approvedBy', 'reviewedAt', 'reviewedBy', 'updatedAt'])\n                      && (request.resource.data.status != 'approved'\n                          || request.resource.data.approvedRole == resource.data.requestedRole)\n                    )\n                    || (\n                      isAdmin()\n                      && resource.data.requestedRole == 'staff'\n                      && request.resource.data.status in ['approved', 'rejected']\n                      && request.resource.data.diff(resource.data).affectedKeys()\n                           .hasOnly(['status', 'approvedRole', 'approvedAt', 'approvedBy', 'reviewedAt', 'reviewedBy', 'updatedAt'])\n                      && (request.resource.data.status != 'approved'\n                          || request.resource.data.approvedRole == 'staff')\n                    );\n\n      allow delete: if isOwner();\n    }\n\n    match /users/{uid} {\n      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());\n\n      // The owner may bootstrap or assign any role. Admin-created accounts are\n      // provisioned by the callable Cloud Function; request approvals are atomic.\n      allow create: if isOwner()\n                    || (\n                      isAdmin()\n                      && request.resource.data.role == 'staff'\n                      && getAfter(/databases/$(database)/documents/teamRequests/$(uid)).data.status == 'approved'\n                      && getAfter(/databases/$(database)/documents/teamRequests/$(uid)).data.approvedRole == 'staff'\n                      && getAfter(/databases/$(database)/documents/teamRequests/$(uid)).data.approvedBy == request.auth.uid\n                    );\n\n      allow update: if isOwner()\n                    || (\n                      isAdmin()\n                      && resource.data.role == 'staff'\n                      && request.resource.data.role == 'staff'\n                      && request.resource.data.diff(resource.data).affectedKeys()\n                           .hasOnly(['active', 'name'])\n                    );\n\n      allow delete: if isOwner();\n    }\n\n    match /bookings/{id} {\n      // Public guests may submit a pending request; it is not a confirmed booking.\n      allow create: if request.resource.data.status == 'pending'\n                    && request.resource.data.reference == id\n                    && request.resource.data.guest.fullName is string\n                    && request.resource.data.guest.fullName.size() < 120;\n\n      allow read: if isStaff();\n\n      // Staff can process operational fields. Financial and pricing changes are\n      // restricted to administrators and the owner.\n      allow update: if isAdmin()\n                    || (\n                      isStaff()\n                      && request.resource.data.diff(resource.data).affectedKeys()\n                           .hasOnly(['status', 'notes', 'updatedAt'])\n                    );\n\n      allow delete: if isAdmin();\n    }\n\n    match /enquiries/{id} {\n      allow create: if request.resource.data.status == 'new'\n                    && request.resource.data.message is string\n                    && request.resource.data.message.size() < 2000;\n\n      allow read: if isStaff();\n\n      allow update: if isAdmin()\n                    || (\n                      isStaff()\n                      && request.resource.data.diff(resource.data).affectedKeys()\n                           .hasOnly(['status', 'updatedAt'])\n                    );\n\n      allow delete: if isAdmin();\n    }\n\n    match /activity/{id} {\n      allow create: if isStaff();\n      allow read: if isAdmin();\n    }\n\n    match /settings/{doc} {\n      allow read: if true;\n      allow write: if isAdmin();\n    }\n  }\n}";
   function noAccess() {
-    var u = S.auth.user || {};
-    return '<section class="s-login"><div class="s-login-card" style="max-width:640px"><div class="s-login-logo">' + logo("dark") + '</div><h1>Access not set up</h1>' +
-      '<p class="small mt-3" style="line-height:1.7">You are signed in as <b>' + esc(u.email) + '</b>, but this account has no staff profile yet' + (S.auth.err ? " (" + esc(S.auth.err) + ")" : "") + '. Ask an existing administrator or owner to create your account. Only the very first owner profile needs a one-time bootstrap in Firebase:</p>' +
-      '<pre class="s-pre">Firestore → users → document ID: ' + esc(u.uid || "") + '\n  email: "' + esc(u.email || "") + '"\n  name:  "Your name"\n  role:  "owner"\n  active: true</pre>' +
-      '<details class="mt-4"><summary class="small" style="cursor:pointer;font-weight:600">Firestore security rules to publish</summary><pre class="s-pre" style="max-height:260px;overflow:auto">' + esc(RULES_TEXT) + '</pre></details>' +
-      '<div class="flex flex-wrap gap-3 mt-6">' + btn("Retry", { act: "staff-retry" }) + btn("Sign out", { v: "outline", act: "staff-logout" }) + "</div></div></section>";
+    var u = S.auth.user || {}, req = S.auth.request || null;
+    if (req && req.status === "pending") return pendingTeamApproval();
+    var rejected = req && req.status === "rejected";
+    return '<section class="s-login"><div class="s-login-card" style="max-width:640px"><div class="s-login-logo">' + logo("dark") + '</div><p class="eyebrow">SECURE TEAM ACCESS</p><h1>' + (rejected ? 'Request needs review.' : 'Team access not approved.') + '</h1>' +
+      '<p class="small mt-3" style="line-height:1.7">You are signed in as <b>' + esc(u.email || '') + '</b>, but this account does not currently have an active resort role. A Google or Apple sign-in alone never grants staff, admin or owner access.</p>' +
+      (S.auth.err ? '<p class="xs muted mt-2">' + esc(S.auth.err) + '</p>' : '') +
+      '<div class="mt-6">' + notice(rejected ? 'Your previous request was declined. You may submit a new request for management review.' : 'Submit a team access request. An administrator can approve staff access; administrator and owner roles require owner approval.') + '</div>' +
+      '<div class="flex flex-wrap gap-3 mt-6"><a class="btn btn-gold" href="#/team-access">' + (rejected ? 'Submit another request' : 'Request team access') + '</a>' + btn("Sign out", { v: "outline", act: "staff-logout" }) + '</div>' +
+      '<details class="mt-5"><summary class="small" style="cursor:pointer;font-weight:600">Initial owner setup</summary><p class="xs muted mt-3">For the first deployment only, the project owner must create the first authorised owner profile directly in Firebase Console (Firestore collection <b>users</b>, document ID equal to the owner Firebase Auth UID, role <b>owner</b>, active <b>true</b>). Normal team registrations use the approval queue.</p></details>' +
+      '</div></section>';
   }
 
   /* ---- lists ---- */
@@ -4027,14 +4331,16 @@ body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom))
     var list = staffFiltered();
     if (S.staff.tab === "reservations") {
       if (!list.length) return '<div class="s-empty">' + icon("calendar") + "<p><b>No reservation requests" + (S.staff.filter !== "all" || S.staff.q ? " match" : " yet") + '.</b></p><p class="small muted">New requests from the guest website appear here instantly.</p></div>';
-      return '<div class="s-table"><div class="s-row s-head"><span>Reference</span><span>Guest</span><span>Accommodation</span><span>Stay</span><span>Total / paid</span><span>Status</span><span></span></div>' +
+      var managementView = staffRank() >= 2;
+      return '<div class="s-table"><div class="s-row s-head"><span>Reference</span><span>Guest</span><span>Accommodation</span><span>Stay</span><span>' + (managementView ? 'Total / paid' : 'Guest contact') + '</span><span>Status</span><span></span></div>' +
         list.map(function (b) {
           var a = findAcc(b.accommodationId), n = nightsBetween(b.checkIn, b.checkOut), paid = paidOf(b);
+          var fifth = managementView ? '<span data-l="Total / paid">' + kes(b.estimatedTotal) + "<small>" + (paid ? "Paid " + kes(paid) : "No payment yet") + "</small></span>" : '<span data-l="Guest contact">' + esc(b.guest.phone || "Not supplied") + "<small>" + esc(b.guest.email || "") + "</small></span>";
           return '<div class="s-row' + (b.status === "pending" ? " is-new" : "") + '"><span data-l="Reference"><b>' + esc(b.reference) + '</b><small>' + fmtStamp(b.createdAt) + '</small></span>' +
             '<span data-l="Guest"><b>' + esc(b.guest.fullName) + "</b><small>" + esc(b.guest.phone) + "</small></span>" +
             '<span data-l="Accommodation">' + esc(a ? a.name : b.accommodationId) + "<small>" + b.rooms + " room" + (b.rooms > 1 ? "s" : "") + " · " + b.adults + "A " + b.children + "C</small></span>" +
             '<span data-l="Stay">' + formatDate(b.checkIn) + " → " + formatDate(b.checkOut) + "<small>" + n + " night" + (n > 1 ? "s" : "") + "</small></span>" +
-            '<span data-l="Total / paid">' + kes(b.estimatedTotal) + "<small>" + (paid ? "Paid " + kes(paid) : "No payment yet") + "</small></span><span data-l=\"Status\">" + badge(b.status, STATUS[b.status]) + "</span>" +
+            fifth + '<span data-l="Status">' + badge(b.status, STATUS[b.status]) + "</span>" +
             '<span class="s-act">' + btn("Open", { v: "dark", size: "sm", act: "staff-open", attrs: ' data-id="' + esc(b.reference) + '"' }) + "</span></div>";
         }).join("") + "</div>";
     }
@@ -4062,21 +4368,53 @@ body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom))
       return '<li><button type="button" data-act="staff-open" data-id="' + esc(b.reference) + '"><span><b>' + esc(b.guest.fullName) + "</b><small>" + esc(a ? a.name : "") + " · " + formatDate(b.checkIn, { day: "numeric", month: "short" }) + " → " + formatDate(b.checkOut, { day: "numeric", month: "short" }) + "</small></span>" + badge(b.status, STATUS[b.status]) + "</button></li>";
     }).join("") + "</ul>";
   }
-  function dashboardHtml() {
+  function operationsDashboardHtml() {
     var bs = Data.listBookings(), es = Data.listEnquiries(), today = todayISO();
-    var act = bs.filter(function (b) { return b.status !== "cancelled"; });
     var pending = bs.filter(function (b) { return b.status === "pending"; });
-    var arr = bs.filter(function (b) { return b.status === "confirmed" && b.checkIn === today; });
-    var dep = bs.filter(function (b) { return (b.status === "confirmed" || b.status === "completed") && b.checkOut === today; });
+    var arrivals = bs.filter(function (b) { return b.status === "confirmed" && b.checkIn === today; });
+    var departures = bs.filter(function (b) { return (b.status === "confirmed" || b.status === "completed") && b.checkOut === today; });
     var inhouse = bs.filter(function (b) { return b.status === "confirmed" && b.checkIn <= today && b.checkOut > today; });
-    var outstanding = bs.filter(function (b) { return b.status === "confirmed" || b.status === "completed"; }).reduce(function (s, b) { return s + balanceOf(b); }, 0);
-    var newEnq = es.filter(function (x) { return x.status === "new"; }).length;
-    var stats = [["Pending requests", pending.length], ["Arrivals today", arr.length], ["Departures today", dep.length], ["In house", inhouse.length], ["New enquiries", newEnq], ["Balances due", kes(outstanding), true]];
-    return '<div class="s-stats s-stats-6">' + stats.map(function (x) { return '<div class="s-stat"><p class="eyebrow">' + x[0] + '</p><p class="n"' + (x[2] ? ' style="font-size:1.6rem;padding-top:8px"' : "") + ">" + x[1] + "</p></div>"; }).join("") + "</div>" +
-      '<div class="s-grid-3 mt-6"><section class="s-panel"><h3>Awaiting confirmation</h3>' + miniList(pending.slice().reverse(), "Nothing waiting. 🎉") + "</section>" +
-      '<section class="s-panel"><h3>Arrivals today</h3>' + miniList(arr, "No confirmed arrivals today.") + "</section>" +
-      '<section class="s-panel"><h3>Departures today</h3>' + miniList(dep, "No departures today.") + "</section></div>" +
-      '<p class="xs muted mt-6">' + act.length + " active booking" + (act.length === 1 ? "" : "s") + " in the system · " + (Data.live() ? "Connected to live database" : "Local demo data") + "</p>";
+    var newEnquiries = es.filter(function (x) { return x.status === "new"; });
+    var stats = [["Awaiting confirmation", pending.length, "calendar-clock"], ["Arrivals today", arrivals.length, "log-in"], ["Departures today", departures.length, "log-out"], ["Guests in house", inhouse.length, "bed-double"], ["New guest messages", newEnquiries.length, "message-circle"]];
+    return '<div class="ops-summary-grid">' + stats.map(function (x) { return '<article class="ops-stat"><span class="ops-stat-icon">' + icon(x[2]) + '</span><p>' + x[0] + '</p><b>' + x[1] + '</b></article>'; }).join("") + '</div>' +
+      '<div class="s-grid-2 mt-6"><section class="s-panel ops-panel"><div class="ops-panel-heading"><div><p class="eyebrow">NEEDS ATTENTION</p><h3>Reservations to review</h3></div><button type="button" class="ops-text-link" data-act="staff-tab" data-id="reservations">Open reservations →</button></div>' + miniList(pending.slice().reverse(), "No reservation requests are waiting for confirmation.") + '</section>' +
+      '<section class="s-panel ops-panel"><div class="ops-panel-heading"><div><p class="eyebrow">GUEST COMMUNICATION</p><h3>New enquiries</h3></div><button type="button" class="ops-text-link" data-act="staff-tab" data-id="enquiries">Open inbox →</button></div>' +
+      (newEnquiries.length ? '<ul class="ops-enquiry-list">' + newEnquiries.slice(0, 5).map(function (x) { return '<li><span><b>' + esc(x.name) + '</b><small>' + esc(x.type || "General enquiry") + ' · ' + fmtStamp(x.createdAt) + '</small></span><button type="button" data-act="staff-tab" data-id="enquiries">Review</button></li>'; }).join("") + '</ul>' : '<p class="small muted">No new guest messages.</p>') + '</section></div>' +
+      '<div class="s-grid-2 mt-6"><section class="s-panel ops-panel"><div class="ops-panel-heading"><div><p class="eyebrow">CHECK-IN DESK</p><h3>Arrivals today</h3></div></div>' + miniList(arrivals, "No confirmed arrivals today.") + '</section>' +
+      '<section class="s-panel ops-panel"><div class="ops-panel-heading"><div><p class="eyebrow">CHECK-OUT DESK</p><h3>Departures today</h3></div></div>' + miniList(departures, "No departures scheduled today.") + '</section></div>' +
+      '<div class="ops-shift-note"><span>' + icon("clipboard-check") + '</span><div><b>Front desk reminder</b><p>Review guest details, confirm availability before changing a request to confirmed, and keep reservation notes up to date for the next shift.</p></div></div>';
+  }
+  function managementDashboardHtml() {
+    var bs = Data.listBookings(), es = Data.listEnquiries(), today = todayISO();
+    var active = bs.filter(function (b) { return b.status !== "cancelled"; });
+    var pending = bs.filter(function (b) { return b.status === "pending"; });
+    var arrivals = bs.filter(function (b) { return b.status === "confirmed" && b.checkIn === today; });
+    var departures = bs.filter(function (b) { return (b.status === "confirmed" || b.status === "completed") && b.checkOut === today; });
+    var inhouse = bs.filter(function (b) { return b.status === "confirmed" && b.checkIn <= today && b.checkOut > today; });
+    var newEnquiries = es.filter(function (x) { return x.status === "new"; }).length;
+    var stats = [["Active reservations", active.length], ["Awaiting review", pending.length], ["Arrivals today", arrivals.length], ["Departures today", departures.length], ["In-house stays", inhouse.length], ["New enquiries", newEnquiries]];
+    return '<div class="s-stats s-stats-6 management-stats">' + stats.map(function (x) { return '<div class="s-stat"><p class="eyebrow">' + x[0] + '</p><p class="n">' + x[1] + '</p></div>'; }).join("") + '</div>' +
+      '<div class="s-grid-2 mt-6"><section class="s-panel"><p class="eyebrow">RESERVATIONS</p><h3>Awaiting confirmation</h3>' + miniList(pending.slice().reverse(), "Nothing waiting for review.") + '</section>' +
+      '<section class="s-panel"><p class="eyebrow">DAILY OPERATIONS</p><h3>Arrivals & departures</h3>' + miniList(arrivals.concat(departures).slice(0, 6), "No arrivals or departures scheduled today.") + '</section></div>' +
+      '<div class="management-shortcuts mt-6"><button type="button" data-act="staff-tab" data-id="team"><span>' + icon("users") + '</span><b>Team access</b><small>Manage staff accounts and permissions</small></button><button type="button" data-act="staff-tab" data-id="rates"><span>' + icon("sliders-horizontal") + '</span><b>Rates & availability</b><small>Review accommodation pricing</small></button><button type="button" data-act="staff-tab" data-id="activity"><span>' + icon("clipboard-list") + '</span><b>Activity log</b><small>Review operational changes</small></button></div>';
+  }
+  function ownerBoardHtml() {
+    var bs = Data.listBookings(), es = Data.listEnquiries(), today = todayISO();
+    var valid = bs.filter(function (b) { return b.status === "confirmed" || b.status === "completed"; });
+    var confirmedValue = valid.reduce(function (sum, b) { return sum + (Number(b.estimatedTotal) || 0); }, 0);
+    var collected = valid.reduce(function (sum, b) { return sum + paidOf(b); }, 0);
+    var balance = valid.reduce(function (sum, b) { return sum + balanceOf(b); }, 0);
+    var pending = bs.filter(function (b) { return b.status === "pending"; });
+    var inhouse = valid.filter(function (b) { return b.status === "confirmed" && b.checkIn <= today && b.checkOut > today; });
+    var arrivals = valid.filter(function (b) { return b.status === "confirmed" && b.checkIn === today; });
+    var newEnquiries = es.filter(function (x) { return x.status === "new"; }).length;
+    var stats = [["Confirmed booking value · est.", kes(confirmedValue), "wallet"], ["Payments recorded", kes(collected), "landmark"], ["Estimated balance", kes(balance), "scale"], ["Active stays today", String(inhouse.length), "bed-double"], ["Awaiting confirmation", String(pending.length), "calendar-clock"], ["New enquiries", String(newEnquiries), "messages-square"]];
+    return '<section class="owner-executive-banner"><div><p class="owner-kicker">JUMEIRAH PALMS · EXECUTIVE OFFICE</p><h2>Business at a glance.</h2><p>Property performance, reservation health and operating priorities in one place.</p></div><div class="owner-banner-date"><span>REPORTING DATE</span><b>' + formatDate(today, { day: "numeric", month: "long", year: "numeric" }) + '</b><small>' + (Data.live() ? 'Live database connected' : 'Database connection unavailable') + '</small></div></section>' +
+      '<div class="owner-kpi-grid">' + stats.map(function (x) { return '<article class="owner-kpi"><span>' + icon(x[2]) + '</span><p>' + x[0] + '</p><b>' + x[1] + '</b></article>'; }).join("") + '</div>' +
+      '<div class="owner-board-grid mt-6"><section class="s-panel owner-panel"><div class="owner-panel-head"><div><p class="eyebrow">REVENUE & COLLECTIONS</p><h3>Financial position</h3></div><button type="button" class="owner-link" data-act="staff-tab" data-id="insights">Full analytics →</button></div><div class="owner-finance-lines"><div><span>Confirmed booking value (estimate)</span><b>' + kes(confirmedValue) + '</b></div><div><span>Payments recorded by the team</span><b>' + kes(collected) + '</b></div><div><span>Estimated remaining balance</span><b>' + kes(balance) + '</b></div></div><p class="owner-footnote">Booking values are website estimates, not audited accounting revenue. Reconcile payments against the resort’s financial records.</p></section>' +
+      '<section class="s-panel owner-panel"><div class="owner-panel-head"><div><p class="eyebrow">MANAGEMENT PRIORITIES</p><h3>Reservations needing attention</h3></div><button type="button" class="owner-link" data-act="staff-tab" data-id="reservations">Review queue →</button></div>' + miniList(pending.slice().reverse(), "No pending requests at the moment.") + '</section></div>' +
+      '<div class="s-grid-2 mt-6"><section class="s-panel owner-panel"><p class="eyebrow">PROPERTY OPERATIONS</p><h3>Arrivals today</h3>' + miniList(arrivals, "No confirmed arrivals today.") + '</section>' +
+      '<section class="s-panel owner-panel"><p class="eyebrow">OWNER CONTROLS</p><h3>Business administration</h3><div class="owner-control-list"><button data-act="staff-tab" data-id="team"><span>' + icon("users") + '</span>People & access <i>→</i></button><button data-act="staff-tab" data-id="rates"><span>' + icon("sliders-horizontal") + '</span>Pricing & inventory <i>→</i></button><button data-act="staff-tab" data-id="activity"><span>' + icon("clipboard-list") + '</span>Audit trail <i>→</i></button></div></section></div>';
   }
 
   /* ---- calendar ---- */
@@ -4146,12 +4484,27 @@ body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom))
       var n = 0; all.forEach(function (b) { if (b.accommodationId === a.id && (b.status === "confirmed" || b.status === "completed")) { eachNight(b.checkIn, b.checkOut).forEach(function (night) { if (night >= start && night < end) n += (b.rooms || 1) ? 1 : 0; }); } });
       return { label: a.name, value: n };
     });
-    var kpis = [["Confirmed revenue", kes(revenue)], ["Collected", kes(collected)], ["Outstanding", kes(outstanding)], ["Avg. booking value", valid.length ? kes(revenue / valid.length) : "—"], ["Avg. stay", valid.length ? (nights / valid.length).toFixed(1) + " nights" : "—"], ["Request → confirmed", rate + "%"]];
-    return '<div class="flex items-center justify-between gap-3 flex-wrap"><div><h3 class="serif" style="font-size:1.8rem">Owner insights</h3><p class="xs muted">Figures use website estimates and payments recorded by staff. Period applies to the date a request was received.</p></div><div class="pills sm">' +
+    var kpis = [["Confirmed booking value · est.", kes(revenue)], ["Payments recorded", kes(collected)], ["Estimated balance", kes(outstanding)], ["Avg. booking value", valid.length ? kes(revenue / valid.length) : "—"], ["Avg. stay", valid.length ? (nights / valid.length).toFixed(1) + " nights" : "—"], ["Request → confirmed", rate + "%"]];
+    return '<div class="flex items-center justify-between gap-3 flex-wrap"><div><h3 class="serif" style="font-size:1.8rem">Executive performance</h3><p class="xs muted">Booking values are estimates and payments are staff-entered records. These figures are operational indicators, not audited accounts.</p></div><div class="pills sm">' +
       [["30", "30 days"], ["90", "90 days"], ["365", "12 months"], ["all", "All time"]].map(function (p) { return '<button type="button" class="pill" aria-selected="' + (period === p[0]) + '" data-act="period" data-id="' + p[0] + '">' + p[1] + "</button>"; }).join("") + "</div></div>" +
       '<div class="s-stats s-stats-6 mt-5">' + kpis.map(function (k) { return '<div class="s-stat"><p class="eyebrow">' + k[0] + '</p><p class="n" style="font-size:1.55rem;padding-top:8px">' + k[1] + "</p></div>"; }).join("") + "</div>" +
-      '<div class="s-grid-2 mt-6"><section class="s-panel"><h3>Revenue by check-in month</h3>' + barChart(months) + "</section><section class=\"s-panel\"><h3>Booking status</h3>" + donut(segs) + "</section></div>" +
-      '<div class="s-grid-2 mt-6"><section class="s-panel"><h3>Revenue by accommodation</h3>' + (revenue ? hbars(byUnit, kes) : '<p class="small muted">No confirmed revenue in this period yet.</p>') + "</section><section class=\"s-panel\"><h3>Booked nights, next 30 days</h3>" + hbars(booked, function (v) { return v + " night" + (v === 1 ? "" : "s"); }) + "</section></div>";
+      '<div class="s-grid-2 mt-6"><section class="s-panel"><h3>Booking value by check-in month</h3>' + barChart(months) + "</section><section class=\"s-panel\"><h3>Booking status</h3>" + donut(segs) + "</section></div>" +
+      '<div class="s-grid-2 mt-6"><section class="s-panel"><h3>Booking value by accommodation</h3>' + (revenue ? hbars(byUnit, kes) : '<p class="small muted">No confirmed revenue in this period yet.</p>') + "</section><section class=\"s-panel\"><h3>Booked nights, next 30 days</h3>" + hbars(booked, function (v) { return v + " night" + (v === 1 ? "" : "s"); }) + "</section></div>";
+  }
+
+  /* ---- approval queue: no team account is active before this explicit review ---- */
+  function approvalsHtml() {
+    var requests = Data.listTeamRequests().filter(function (r) { return r.status === "pending"; });
+    var isOwner = staffRole() === "owner";
+    if (!Data.live()) return '<div class="s-empty"><p><b>Access approvals need the live database.</b></p><p class="small muted">Reconnect Firebase to review team applications.</p></div>';
+    var rows = requests.length ? requests.map(function (r) {
+      var role = r.requestedRole || "staff", canApprove = isOwner || (staffRole() === "admin" && role === "staff");
+      var actions = canApprove
+        ? '<div class="approval-actions">' + btn('Approve ' + (isOwner ? (ROLE_LABEL[role] || 'role') : 'staff'), { size: 'sm', act: 'approve-team', attrs: ' data-id="' + esc(r.uid) + '"' }) + btn('Reject', { v: 'outline', size: 'sm', act: 'reject-team', attrs: ' data-id="' + esc(r.uid) + '"' }) + '</div>'
+        : '<span class="auth-owner-only">Owner approval required</span>';
+      return '<article class="approval-row"><div class="approval-person"><span class="team-avatar">' + esc((r.name || r.email || '?').trim().charAt(0).toUpperCase()) + '</span><div><b>' + esc(r.name || 'Name not supplied') + '</b><small>' + esc(r.email || '') + '</small><small>Applied ' + fmtStamp(r.createdAt) + '</small></div></div><div class="approval-role"><span>Requested access</span><b>' + esc(ROLE_LABEL[role] || role) + '</b></div>' + actions + '</article>';
+    }).join('') : '<div class="s-empty"><p><b>No applications waiting.</b></p><p class="small muted">New team access requests will appear here for review.</p></div>';
+    return '<section class="approval-page"><header class="team-page-head"><div><p class="eyebrow">PEOPLE & ACCESS · REVIEW QUEUE</p><h3 class="serif">Team access requests</h3><p class="small muted">Verify each applicant before activating their resort account. Approval creates their role profile and unlocks the relevant workspace.</p></div><span class="team-count">' + requests.length + ' pending</span></header><div class="approval-list">' + rows + '</div><p class="auth-privacy">Admins may approve Staff / worker applications. Only the owner may approve Administrator or Owner access.</p></section>';
   }
 
   /* ---- team / rates / activity ---- */
@@ -4238,41 +4591,95 @@ body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom))
     return '<ul class="s-log">' + list.slice(0, 120).map(function (a) { return "<li><span class=\"xs muted\">" + fmtStamp(a.at) + "</span><span><b>" + esc(a.by) + "</b> <span class=\"s-badge s-role\">" + esc(ROLE_LABEL[a.role] || a.role) + "</span> " + esc(a.action) + (a.ref ? " <b>" + esc(a.ref) + "</b>" : "") + (a.detail ? " · " + esc(a.detail) : "") + "</span></li>"; }).join("") + "</ul>";
   }
 
-  /* ---- portal shell ---- */
+  /* ---- role-specific portal shells ---- */
+  function portalIntro(role, tab) {
+    var copy = {
+      staff: {
+        dashboard: ["TODAY AT THE RESORT", "Your operations desk", "Reservations, arrivals and guest requests that need the team’s attention."],
+        reservations: ["FRONT DESK", "Reservations", "Review requests, confirm availability and keep each guest journey moving."],
+        calendar: ["ROOM COORDINATION", "Occupancy calendar", "See confirmed stays across the resort’s accommodation units."],
+        enquiries: ["GUEST SERVICES", "Guest enquiries", "Respond to customer questions and keep the inbox clear."],
+        chat: ["GUEST COMMUNICATION", "Client conversations", "Prepare replies and continue guest conversations through WhatsApp."]
+      },
+      admin: {
+        dashboard: ["MANAGEMENT CONSOLE", "Operations overview", "Supervise the daily running of the resort, team activity and reservation flow."],
+        reservations: ["RESERVATION CONTROL", "All reservations", "Review guest requests, confirmation status, payment records and booking details."],
+        calendar: ["INVENTORY CONTROL", "Occupancy calendar", "Monitor booked dates across the accommodation catalogue."],
+        enquiries: ["GUEST RELATIONS", "Enquiry management", "Monitor guest requests and service responses."],
+        chat: ["GUEST COMMUNICATION", "Client conversations", "Coordinate customer replies and follow-ups."],
+        team: ["PEOPLE & ACCESS", "Team management", "Manage staff accounts and day-to-day access."],
+        approvals: ["PEOPLE & ACCESS", "Access approvals", "Review new team applications before granting access."],
+        rates: ["COMMERCIAL SETTINGS", "Rates & pricing", "Maintain the public accommodation rates and seasonal pricing."],
+        activity: ["OPERATIONAL OVERSIGHT", "Activity log", "Review recent changes made by the resort team."]
+      },
+      owner: {
+        dashboard: ["OWNER’S OFFICE", "Executive business board", "A consolidated view of commercial performance, guest activity and management priorities."],
+        reservations: ["REVENUE OPERATIONS", "Reservation portfolio", "Review all guest requests, booking values, recorded payments and balances."],
+        calendar: ["ASSET PERFORMANCE", "Occupancy calendar", "Review confirmed demand and booked nights across the property."],
+        enquiries: ["GUEST EXPERIENCE", "Guest relations", "Monitor demand signals and customer communication."],
+        chat: ["GUEST COMMUNICATION", "Client conversations", "Review and coordinate customer conversations."],
+        insights: ["BUSINESS INTELLIGENCE", "Executive analytics", "Performance indicators built from reservation estimates and payment records."],
+        team: ["ORGANISATION", "People & access", "Control team structure, account status and privileged roles."],
+        approvals: ["GOVERNANCE", "Access approvals", "Review and authorise new account requests across the organisation."],
+        rates: ["COMMERCIAL STRATEGY", "Pricing & inventory", "Control seasonal pricing and accommodation settings."],
+        activity: ["GOVERNANCE", "Audit trail", "Review the record of management and operational changes."]
+      }
+    };
+    var entry = (copy[role] && copy[role][tab]) || copy[role].dashboard;
+    var date = new Date().toLocaleDateString("en-KE", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    return '<section class="portal-intro"><div><p class="portal-intro-kicker">' + entry[0] + '</p><h1>' + entry[1] + '</h1><p>' + entry[2] + '</p></div><div class="portal-date"><span>' + (role === "owner" ? "BUSINESS DATE" : "TODAY") + '</span><b>' + date + '</b></div></section>';
+  }
+  function portalNavLabel(tab, role) {
+    var labels = {
+      owner: { insights: "Executive analytics", team: "People & access", approvals: "Access approvals", rates: "Pricing strategy", activity: "Audit trail" },
+      admin: { team: "Team & permissions", approvals: "Access approvals", rates: "Rates & availability", activity: "Activity log" },
+      staff: { dashboard: "My shift", reservations: "Reservations", calendar: "Room calendar", enquiries: "Guest enquiries", chat: "Client chat" }
+    };
+    var original = STAFF_TABS.filter(function (x) { return x[0] === tab; })[0];
+    return labels[role] && labels[role][tab] || (original ? original[1] : tab);
+  }
   function pStaff() {
     var mode = staffMode();
     if (mode === "wait") return connecting();
-    if (mode === "local") { if (!localAuthed()) return staffLogin(true); }
-    else {
-      if (S.auth.status === "loading") return connecting();
-      if (!S.auth.user) return staffLogin(false);
-      if (S.auth.status === "noaccess") return noAccess();
-    }
-    var st = S.staff, rank = staffRank(), bs = Data.listBookings(), es = Data.listEnquiries();
+    if (mode === "unavailable") return staffUnavailable();
+    if (S.auth.status === "loading") return connecting();
+    if (!S.auth.user) return staffLogin();
+    if (S.auth.status === "pending") return pendingTeamApproval();
+    if (S.auth.status === "noaccess") return noAccess();
+
+    var st = S.staff, role = staffRole(), rank = staffRank(), bs = Data.listBookings(), es = Data.listEnquiries();
+    if (!ROLE_RANK[role]) return noAccess();
     seen.sig = JSON.stringify([bs, es]); seen.b = bs.length; seen.e = es.length;
     var tabs = STAFF_TABS.filter(function (t) { return rank >= t[3]; });
     if (!tabs.some(function (t) { return t[0] === st.tab; })) st.tab = "dashboard";
-    var pend = bs.filter(function (b) { return b.status === "pending"; }).length, newEnq = es.filter(function (x) { return x.status === "new"; }).length;
-    document.title = (pend + newEnq ? "(" + (pend + newEnq) + ") " : "") + "Staff Portal | " + SITE.name;
-    var counts = { reservations: pend, enquiries: newEnq };
+    var pending = bs.filter(function (b) { return b.status === "pending"; }).length;
+    var newEnq = es.filter(function (x) { return x.status === "new"; }).length;
+    var counts = { reservations: pending, enquiries: newEnq, approvals: Data.listTeamRequests().filter(function (r) { return r.status === "pending"; }).length };
     var body = "";
-    if (st.tab === "dashboard") body = dashboardHtml();
+    if (st.tab === "dashboard") body = role === "owner" ? ownerBoardHtml() : (role === "admin" ? managementDashboardHtml() : operationsDashboardHtml());
     else if (st.tab === "reservations") body = listTools([["all", "All"], ["pending", "Pending"], ["confirmed", "Confirmed"], ["completed", "Completed"], ["cancelled", "Cancelled"]]);
     else if (st.tab === "enquiries") body = listTools([["all", "All"], ["new", "New"], ["replied", "Replied"], ["closed", "Closed"]]);
     else if (st.tab === "chat") body = clientChatHtml();
     else if (st.tab === "calendar") body = calendarHtml();
-    else if (st.tab === "insights") body = insightsHtml();
-    else if (st.tab === "team") body = teamHtml();
-    else if (st.tab === "rates") body = ratesHtml();
-    else if (st.tab === "activity") body = activityHtml();
+    else if (st.tab === "insights" && role === "owner") body = insightsHtml();
+    else if (st.tab === "team" && rank >= 2) body = teamHtml();
+    else if (st.tab === "approvals" && rank >= 2) body = approvalsHtml();
+    else if (st.tab === "rates" && rank >= 2) body = ratesHtml();
+    else if (st.tab === "activity" && rank >= 2) body = activityHtml();
+    else body = role === "owner" ? ownerBoardHtml() : (role === "admin" ? managementDashboardHtml() : operationsDashboardHtml());
+
+    document.title = (pending + newEnq ? "(" + (pending + newEnq) + ") " : "") + (role === "owner" ? "Owner Board" : role === "admin" ? "Management Console" : "Operations Desk") + " | " + SITE.name;
     var notif = "Notification" in window && Notification.permission === "default";
-    return '<div class="staff"><header class="s-top on-dark"><div class="s-top-in">' + logo("light") + '<span class="s-tag">Staff portal</span><span class="s-live" title="Receiving orders in real time"><i></i>' + (Data.live() ? "Live" : "Demo") + '</span><span style="flex:1"></span>' +
-      '<span class="s-who"><b>' + esc(staffName()) + '</b><span class="s-badge s-role s-role-' + esc(staffRole()) + '">' + esc(ROLE_LABEL[staffRole()] || "") + "</span></span>" +
+    var portalLabel = role === "owner" ? "Executive board" : role === "admin" ? "Management console" : "Operations desk";
+    var portalClass = role === "owner" ? "staff-portal--executive" : role === "admin" ? "staff-portal--management" : "staff-portal--operations";
+    var nav = tabs.map(function (t) {
+      return '<button type="button" data-act="staff-tab" data-id="' + t[0] + '"' + (st.tab === t[0] ? ' aria-current="page"' : "") + '>' + icon(t[2]) + '<span>' + esc(portalNavLabel(t[0], role)) + '</span>' + (counts[t[0]] ? '<em>' + counts[t[0]] + '</em>' : '') + '</button>';
+    }).join("");
+    return '<div class="staff staff-portal ' + portalClass + '"><header class="s-top on-dark"><div class="s-top-in">' + logo("light") + '<span class="s-tag">' + portalLabel + '</span><span class="s-live" title="Firebase live database connection"><i></i>' + (Data.live() ? "Live" : "Connecting") + '</span><span class="portal-top-spacer"></span>' +
+      '<span class="s-who"><b>' + esc(staffName()) + '</b><span class="s-badge s-role s-role-' + esc(role) + '">' + esc(ROLE_LABEL[role] || "") + '</span></span>' +
       (notif ? btn(icon("bell") + " Alerts", { v: "outline-light", size: "sm", act: "staff-notify" }) : "") +
-      btn("Guest site", { v: "outline-light", size: "sm", href: "#/" }) + btn("Sign out", { v: "gold", size: "sm", act: "staff-logout" }) + "</div></header>" +
-      '<div class="s-shell"><nav class="s-side" aria-label="Portal sections">' + tabs.map(function (t) {
-        return '<button type="button" data-act="staff-tab" data-id="' + t[0] + '"' + (st.tab === t[0] ? ' aria-current="page"' : "") + ">" + icon(t[2]) + "<span>" + t[1] + "</span>" + (counts[t[0]] ? '<em>' + counts[t[0]] + "</em>" : "") + "</button>";
-      }).join("") + (rank >= 2 || staffMode() === "local" ? '<hr><button type="button" data-act="staff-export">' + icon("receipt") + "<span>Export CSV</span></button>" : "") + '</nav><main class="s-main" id="staff-main">' + body + "</main></div></div>";
+      btn("Guest site", { v: "outline-light", size: "sm", href: "#/" }) + btn("Sign out", { v: "gold", size: "sm", act: "staff-logout" }) + '</div></header>' +
+      '<div class="s-shell"><nav class="s-side" aria-label="' + portalLabel + ' navigation">' + nav + (rank >= 2 ? '<hr><button type="button" data-act="staff-export">' + icon("download") + '<span>Export bookings</span></button>' : '') + '</nav><main class="s-main" id="staff-main">' + portalIntro(role, st.tab) + '<div class="portal-content">' + body + '</div></main></div></div>';
   }
 
   /* ---- booking modal, payments, receipts ---- */
@@ -4297,8 +4704,11 @@ body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom))
   }
   function confirmationWhatsapp(b) {
     var a = findAcc(b.accommodationId), n = nightsBetween(b.checkIn, b.checkOut);
-    return ["Hello " + b.guest.fullName + ", this is Jumeirah Palms & Resort.", "Your reservation " + b.reference + " is *" + (STATUS[b.status] || b.status).toUpperCase() + "*.", (a ? a.name : "") + ", " + formatDate(b.checkIn) + " to " + formatDate(b.checkOut) + " (" + n + " night" + (n > 1 ? "s" : "") + ").",
-      "Total: " + kes(b.estimatedTotal) + (paidOf(b) ? " · Paid: " + kes(paidOf(b)) + " · Balance: " + kes(balanceOf(b)) : ""), "Check-in from 12:00 PM. We look forward to hosting you!"].join("\n");
+    var lines = ["Hello " + b.guest.fullName + ", this is Jumeirah Palms & Resort.", "Your reservation " + b.reference + " is *" + (STATUS[b.status] || b.status).toUpperCase() + "*.", (a ? a.name : "") + ", " + formatDate(b.checkIn) + " to " + formatDate(b.checkOut) + " (" + n + " night" + (n > 1 ? "s" : "") + ")."];
+    if (staffRank() >= 2) lines.push("Total: " + kes(b.estimatedTotal) + (paidOf(b) ? " · Paid: " + kes(paidOf(b)) + " · Balance: " + kes(balanceOf(b)) : ""));
+    else lines.push("Our reservations team will share the payment instructions and any final details with you separately.");
+    lines.push("Check-in from 12:00 PM. We look forward to hosting you!");
+    return lines.join("\n");
   }
   function printReceipt(ref) {
     var b = Data.listBookings().filter(function (x) { return x.reference === ref; })[0]; if (!b) return;
@@ -4320,19 +4730,19 @@ body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom))
     var next = { pending: [["confirmed", "Confirm", "gold"], ["cancelled", "Cancel", "outline"]], confirmed: [["completed", "Mark completed", "gold"], ["cancelled", "Cancel", "outline"]], completed: [["pending", "Reopen", "outline"]], cancelled: [["pending", "Reopen", "outline"]] }[b.status] || [];
     var pay = m.pay || (m.pay = { amount: "", method: "M-Pesa", ref: "" });
     var contactPhone = g.whatsapp || g.phone;
-    return modalShell("Request " + b.reference, "", '<div class="flex items-center gap-3 flex-wrap">' + badge(b.status, STATUS[b.status]) + '<span class="xs muted">Estimate (not a confirmed price): <b>' + kes(b.estimatedTotal) + "</b></span></div>" +
+    return modalShell("Request " + b.reference, "", '<div class="flex items-center gap-3 flex-wrap">' + badge(b.status, STATUS[b.status]) + (staffRank() >= 2 ? '<span class="xs muted">Estimate (not a confirmed price): <b>' + kes(b.estimatedTotal) + "</b></span>" : '<span class="xs muted">Guest reservation · operational review</span>') + "</div>" +
       '<dl class="kv mt-5">' + rows.map(function (r) { return '<div><dt class="eyebrow">' + r[0] + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("") + "</dl>" +
       (g.specialRequests ? '<p class="small mt-4" style="border:1px solid rgba(22,22,22,.1);border-radius:16px;padding:14px"><span class="eyebrow" style="display:block">Special requests</span>' + esc(g.specialRequests) + "</p>" : "") +
       '<div class="flex flex-wrap gap-2 mt-6">' + next.map(function (x) { return btn(x[1], { v: x[2], act: "staff-status", attrs: ' data-id="' + esc(b.reference) + '" data-v="' + x[0] + '"' }); }).join("") +
       btn("WhatsApp guest", { v: "teal", href: waTo(contactPhone, confirmationWhatsapp(b)), ext: true }) + btn("Email guest", { v: "outline", href: "mailto:" + g.email + "?subject=" + encodeURIComponent("Your reservation " + b.reference + " – Jumeirah Palms & Resort") }) + "</div>" +
-      '<section class="s-pay mt-8"><h3 class="serif" style="font-size:1.5rem">Payments &amp; receipt</h3><div class="s-pay-sum"><div><span class="eyebrow">Total</span><b>' + kes(b.estimatedTotal) + "</b></div><div><span class=\"eyebrow\">Paid</span><b>" + kes(paid) + "</b></div><div><span class=\"eyebrow\">Balance</span><b" + (bal ? ' style="color:var(--red)"' : "") + ">" + kes(bal) + "</b></div></div>" +
+      (staffRank() >= 2 ? '<section class="s-pay mt-8"><h3 class="serif" style="font-size:1.5rem">Payments &amp; receipt</h3><div class="s-pay-sum"><div><span class="eyebrow">Total</span><b>' + kes(b.estimatedTotal) + "</b></div><div><span class=\"eyebrow\">Paid</span><b>" + kes(paid) + "</b></div><div><span class=\"eyebrow\">Balance</span><b" + (bal ? ' style="color:var(--red)"' : "") + ">" + kes(bal) + "</b></div></div>" +
       ((b.payments || []).length ? '<ul class="s-paylist">' + b.payments.map(function (p) { return "<li><span>" + fmtStamp(p.at) + " · " + esc(p.method) + (p.ref ? " · " + esc(p.ref) : "") + ' <small class="muted">by ' + esc(p.by || "staff") + "</small></span><b>" + kes(p.amount) + "</b></li>"; }).join("") + "</ul>" : '<p class="xs muted mt-3">No payments recorded yet.</p>') +
       '<div class="s-payform"><div class="field"><label for="pay-a">Amount (KES)</label><input id="pay-a" type="number" min="1" step="1" inputmode="numeric" data-bind="modal.pay.amount" value="' + esc(pay.amount) + '" placeholder="e.g. 10000"></div>' +
       field({ label: "Method", tag: "select", path: "modal.pay.method", opts: PAY_METHODS.map(function (x) { return [x, x]; }) }) + field({ label: "Reference (optional)", path: "modal.pay.ref", ph: "M-Pesa code, receipt no…" }) + btn("Record payment", { act: "staff-pay", attrs: ' data-id="' + esc(b.reference) + '"' }) + "</div>" +
       '<p class="xs muted mt-2">Recording a payment only logs money you have already received. No card or M-Pesa charge is made here.</p>' +
       '<div class="flex flex-wrap gap-2 mt-4">' + btn(icon("printer") + " Print receipt", { v: "dark", size: "sm", act: "staff-print", attrs: ' data-id="' + esc(b.reference) + '"' + ((b.payments || []).length ? "" : " disabled") }) +
       btn(icon("message-circle") + " Send receipt on WhatsApp", { v: "teal", size: "sm", href: (b.payments || []).length ? waTo(contactPhone, receiptWhatsapp(b)) : "#", ext: true, attrs: (b.payments || []).length ? "" : ' aria-disabled="true" tabindex="-1" style="opacity:.5;pointer-events:none"' }) +
-      btn("Email receipt", { v: "outline", size: "sm", href: "mailto:" + g.email + "?subject=" + encodeURIComponent("Receipt " + receiptNo(b) + " – Jumeirah Palms & Resort") + "&body=" + encodeURIComponent(receiptWhatsapp(b).replace(/\*/g, "")) }) + "</div></section>" +
+      btn("Email receipt", { v: "outline", size: "sm", href: "mailto:" + g.email + "?subject=" + encodeURIComponent("Receipt " + receiptNo(b) + " – Jumeirah Palms & Resort") + "&body=" + encodeURIComponent(receiptWhatsapp(b).replace(/\*/g, "")) }) + "</div></section>" : '') +
       '<div class="mt-6">' + field({ label: "Internal staff note", tag: "textarea", path: "modal.notes", ph: "Visible to staff only…" }) + '<div class="mt-2">' + btn("Save note", { v: "outline", size: "sm", act: "staff-save-note" }) + "</div></div>", true);
   }
 
@@ -4363,16 +4773,81 @@ body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom))
     if (/user-disabled/.test(c)) return "This account has been disabled.";
     return "Could not sign in" + (c ? " (" + c + ")" : "") + ".";
   }
+  function friendlyAuthError(e) {
+    var c = e && e.code || "";
+    if (/email-already-in-use/.test(c)) return "This email already has an account. Sign in instead.";
+    if (/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c)) return "Incorrect email or password.";
+    if (/weak-password/.test(c)) return "Choose a password with at least 8 characters.";
+    if (/popup-closed-by-user/.test(c)) return "The sign-in window was closed before completing sign-in.";
+    if (/account-exists-with-different-credential/.test(c)) return "This email already uses another sign-in method. Sign in with that method first.";
+    if (/operation-not-allowed/.test(c)) return "This sign-in provider is not enabled in Firebase Authentication yet.";
+    if (/unauthorized-domain/.test(c)) return "This website domain is not authorised in Firebase Authentication.";
+    if (/too-many/.test(c)) return "Too many attempts. Please wait a few minutes and try again.";
+    if (/network/.test(c)) return "Network error. Check your connection.";
+    if (/user-disabled/.test(c)) return "This account has been disabled.";
+    return "Could not complete sign-in" + (c ? " (" + c + ")" : "") + ".";
+  }
+  function currentAuthName(result) { var u = result && result.user ? result.user : result; return u || S.auth.user || {}; }
+  function submitGuestIdentity(u, details) {
+    var uid = u && u.uid; if (!uid) return Promise.reject(new Error("No authenticated user was returned."));
+    var seed = { name: details.name || u.displayName || "", email: details.email || u.email || "", phone: details.phone || "", whatsapp: details.whatsapp || "", country: details.country || "Kenya", provider: (u.providerData && u.providerData[0] && u.providerData[0].providerId) || "password" };
+    return window.JPFB.getProfile(uid).then(function (teamProfile) {
+      if (teamProfile && teamProfile.active !== false && ROLE_RANK[teamProfile.role]) { S.auth.profile = teamProfile; S.auth.status = "in"; Data.startCloud(ROLE_RANK[teamProfile.role]); return null; }
+      return window.JPFB.getGuestProfile(uid).then(function (existing) {
+        var merged = Object.assign({}, existing || {}, Object.keys(seed).reduce(function (out, k) { if (seed[k] && (!existing || !existing[k])) out[k] = seed[k]; return out; }, {}));
+        return window.JPFB.saveGuestProfile(uid, merged).then(function () { applyGuestProfile(merged); S.auth.status = "guest"; return merged; });
+      });
+    });
+  }
+  function submitTeamRequest(u, details) {
+    var uid = u && u.uid; if (!uid) return Promise.reject(new Error("Sign in before submitting an access request."));
+    var role = ["staff", "admin", "owner"].includes(details.role) ? details.role : "staff";
+    var data = { name: (details.name || u.displayName || "").trim(), email: (u.email || details.email || "").trim().toLowerCase(), requestedRole: role, provider: (u.providerData && u.providerData[0] && u.providerData[0].providerId) || u.providerId || "password" };
+    if (!data.name || !data.email) return Promise.reject(new Error("Enter your name and use an account with a valid email address."));
+    return window.JPFB.createTeamRequest(uid, data).then(function (req) { S.auth.request = req; S.auth.status = "pending"; S.auth.profile = null; return req; });
+  }
+  function handleProviderAuth(provider, context) {
+    if (!fbReady()) { toast("Secure sign-in is not available. Please reload when Firebase is connected."); return; }
+    S.guest.err = null; S.guest.busy = true; S.staff.apply.err = null; S.staff.apply.busy = true; render();
+    window.JPFB.signInProvider(provider).then(function (result) {
+      var u = currentAuthName(result);
+      if (context === "guest") return submitGuestIdentity(u, { name: u.displayName, email: u.email }).then(function () {
+        S.guest.busy = false;
+        if (S.auth.profile && ROLE_RANK[S.auth.profile.role]) { location.hash = "#/staff"; toast("Team account recognised."); }
+        else { toast("Guest account signed in."); if (route.next) location.hash = "#" + route.next; else { location.hash = "#/account"; render(); } }
+      });
+      if (context === "team") {
+        // Social sign-in establishes identity only. The applicant must still
+        // review their details, choose a role and explicitly submit the request.
+        S.auth.user = { uid: u.uid, email: u.email || "", displayName: u.displayName || "", photoURL: u.photoURL || "" };
+        S.staff.apply.email = u.email || S.staff.apply.email || "";
+        S.staff.apply.name = S.staff.apply.name || u.displayName || "";
+        S.staff.apply.busy = false; S.guest.busy = false; render();
+        return;
+      }
+      // Staff login only authenticates identity; it never assigns a staff role.
+      S.staff.apply.busy = false; S.guest.busy = false; location.hash = "#/staff";
+    }).catch(function (er) {
+      var msg = friendlyAuthError(er); S.guest.err = msg; S.staff.err = msg; S.staff.apply.err = msg;
+      S.guest.busy = false; S.staff.apply.busy = false; render();
+    });
+  }
   function staffAction(act, t, e) {
     var id = t.getAttribute("data-id");
     switch (act) {
-      case "staff-tab": S.staff.tab = id; S.staff.filter = "all"; S.staff.q = ""; render(); return true;
+      case "guest-mode": S.guest.mode = t.getAttribute("data-mode") === "signup" ? "signup" : "login"; S.guest.err = null; render(); return true;
+      case "guest-open-signup": S.guest.mode = "signup"; S.guest.err = null; render(); return true;
+      case "guest-logout": window.JPFB.signOut().then(function () { S.guest.profile = null; S.guest.password = ""; location.hash = "#/account"; }).catch(function () { toast("Could not sign out. Try again."); }); return true;
+      case "staff-tab":
+        var allowedTabs = STAFF_TABS.filter(function (x) { return staffRank() >= x[3]; }).map(function (x) { return x[0]; });
+        if (!allowedTabs.includes(id)) { toast("Your account does not have access to that workspace."); return true; }
+        S.staff.tab = id; S.staff.filter = "all"; S.staff.q = ""; render(); return true;
       case "staff-filter": S.staff.filter = id; render(); return true;
       case "chat-select": S.staff.chatSelected = id; S.staff.chatMessage = ""; render(); return true;
-      case "period": S.staff.period = id; render(); return true;
+      case "period": if (staffRole() !== "owner") { toast("Executive analytics are owner-only."); return true; } S.staff.period = id; render(); return true;
       case "cal-nav": var mm = S.staff.calM + Number(t.getAttribute("data-d")), yy = S.staff.calY; if (mm < 0) { mm = 11; yy--; } if (mm > 11) { mm = 0; yy++; } S.staff.calM = mm; S.staff.calY = yy; render(); return true;
-      case "staff-logout": if (staffMode() === "cloud") { Data.stopCloud(); window.JPFB.signOut(); } else { try { sessionStorage.removeItem("jpr-staff"); } catch (x) { /* ignore */ } } S.staff.pass = ""; S.staff.tab = "dashboard"; render(); return true;
-      case "staff-retry": S.auth.status = "loading"; render(); if (S.auth.user) loadProfile(S.auth.user); return true;
+      case "staff-logout": Data.stopCloud(); if (staffMode() === "cloud") window.JPFB.signOut(); S.staff.pass = ""; S.staff.tab = "dashboard"; S.auth.profile = null; S.auth.status = "out"; render(); return true;
+      case "staff-retry": window.location.reload(); return true;
       case "staff-reset":
         e.preventDefault(); if (!S.staff.email) { S.staff.err = "Enter your email above, then select “Forgot your password?”."; render(); return true; }
         window.JPFB.resetPassword(S.staff.email).then(function () { toast("Password reset email sent (if the account exists)."); }).catch(function () { toast("Could not send reset email."); }); return true;
@@ -4387,24 +4862,44 @@ body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom))
         Data.updateBooking(id, { status: nv, updatedAt: new Date().toISOString() }); logAct("set status to " + nv, id); toast("Marked " + nv); return true;
       case "staff-save-note": Data.updateBooking(S.modal.ref, { notes: S.modal.notes, updatedAt: new Date().toISOString() }); logAct("added a note", S.modal.ref); toast("Note saved"); return true;
       case "staff-pay":
+        if (staffRank() < 2) { toast("Payment records are available to administrators and the owner only."); return true; }
         var p = S.modal.pay, amt = Math.round(Number(p.amount));
         if (!(amt > 0)) { toast("Enter a payment amount greater than 0."); return true; }
         var bk = Data.listBookings().filter(function (x) { return x.reference === id; })[0]; if (!bk) return true;
         if (amt > balanceOf(bk) && !window.confirm("This is more than the balance due (" + kes(balanceOf(bk)) + "). Record it anyway?")) return true;
         Data.updateBooking(id, { payments: (bk.payments || []).concat([{ id: "p" + Date.now(), at: new Date().toISOString(), amount: amt, method: p.method, ref: p.ref || "", by: staffName() }]), updatedAt: new Date().toISOString() });
         logAct("recorded payment " + kes(amt) + " (" + p.method + ")", id); S.modal.pay = { amount: "", method: "M-Pesa", ref: "" }; toast("Payment recorded"); return true;
-      case "staff-print": printReceipt(id); return true;
+      case "staff-print": if (staffRank() < 2) return true; printReceipt(id); return true;
       case "enq-status": Data.updateEnquiry(id, { status: t.getAttribute("data-v"), updatedAt: new Date().toISOString() }); logAct("marked enquiry " + t.getAttribute("data-v"), "", id); return true;
-      case "staff-export": exportCsv(); return true;
+      case "staff-export": if (staffRank() < 2) { toast("Export access is restricted."); return true; } exportCsv(); return true;
       case "staff-sample": e.preventDefault(); addSample(); return true;
-      case "user-toggle": window.JPFB.updateUser(t.getAttribute("data-uid"), { active: t.getAttribute("data-active") === "1" }).then(function () { logAct("changed account access", ""); toast("Updated"); }).catch(function () { toast("Not allowed or failed."); }); return true;
+      case "user-toggle": if (staffRank() < 2) { toast("Team management is restricted."); return true; } window.JPFB.updateUser(t.getAttribute("data-uid"), { active: t.getAttribute("data-active") === "1" }).then(function () { logAct("changed account access", ""); toast("Updated"); }).catch(function () { toast("Not allowed or failed."); }); return true;
+      case "approve-team": {
+        if (staffRank() < 2) { toast("Only management can approve team accounts."); return true; }
+        var request = Data.listTeamRequests().filter(function (x) { return x.uid === id; })[0];
+        if (!request) { toast("That application is no longer in the queue."); return true; }
+        if (staffRole() === "admin" && request.requestedRole !== "staff") { toast("Only the owner can approve administrator or owner access."); return true; }
+        if (!window.confirm("Approve " + (request.name || request.email) + " as " + (ROLE_LABEL[request.requestedRole] || request.requestedRole) + "?")) return true;
+        window.JPFB.approveTeamRequest(id, request, { uid: S.auth.user.uid }).then(function () { logAct("approved team access as " + request.requestedRole, id, request.email || ""); toast("Team account approved."); S.staff.tab = "approvals"; render(); }).catch(function (err) { toast("Approval failed. Check Firestore rules (" + ((err && err.code) || "error") + ")."); });
+        return true;
+      }
+      case "reject-team": {
+        if (staffRank() < 2) { toast("Only management can review team applications."); return true; }
+        var requestToReject = Data.listTeamRequests().filter(function (x) { return x.uid === id; })[0];
+        if (!requestToReject) return true;
+        if (staffRole() === "admin" && requestToReject.requestedRole !== "staff") { toast("Only the owner can reject privileged-role applications."); return true; }
+        if (!window.confirm("Reject this team access request?")) return true;
+        window.JPFB.rejectTeamRequest(id, { uid: S.auth.user.uid }).then(function () { logAct("rejected team access request", id, requestToReject.email || ""); toast("Request rejected."); render(); }).catch(function (err) { toast("Could not reject request (" + ((err && err.code) || "error") + ")."); });
+        return true;
+      }
       case "rates-save": {
+        if (staffRank() < 2) { toast("Pricing controls are restricted."); return true; }
         var out = {}; $$("[data-rate]").forEach(function (i) { var k = i.getAttribute("data-rate").split(":"); (out[k[0]] = out[k[0]] || {})[k[1]] = Math.max(0, Math.round(Number(i.value) || 0)); });
         var done = function () { applyRates(out); logAct("updated nightly rates", ""); toast("Rates saved"); render(); };
         if (Data.live()) window.JPFB.saveRates(out).then(done).catch(function () { toast("Could not save rates (check permissions)."); }); else { writeLocal("rates", out); done(); }
         return true;
       }
-      case "rates-reset": if (window.confirm("Reset all rates to the built-in defaults?")) { if (Data.live()) window.JPFB.saveRates(null).catch(function () { /* ignore */ }); writeLocal("rates", null); location.reload(); } return true;
+      case "rates-reset": if (staffRank() < 2) { toast("Pricing controls are restricted."); return true; } if (window.confirm("Reset all rates to the built-in defaults?")) { if (Data.live()) window.JPFB.saveRates(null).catch(function () { /* ignore */ }); writeLocal("rates", null); location.reload(); } return true;
     }
     return false;
   }
@@ -4415,18 +4910,34 @@ body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom))
 
   function loadProfile(u) {
     window.JPFB.getProfile(u.uid).then(function (p) {
-      if (p && p.active !== false && ROLE_RANK[p.role]) { S.auth.profile = p; S.auth.status = "in"; S.auth.err = null; Data.startCloud(ROLE_RANK[p.role]); }
-      else { S.auth.status = "noaccess"; S.auth.err = p ? (p.active === false ? "account disabled" : "invalid role") : "no profile document"; }
-      if (isStaffRoute()) render();
-    }).catch(function (err) { S.auth.status = "noaccess"; S.auth.err = (err && err.code) || "could not read profile"; if (isStaffRoute()) render(); });
+      if (p && p.active !== false && ROLE_RANK[p.role]) {
+        S.auth.profile = p; S.auth.request = null; S.auth.status = "in"; S.auth.err = null; Data.startCloud(ROLE_RANK[p.role]);
+        if (!isStaffRoute() && p.role) { /* Team members may browse the guest site without receiving guest-profile access. */ }
+      } else if (isStaffRoute()) {
+        return window.JPFB.getTeamRequest(u.uid).then(function (req) {
+          S.auth.request = req; S.auth.status = req && req.status === "pending" ? "pending" : "noaccess";
+          S.auth.err = p && p.active === false ? "account disabled" : (req && req.status === "rejected" ? "request rejected" : "account awaiting approval or access request");
+          render();
+        });
+      } else {
+        return window.JPFB.getGuestProfile(u.uid).then(function (gp) {
+          if (!gp) return window.JPFB.saveGuestProfile(u.uid, { name: u.displayName || "", email: u.email || "", phone: "", whatsapp: "", country: "Kenya", provider: u.providerId || "password" }).then(function () { return window.JPFB.getGuestProfile(u.uid); });
+          return gp;
+        }).then(function (gp) { applyGuestProfile(gp || {}); S.auth.status = "guest"; if (route.path === "/account" || route.path === "/booking") render(); });
+      }
+      if (isStaffRoute() || route.path === "/account" || route.path === "/team-access") render();
+    }).catch(function (err) {
+      if (isStaffRoute()) { S.auth.status = "noaccess"; S.auth.err = (err && err.code) || "could not read profile"; render(); }
+      else { S.auth.status = "guest"; S.guest.err = "Could not load your saved details. Please try again."; if (route.path === "/account") render(); }
+    });
   }
   function initCloud() {
     var f = window.JPFB; if (!f || !f.ready || cloudInit) return; cloudInit = true;
     f.getRates().then(function (r) { if (r) { applyRates(r); if (!isStaffRoute()) render(); } }).catch(function () { /* optional */ });
     f.onAuth(function (u) {
-      S.auth.user = u; S.auth.profile = null;
-      if (!u) { Data.stopCloud(); S.auth.status = "out"; if (isStaffRoute()) render(); return; }
-      S.auth.status = "loading"; if (isStaffRoute()) render(); loadProfile(u);
+      S.auth.user = u; S.auth.profile = null; S.auth.request = null;
+      if (!u) { Data.stopCloud(); S.auth.status = "out"; S.guest.profile = null; if (isStaffRoute() || route.path === "/account" || route.path === "/team-access") render(); return; }
+      S.auth.status = "loading"; if (isStaffRoute() || route.path === "/account" || route.path === "/team-access") render(); loadProfile(u);
     });
     if (!isStaffRoute()) render();
   }
@@ -4436,9 +4947,7 @@ body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom))
 
   /* live updates: new customer orders pop up on the staff screen */
   function staffSync() {
-    if (!isStaffRoute() || staffMode() === "wait") return;
-    if (staffMode() === "cloud" && S.auth.status !== "in") return;
-    if (staffMode() === "local" && !localAuthed()) return;
+    if (!isStaffRoute() || staffMode() !== "cloud" || S.auth.status !== "in") return;
     var b = Data.listBookings(), e = Data.listEnquiries(), sig = JSON.stringify([b, e]);
     if (seen.sig === null) { seen.sig = sig; seen.b = b.length; seen.e = e.length; if (Data.live()) render(); return; }
     if (sig === seen.sig) return;
@@ -4523,7 +5032,7 @@ body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom))
         return '<li><a href="#' + i[0] + '"' + (on ? ' aria-current="page"' : "") + ">" + icon(i[2]) + '<span>' + i[1] + '</span></a></li>';
       }).join("") +
       '<li class="jp-wa-nav-item"><a class="jp-wa-nav" href="' + esc(waUrl(DEFAULT_WA)) + '" target="_blank" rel="noopener noreferrer" aria-label="Chat with Jumeirah Palms on WhatsApp">' + icon("message-circle") + '<span>WhatsApp</span></a></li>' +
-      '<li class="jp-login-nav-item"><details class="jp-login-menu jp-login-dock"><summary aria-label="Open login options" aria-haspopup="true"><span class="jp-login-mark">' + icon("users") + '</span><span>Login</span></summary><div class="jp-login-popover"><p class="jp-login-eyebrow">CHOOSE YOUR ACCESS</p><a href="#/" class="jp-login-option"><span class="jp-login-option-icon">' + icon("compass") + '</span><span><b>Guest</b><small>Browse, enquire and reserve</small></span>' + icon("arrow-up-right") + '</a><a href="#/staff" class="jp-login-option"><span class="jp-login-option-icon">' + icon("briefcase") + '</span><span><b>Staff</b><small>Day-to-day operations</small></span>' + icon("arrow-up-right") + '</a><a href="#/staff" class="jp-login-option"><span class="jp-login-option-icon">' + icon("shield") + '</span><span><b>Admin</b><small>Management and team access</small></span>' + icon("arrow-up-right") + '</a><a href="#/staff" class="jp-login-option"><span class="jp-login-option-icon">' + icon("building") + '</span><span><b>Owner</b><small>Full property oversight</small></span>' + icon("arrow-up-right") + '</a><p class="jp-login-note">Team permissions are determined by your authorised account, not by this menu.</p></div></details></li>' +
+      '<li class="jp-login-nav-item"><details class="jp-login-menu jp-login-dock"><summary aria-label="Open login options" aria-haspopup="true"><span class="jp-login-mark">' + icon("users") + '</span><span>Login</span></summary><div class="jp-login-popover"><p class="jp-login-eyebrow">CHOOSE YOUR ACCESS</p><a href="#/account" class="jp-login-option"><span class="jp-login-option-icon">' + icon("compass") + '</span><span><b>Guest account</b><small>Sign in, create an account and save details</small></span>' + icon("arrow-up-right") + '</a><a href="#/staff" class="jp-login-option"><span class="jp-login-option-icon">' + icon("briefcase") + '</span><span><b>Staff</b><small>Day-to-day operations</small></span>' + icon("arrow-up-right") + '</a><a href="#/staff" class="jp-login-option"><span class="jp-login-option-icon">' + icon("shield") + '</span><span><b>Admin</b><small>Management and team access</small></span>' + icon("arrow-up-right") + '</a><a href="#/staff" class="jp-login-option"><span class="jp-login-option-icon">' + icon("building") + '</span><span><b>Owner</b><small>Full property oversight</small></span>' + icon("arrow-up-right") + '</a><p class="jp-login-note">New team members must apply and wait for admin or owner approval.</p><a class="jp-team-request-link" href="#/team-access">Request team access →</a></div></details></li>' +
       "</ul></nav>";
   }
   function waFabHref() {
@@ -4586,17 +5095,19 @@ body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom))
      --------------------------------------------------------- */
   var TITLES = {
     "/": SITE.defaultTitle, "/about": "About", "/accommodations": "Accommodations", "/amenities": "Amenities & Dining", "/offers": "Offers & Long-Stay", "/gallery": "Gallery",
-    "/location": "Location & Directions", "/contact": "Contact", "/faq": "Frequently Asked Questions", "/booking": "Reserve Your Stay", "/booking/summary": "Booking Request Summary", "/staff": "Staff Portal", "/privacy": "Privacy Policy", "/terms": "Terms & Conditions"
+    "/location": "Location & Directions", "/contact": "Contact", "/faq": "Frequently Asked Questions", "/booking": "Reserve Your Stay", "/booking/summary": "Booking Request Summary", "/account": "Guest Account", "/team-access": "Request Team Access", "/staff": "Staff Portal", "/privacy": "Privacy Policy", "/terms": "Terms & Conditions"
   };
   function parseRoute() {
     var h = (location.hash || "").replace(/^#/, "");
     if (!h || h.charAt(0) !== "/") return { path: "/", parts: [] };
-    var path = h.split("?")[0].replace(/\/+$/, "") || "/";
-    return { path: path, parts: path.split("/").filter(Boolean) };
+    var split = h.split("?"), path = split[0].replace(/\/+$/, "") || "/", query = new URLSearchParams(split[1] || "");
+    return { path: path, parts: path.split("/").filter(Boolean), next: query.get("next") || "" };
   }
   function pageHtml() {
     var p = route.path, parts = route.parts;
     if (p === "/") return pHome();
+    if (p === "/account") return guestAccountPage();
+    if (p === "/team-access") return teamAccessPage();
     if (parts[0] === "staff") return pStaff();
     if (parts[0] === "accommodations" && parts[1]) return pDetail(parts[1]);
     var map = { "/about": pAbout, "/accommodations": pAccommodations, "/amenities": pAmenities, "/offers": pOffers, "/gallery": pGallery, "/location": pLocation, "/contact": pContact, "/faq": pFaq, "/booking": pBooking, "/booking/summary": pSummary, "/privacy": pPrivacy, "/terms": pTerms };
@@ -4797,6 +5308,8 @@ body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom))
   }, true);
 
   document.addEventListener("click", function (e) {
+    var providerButton = e.target.closest && e.target.closest("[data-auth-provider]");
+    if (providerButton) { e.preventDefault(); handleProviderAuth(providerButton.getAttribute("data-auth-provider"), providerButton.getAttribute("data-auth-context") || "guest"); return; }
     var mact = e.target.closest("[data-mact]"); if (mact) { mapAction(mact); return; }
     var t = e.target.closest("[data-act]"); if (!t) return;
     var act = t.getAttribute("data-act"), id = t.getAttribute("data-id");
@@ -4868,6 +5381,7 @@ body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom))
   document.addEventListener("change", function (e) {
     var el = e.target;
     if (el.getAttribute && el.getAttribute("data-act-change") === "user-role") {
+      if (staffRole() !== "owner") { toast("Only the owner can change privileged roles."); render(); return; }
       window.JPFB.updateUser(el.getAttribute("data-uid"), { role: el.value }).then(function () { logAct("changed a role to " + el.value, ""); toast("Role updated"); }).catch(function () { toast("Not allowed or failed."); });
       return;
     }
@@ -4881,17 +5395,52 @@ body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom))
   document.addEventListener("submit", function (e) {
     var f = e.target.getAttribute && e.target.getAttribute("data-form"); if (!f) return;
     e.preventDefault();
-    if (f === "staff-login") {
+    if (f === "guest-login") {
+      var g = S.guest; g.err = null;
+      if (!fbReady()) { g.err = "Secure sign-in is unavailable. Reload when Firebase is connected."; render(); return; }
+      if (!EMAIL_RE.test(g.email.trim()) || !g.password) { g.err = "Enter a valid email address and password."; render(); return; }
+      g.busy = true; render();
+      window.JPFB.signIn(g.email.trim(), g.password).then(function (cred) { return submitGuestIdentity(currentAuthName(cred), {}); }).then(function () { g.busy = false; g.password = ""; if (S.auth.profile && ROLE_RANK[S.auth.profile.role]) { location.hash = "#/staff"; toast("Team account recognised."); } else { toast("Welcome back. Your saved details are ready."); if (route.next) location.hash = "#" + route.next; else { location.hash = "#/account"; render(); } } }).catch(function (er) { g.busy = false; g.err = friendlyAuthError(er); render(); });
+      return;
+    }
+    else if (f === "guest-signup") {
+      var gs = S.guest; gs.err = null;
+      if (!fbReady()) { gs.err = "Account creation needs a secure connection. Please reload when Firebase is available."; render(); return; }
+      if (!gs.name.trim()) gs.err = "Enter your full name.";
+      else if (!EMAIL_RE.test(gs.email.trim())) gs.err = "Enter a valid email address.";
+      else if (gs.password.length < 8) gs.err = "Use a password with at least 8 characters.";
+      if (gs.err) { render(); return; }
+      gs.busy = true; render();
+      window.JPFB.createAccount(gs.email.trim().toLowerCase(), gs.password).then(function (cred) { return submitGuestIdentity(currentAuthName(cred), gs); }).then(function () { gs.busy = false; gs.password = ""; toast("Your guest account is ready. Booking details will autofill."); if (route.next) location.hash = "#" + route.next; else { location.hash = "#/account"; render(); } }).catch(function (er) { gs.busy = false; gs.err = friendlyAuthError(er); render(); });
+      return;
+    }
+    else if (f === "guest-profile") {
+      var gp = S.guest; gp.err = null;
+      if (!S.auth.user || S.auth.status !== "guest") { gp.err = "Sign in again to update your guest profile."; render(); return; }
+      if (!gp.name.trim()) { gp.err = "Enter your full name."; render(); return; }
+      gp.busy = true; render();
+      window.JPFB.saveGuestProfile(S.auth.user.uid, { name: gp.name.trim(), email: gp.email.trim(), phone: gp.phone.trim(), whatsapp: gp.whatsapp.trim(), country: gp.country.trim() }).then(function () { gp.busy = false; applyGuestProfile({ name: gp.name.trim(), email: gp.email.trim(), phone: gp.phone.trim(), whatsapp: gp.whatsapp.trim(), country: gp.country.trim() }); toast("Guest details saved."); render(); }).catch(function (er) { gp.busy = false; gp.err = "Could not save your details. Check your connection and try again."; render(); });
+      return;
+    }
+    else if (f === "team-register") {
+      var ap = S.staff.apply; ap.err = null;
+      if (!fbReady()) { ap.err = "Team registration needs Firebase Authentication."; render(); return; }
+      if (!ap.name.trim()) ap.err = "Enter your full name.";
+      else if (!S.auth.user && !EMAIL_RE.test(ap.email.trim())) ap.err = "Enter a valid work email address.";
+      else if (!S.auth.user && ap.password.length < 8) ap.err = "Use a password with at least 8 characters.";
+      if (ap.err) { render(); return; }
+      ap.busy = true; render();
+      var createTeamIdentity = S.auth.user ? Promise.resolve({ user: S.auth.user }) : window.JPFB.createAccount(ap.email.trim().toLowerCase(), ap.password);
+      createTeamIdentity.then(function (cred) { return submitTeamRequest(currentAuthName(cred), ap); }).then(function () { ap.busy = false; ap.password = ""; toast("Application submitted. Access is locked until approval."); location.hash = "#/staff"; render(); }).catch(function (er) { ap.busy = false; ap.err = er && er.message && !er.code ? er.message : friendlyAuthError(er); render(); });
+      return;
+    }
+    else if (f === "staff-login") {
       var st = S.staff; st.err = null;
-      if (staffMode() === "cloud") {
-        if (!st.email || !st.pass) { st.err = "Enter your email and password."; render(); return; }
-        S.auth.busy = true; render();
-        window.JPFB.signIn(st.email.trim(), st.pass).then(function () { S.auth.busy = false; st.pass = ""; }).catch(function (er) { S.auth.busy = false; st.err = friendlyAuthError(er); render(); });
-        return;
-      }
-      if (st.pass === STAFF_PASSCODE) { try { sessionStorage.setItem("jpr-staff", "1"); } catch (x) { /* ignore */ } st.pass = ""; }
-      else st.err = "Incorrect passcode.";
-      seen.sig = null; render();
+      if (staffMode() !== "cloud") { st.err = "Secure sign-in is unavailable. Reload after Firebase reconnects."; render(); return; }
+      if (!st.email || !st.pass) { st.err = "Enter your email and password."; render(); return; }
+      S.auth.busy = true; render();
+      window.JPFB.signIn(st.email.trim(), st.pass).then(function () { S.auth.busy = false; st.pass = ""; }).catch(function (er) { S.auth.busy = false; st.err = friendlyAuthError(er); render(); });
+      return;
     }
     else if (f === "staff-user") {
       var nu = S.staff.nu, currentRole = staffRole(), allowedRole = currentRole === "owner" ? ["staff", "admin", "owner"] : (currentRole === "admin" ? ["staff"] : []);
