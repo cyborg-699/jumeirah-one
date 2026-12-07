@@ -2776,63 +2776,64 @@ body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom))
 .management-shortcuts b { font-size:.8rem; }
 .management-shortcuts small { color:#73808a; font-size:.68rem; line-height:1.5; }
 
-/* Owner board: executive dark mode with a business-first information hierarchy. */
-.staff-portal--executive { --portal-bg:#171916; --portal-surface:#222620; --portal-ink:#f4eee2; --portal-muted:#aaa99e; --portal-accent:#c5a66c; --portal-line:rgba(218,195,151,.15); background:#171916; color:#f4eee2; }
-.staff-portal--executive .s-top { background:linear-gradient(110deg,#171916,#28251e 74%,#493a28); border-bottom:1px solid rgba(218,195,151,.2); }
-.staff-portal--executive .s-tag { color:#c6b58f; border-color:rgba(218,195,151,.22); }
-.staff-portal--executive .s-live { color:#b6d6b9; }
-.staff-portal--executive .s-shell { grid-template-columns:250px minmax(0,1fr); }
-.staff-portal--executive .s-side { background:linear-gradient(180deg,#201f1a,#1b1d19); border:1px solid rgba(218,195,151,.13); border-radius:22px; padding:17px 12px; margin-top:28px; }
-.staff-portal--executive .s-side button { color:#b7b1a4; }
-.staff-portal--executive .s-side button:hover { background:rgba(197,166,108,.1); color:#f4eee2; }
-.staff-portal--executive .s-side button[aria-current="page"] { color:#1d1c17; background:linear-gradient(115deg,#d6bd86,#b4945b); box-shadow:0 9px 24px rgba(0,0,0,.22); }
-.staff-portal--executive .s-side button[aria-current="page"] .icon { color:#49371d; }
-.staff-portal--executive .s-side em { background:#312d23; color:#e0c991; }
-.staff-portal--executive .s-side hr { border-color:rgba(218,195,151,.17); }
-.staff-portal--executive .portal-intro { border-color:rgba(218,195,151,.19); }
-.staff-portal--executive .portal-intro-kicker { color:#c5a66c; }
-.staff-portal--executive .portal-intro h1 { color:#f4eee2; }
-.staff-portal--executive .portal-intro > div:first-child > p:last-child,.staff-portal--executive .portal-date { color:#aaa99e; }
-.staff-portal--executive .portal-date b { color:#e6d7b7; }
-.staff-portal--executive .s-stat,.staff-portal--executive .s-panel,.staff-portal--executive .s-card,.staff-portal--executive .s-empty { background:#222620; color:#f4eee2; border-color:rgba(218,195,151,.13); box-shadow:0 14px 38px rgba(0,0,0,.16); }
-.staff-portal--executive .s-stat { border-top-color:#c5a66c; }
-.staff-portal--executive .s-stat .eyebrow,.staff-portal--executive .s-panel .eyebrow { color:#c3a66f; }
-.staff-portal--executive .s-panel h3,.staff-portal--executive .s-mini button { color:#f4eee2; }
-.staff-portal--executive .s-mini li + li { border-color:rgba(218,195,151,.12); }
-.staff-portal--executive .s-mini li small,.staff-portal--executive .s-row small { color:#aaa99e; }
-.staff-portal--executive .s-row { background:#222620; color:#f4eee2; border-color:rgba(218,195,151,.13); }
-.staff-portal--executive .s-head { background:transparent; color:#aaa99e; border:0; }
-.staff-portal--executive .s-tools .pill[aria-selected="true"] { background:#c5a66c; border-color:#c5a66c; color:#211f19; }
-.staff-portal--executive .s-search input { background:#222620; color:#f4eee2; border-color:rgba(218,195,151,.22); }
-.staff-portal--executive .owner-executive-banner { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; padding:27px 30px; border-radius:22px; background:radial-gradient(circle at 80% 20%,rgba(197,166,108,.19),transparent 37%),linear-gradient(120deg,#28271f,#333025 70%,#51412a); border:1px solid rgba(218,195,151,.26); }
-.owner-kicker { color:#d2b77f; font-size:.59rem; font-weight:800; letter-spacing:.2em; margin-bottom:11px; }
-.staff-portal--executive .owner-executive-banner h2 { font-size:clamp(2rem,4vw,3.1rem); color:#f6eedf; }
-.staff-portal--executive .owner-executive-banner p:not(.owner-kicker) { color:#c0b9aa; font-size:.78rem; margin-top:8px; }
-.owner-banner-date { display:grid; gap:5px; text-align:right; color:#c0b9aa; }
-.owner-banner-date span { font-size:.55rem; letter-spacing:.18em; color:#c5a66c; font-weight:800; }
-.owner-banner-date b { color:#f1e4c8; font-size:.85rem; }
-.owner-banner-date small { font-size:.62rem; }
+/* Owner board: always-light executive workspace with a restrained red palette. */
+.staff-portal--executive {
+  --portal-bg:#fff7f7; --portal-surface:#fff; --portal-ink:#38272c; --portal-muted:#796b70;
+  --portal-accent:#a3364b; --portal-line:rgba(143,47,68,.15);
+  background:#fff7f7; color:#38272c;
+}
+.staff-portal--executive .s-shell { grid-template-columns:76px minmax(0,1fr); }
+.staff-portal--executive.portal-nav-expanded .s-shell { grid-template-columns:fit-content(250px) minmax(0,1fr); }
+.staff-portal--executive .portal-intro { border-color:rgba(143,47,68,.15); }
+.staff-portal--executive .portal-intro-kicker { color:#a3364b; }
+.staff-portal--executive .portal-intro h1 { color:#38272c; }
+.staff-portal--executive .portal-intro > div:first-child > p:last-child,.staff-portal--executive .portal-date { color:#796b70; }
+.staff-portal--executive .portal-date b { color:#6e2b3b; }
+.staff-portal--executive .s-stat,.staff-portal--executive .s-panel,.staff-portal--executive .s-card,.staff-portal--executive .s-empty {
+  background:#fff; color:#38272c; border:1px solid rgba(143,47,68,.13); box-shadow:0 12px 32px rgba(94,35,49,.055);
+}
+.staff-portal--executive .s-stat { border-top:3px solid #a3364b; }
+.staff-portal--executive .s-stat .eyebrow,.staff-portal--executive .s-panel .eyebrow { color:#a13d52; }
+.staff-portal--executive .s-panel h3,.staff-portal--executive .s-mini button { color:#38272c; }
+.staff-portal--executive .s-mini li + li { border-color:rgba(143,47,68,.11); }
+.staff-portal--executive .s-mini li small,.staff-portal--executive .s-row small { color:#796b70; }
+.staff-portal--executive .s-row { background:#fff; color:#38272c; border-color:rgba(143,47,68,.13); }
+.staff-portal--executive .s-head { background:transparent; color:#796b70; border:0; }
+.staff-portal--executive .s-tools .pill[aria-selected="true"] { background:#a3364b; border-color:#a3364b; color:#fff; }
+.staff-portal--executive .s-search input { background:#fff; color:#38272c; border-color:rgba(143,47,68,.2); }
+.staff-portal--executive .owner-executive-banner {
+  display:flex; align-items:flex-end; justify-content:space-between; gap:24px; padding:27px 30px; border-radius:22px;
+  background:linear-gradient(120deg,#fff0f1,#f9e5e8 62%,#f2d9de); border:1px solid rgba(143,47,68,.14);
+  box-shadow:0 14px 34px rgba(94,35,49,.07);
+}
+.staff-portal--executive .owner-kicker { color:#9b3348; font-size:.59rem; font-weight:800; letter-spacing:.2em; margin-bottom:11px; }
+.staff-portal--executive .owner-executive-banner h2 { font-size:clamp(2rem,4vw,3.1rem); color:#38272c; }
+.staff-portal--executive .owner-executive-banner p:not(.owner-kicker) { color:#76666c; font-size:.78rem; margin-top:8px; }
+.staff-portal--executive .owner-banner-date { display:grid; gap:5px; text-align:right; color:#76666c; }
+.staff-portal--executive .owner-banner-date span { font-size:.55rem; letter-spacing:.18em; color:#a3364b; font-weight:800; }
+.staff-portal--executive .owner-banner-date b { color:#532b35; font-size:.85rem; }
+.staff-portal--executive .owner-banner-date small { font-size:.62rem; }
 .owner-kpi-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:15px; }
-.owner-kpi { min-width:0; padding:17px 18px; border-radius:17px; background:linear-gradient(145deg,#252923,#20231e); border:1px solid rgba(218,195,151,.14); }
-.owner-kpi>span { width:30px; height:30px; display:grid; place-items:center; border-radius:10px; background:rgba(197,166,108,.12); color:#d0b57d; }
-.owner-kpi .icon { width:16px; height:16px; }
-.owner-kpi p { color:#aaa99e; font-size:.65rem; margin-top:11px; line-height:1.4; min-height:2.6em; }
-.owner-kpi b { display:block; color:#f4ead5; font-family:var(--font-serif); font-size:clamp(1.25rem,2vw,1.9rem); line-height:1.1; margin-top:4px; overflow-wrap:anywhere; }
+.staff-portal--executive .owner-kpi { min-width:0; padding:17px 18px; border-radius:17px; background:#fff; border:1px solid rgba(143,47,68,.13); box-shadow:0 10px 25px rgba(94,35,49,.045); }
+.staff-portal--executive .owner-kpi>span { width:30px; height:30px; display:grid; place-items:center; border-radius:10px; background:#f9e7eb; color:#a3364b; }
+.staff-portal--executive .owner-kpi .icon { width:16px; height:16px; }
+.staff-portal--executive .owner-kpi p { color:#796b70; font-size:.65rem; margin-top:11px; line-height:1.4; min-height:2.6em; }
+.staff-portal--executive .owner-kpi b { display:block; color:#422a31; font-family:var(--font-serif); font-size:clamp(1.25rem,2vw,1.9rem); line-height:1.1; margin-top:4px; overflow-wrap:anywhere; }
 .owner-board-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
 .owner-panel { border-radius:19px; }
 .owner-panel-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:10px; }
-.owner-link { color:#d3b77d; font-size:.68rem; font-weight:800; white-space:nowrap; }
-.owner-finance-lines { display:grid; margin-top:7px; }
-.owner-finance-lines>div { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:13px 0; border-top:1px solid rgba(218,195,151,.12); }
-.owner-finance-lines span { color:#aaa99e; font-size:.7rem; }
-.owner-finance-lines b { color:#efe2c7; font-size:.92rem; white-space:nowrap; }
-.owner-footnote { color:#88897f; font-size:.6rem; line-height:1.55; margin-top:9px; }
-.owner-control-list { display:grid; margin-top:8px; }
-.owner-control-list button { display:flex; align-items:center; gap:10px; padding:12px 0; border-top:1px solid rgba(218,195,151,.12); color:#eee4d0; font-size:.74rem; text-align:left; }
-.owner-control-list button>span { width:28px; height:28px; display:grid; place-items:center; border-radius:9px; background:rgba(197,166,108,.12); color:#d3b77d; }
-.owner-control-list .icon { width:15px; height:15px; }
-.owner-control-list button i { margin-left:auto; color:#c5a66c; font-style:normal; }
-.staff-portal--executive .s-badge.s-role-owner { background:#d1b779; color:#211f19; }
+.staff-portal--executive .owner-link { color:#a3364b; font-size:.68rem; font-weight:800; white-space:nowrap; }
+.staff-portal--executive .owner-finance-lines { display:grid; margin-top:7px; }
+.staff-portal--executive .owner-finance-lines>div { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:13px 0; border-top:1px solid rgba(143,47,68,.12); }
+.staff-portal--executive .owner-finance-lines span { color:#796b70; font-size:.7rem; }
+.staff-portal--executive .owner-finance-lines b { color:#422a31; font-size:.92rem; white-space:nowrap; }
+.staff-portal--executive .owner-footnote { color:#85767b; font-size:.6rem; line-height:1.55; margin-top:9px; }
+.staff-portal--executive .owner-control-list { display:grid; margin-top:8px; }
+.staff-portal--executive .owner-control-list button { display:flex; align-items:center; gap:10px; padding:12px 0; border-top:1px solid rgba(143,47,68,.12); color:#49373d; font-size:.74rem; text-align:left; }
+.staff-portal--executive .owner-control-list button>span { width:28px; height:28px; display:grid; place-items:center; border-radius:9px; background:#f9e7eb; color:#a3364b; }
+.staff-portal--executive .owner-control-list .icon { width:15px; height:15px; }
+.staff-portal--executive .owner-control-list button i { margin-left:auto; color:#a3364b; font-style:normal; }
+.staff-portal--executive .s-badge.s-role-owner { background:#f6dfe4; color:#762c3e; }
 
 @media (max-width:1100px) {
   .ops-summary-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
@@ -2908,6 +2909,211 @@ body:not(.staff-mode) { padding-bottom:calc(108px + env(safe-area-inset-bottom))
 .jp-team-request-link { display:block; text-align:center; margin-top:12px; font-size:.72rem; }
 @media(max-width:650px) { .auth-provider-grid { grid-template-columns:1fr; } .auth-card { border-radius:22px; } .auth-prefilled { align-items:flex-start; flex-wrap:wrap; } .auth-prefilled a { margin-left:24px; } .approval-row { grid-template-columns:1fr; align-items:flex-start; } .approval-actions { justify-content:flex-start; } .approval-role { padding-left:48px; } .auth-request-summary { grid-template-columns:1fr; gap:4px; } .auth-request-summary b { margin-bottom:8px; } }
 
+</style>
+
+
+<style id="jp-admin-owner-light-red-theme">
+/* ADMIN + OWNER: fixed light appearance. No dark-mode styling or dark surfaces. */
+.staff-portal--management,
+.staff-portal--executive {
+  color-scheme:light !important;
+  --portal-bg:#fff7f7 !important;
+  --portal-surface:#ffffff !important;
+  --portal-ink:#38272c !important;
+  --portal-muted:#796b70 !important;
+  --portal-accent:#a3364b !important;
+  --portal-line:rgba(143,47,68,.15) !important;
+  background:#fff7f7 !important;
+  color:#38272c !important;
+}
+.staff-portal--management .s-top,
+.staff-portal--executive .s-top,
+.staff-portal--management .s-top.on-dark,
+.staff-portal--executive .s-top.on-dark {
+  background:linear-gradient(110deg,#fffafa 0%,#fff1f3 65%,#f9e5e9 100%) !important;
+  color:#38272c !important;
+  border-bottom:1px solid rgba(143,47,68,.14) !important;
+  box-shadow:0 7px 24px rgba(93,39,52,.055) !important;
+}
+.staff-portal--management .s-top .logo.light .mark,
+.staff-portal--executive .s-top .logo.light .mark { color:#a3364b !important; }
+.staff-portal--management .s-top .logo.light .word b,
+.staff-portal--executive .s-top .logo.light .word b { color:#3e2930 !important; }
+.staff-portal--management .s-top .logo.light .word i,
+.staff-portal--executive .s-top .logo.light .word i { color:#9c4052 !important; }
+.staff-portal--management .s-tag,
+.staff-portal--executive .s-tag { color:#914052 !important; border-color:rgba(143,47,68,.2) !important; }
+.staff-portal--management .s-live,
+.staff-portal--executive .s-live { color:#557a60 !important; }
+.staff-portal--management .s-top .s-who,
+.staff-portal--executive .s-top .s-who { color:#47343a !important; }
+.staff-portal--management .s-top .s-badge.s-role,
+.staff-portal--executive .s-top .s-badge.s-role { background:#f6dfe4 !important; color:#762c3e !important; }
+.staff-portal--management .s-top .btn-outline-light,
+.staff-portal--executive .s-top .btn-outline-light { border:1px solid rgba(143,47,68,.25) !important; color:#8c3549 !important; background:#fff !important; }
+.staff-portal--management .s-top .btn-outline-light:hover,
+.staff-portal--executive .s-top .btn-outline-light:hover { background:#fae8eb !important; }
+.staff-portal--management .s-top .btn-gold,
+.staff-portal--executive .s-top .btn-gold { background:#a3364b !important; color:#fff !important; border-color:#a3364b !important; }
+
+.staff-portal--management .s-side,
+.staff-portal--executive .s-side {
+  background:rgba(255,252,252,.82) !important;
+  border:1px solid rgba(143,47,68,.15) !important;
+  box-shadow:0 16px 42px rgba(93,39,52,.08),inset 0 1px rgba(255,255,255,.95) !important;
+  backdrop-filter:blur(26px) saturate(170%) !important;
+  -webkit-backdrop-filter:blur(26px) saturate(170%) !important;
+}
+.staff-portal--management .s-side button,
+.staff-portal--executive .s-side button { color:#6f5a61 !important; }
+.staff-portal--management .s-side button:hover,
+.staff-portal--executive .s-side button:hover { color:#542b36 !important; background:rgba(250,231,235,.75) !important; }
+.staff-portal--management .s-side button[aria-current="page"],
+.staff-portal--executive .s-side button[aria-current="page"] {
+  color:#fff !important; background:linear-gradient(125deg,#8f3045,#bd5669) !important;
+  box-shadow:0 8px 20px rgba(143,47,68,.2) !important;
+}
+.staff-portal--management .s-side button[aria-current="page"] .icon,
+.staff-portal--executive .s-side button[aria-current="page"] .icon { color:#fff !important; }
+.staff-portal--management .s-side button em,
+.staff-portal--executive .s-side button em { background:#b94c61 !important; color:#fff !important; }
+.staff-portal--management .portal-nav-toggle,
+.staff-portal--executive .portal-nav-toggle { color:#87384b !important; }
+.staff-portal--management .s-side hr,
+.staff-portal--executive .s-side hr { border-color:rgba(143,47,68,.14) !important; }
+
+.staff-portal--management .portal-intro,
+.staff-portal--executive .portal-intro { border-color:rgba(143,47,68,.14) !important; }
+.staff-portal--management .portal-intro-kicker,
+.staff-portal--executive .portal-intro-kicker { color:#a3364b !important; }
+.staff-portal--management .portal-intro h1,
+.staff-portal--executive .portal-intro h1 { color:#38272c !important; }
+.staff-portal--management .portal-intro p,
+.staff-portal--executive .portal-intro p,
+.staff-portal--management .portal-date,
+.staff-portal--executive .portal-date { color:#796b70 !important; }
+.staff-portal--management .portal-date b,
+.staff-portal--executive .portal-date b { color:#6e2b3b !important; }
+
+.staff-portal--management .s-stat,
+.staff-portal--management .s-panel,
+.staff-portal--management .s-card,
+.staff-portal--management .s-empty,
+.staff-portal--management .s-row,
+.staff-portal--executive .s-stat,
+.staff-portal--executive .s-panel,
+.staff-portal--executive .s-card,
+.staff-portal--executive .s-empty,
+.staff-portal--executive .s-row {
+  background:#fff !important; color:#38272c !important;
+  border-color:rgba(143,47,68,.13) !important;
+  box-shadow:0 12px 32px rgba(93,39,52,.045) !important;
+}
+.staff-portal--management .s-stat,
+.staff-portal--executive .s-stat { border-top:3px solid #a3364b !important; }
+.staff-portal--management .s-stat .eyebrow,
+.staff-portal--management .s-panel .eyebrow,
+.staff-portal--executive .s-stat .eyebrow,
+.staff-portal--executive .s-panel .eyebrow { color:#a13d52 !important; }
+.staff-portal--management .s-panel h3,
+.staff-portal--management .s-mini button,
+.staff-portal--executive .s-panel h3,
+.staff-portal--executive .s-mini button { color:#38272c !important; }
+.staff-portal--management .s-mini li + li,
+.staff-portal--executive .s-mini li + li { border-color:rgba(143,47,68,.11) !important; }
+.staff-portal--management .s-mini li small,
+.staff-portal--management .s-row small,
+.staff-portal--executive .s-mini li small,
+.staff-portal--executive .s-row small { color:#796b70 !important; }
+.staff-portal--management .s-head,
+.staff-portal--executive .s-head { background:#fff7f8 !important; color:#80525d !important; }
+.staff-portal--management .s-tools .pill[aria-selected="true"],
+.staff-portal--executive .s-tools .pill[aria-selected="true"] { background:#a3364b !important; border-color:#a3364b !important; color:#fff !important; }
+.staff-portal--management .s-search input,
+.staff-portal--management input,
+.staff-portal--management select,
+.staff-portal--management textarea,
+.staff-portal--executive .s-search input,
+.staff-portal--executive input,
+.staff-portal--executive select,
+.staff-portal--executive textarea { background:#fff !important; color:#38272c !important; border-color:rgba(143,47,68,.2) !important; }
+.staff-portal--management .s-search input::placeholder,
+.staff-portal--executive .s-search input::placeholder { color:#a18f95 !important; }
+.staff-portal--management .btn-gold,
+.staff-portal--management .btn-dark,
+.staff-portal--management .btn-teal,
+.staff-portal--executive .btn-gold,
+.staff-portal--executive .btn-dark,
+.staff-portal--executive .btn-teal { background:#a3364b !important; color:#fff !important; border-color:#a3364b !important; }
+.staff-portal--management .btn-outline,
+.staff-portal--executive .btn-outline { color:#8f3045 !important; border-color:rgba(143,47,68,.35) !important; background:#fff !important; }
+.staff-portal--management .notice.dark,
+.staff-portal--executive .notice.dark { background:#fff1f3 !important; border-color:rgba(143,47,68,.2) !important; color:#5e3a43 !important; }
+.staff-portal--management .notice.dark .icon,
+.staff-portal--executive .notice.dark .icon { color:#a3364b !important; }
+
+.staff-portal--management .management-shortcuts button { background:#fff !important; color:#38272c !important; border-color:rgba(143,47,68,.13) !important; }
+.staff-portal--management .management-shortcuts button>span { background:#f9e7eb !important; color:#a3364b !important; }
+.staff-portal--management .management-shortcuts small { color:#796b70 !important; }
+.staff-portal--management .management-shortcuts button:hover { border-color:rgba(163,54,75,.45) !important; }
+.staff-portal--management .management-stats .s-stat { border-top-color:#a3364b !important; }
+
+.staff-portal--management .owner-executive-banner,
+.staff-portal--executive .owner-executive-banner { background:linear-gradient(120deg,#fff0f1,#f9e5e8 62%,#f2d9de) !important; border:1px solid rgba(143,47,68,.14) !important; box-shadow:0 14px 34px rgba(94,35,49,.07) !important; }
+.staff-portal--management .owner-kicker,
+.staff-portal--executive .owner-kicker { color:#9b3348 !important; }
+.staff-portal--management .owner-executive-banner h2,
+.staff-portal--executive .owner-executive-banner h2 { color:#38272c !important; }
+.staff-portal--management .owner-executive-banner p:not(.owner-kicker),
+.staff-portal--management .owner-banner-date,
+.staff-portal--executive .owner-executive-banner p:not(.owner-kicker),
+.staff-portal--executive .owner-banner-date { color:#76666c !important; }
+.staff-portal--management .owner-banner-date span,
+.staff-portal--executive .owner-banner-date span { color:#a3364b !important; }
+.staff-portal--management .owner-banner-date b,
+.staff-portal--executive .owner-banner-date b { color:#532b35 !important; }
+.staff-portal--management .owner-kpi,
+.staff-portal--executive .owner-kpi { background:#fff !important; color:#38272c !important; border-color:rgba(143,47,68,.13) !important; }
+.staff-portal--management .owner-kpi>span,
+.staff-portal--executive .owner-kpi>span,
+.staff-portal--management .owner-control-list button>span,
+.staff-portal--executive .owner-control-list button>span { background:#f9e7eb !important; color:#a3364b !important; }
+.staff-portal--management .owner-kpi p,
+.staff-portal--executive .owner-kpi p,
+.staff-portal--management .owner-finance-lines span,
+.staff-portal--executive .owner-finance-lines span { color:#796b70 !important; }
+.staff-portal--management .owner-kpi b,
+.staff-portal--executive .owner-kpi b,
+.staff-portal--management .owner-finance-lines b,
+.staff-portal--executive .owner-finance-lines b { color:#422a31 !important; }
+.staff-portal--management .owner-link,
+.staff-portal--executive .owner-link,
+.staff-portal--management .owner-control-list button i,
+.staff-portal--executive .owner-control-list button i { color:#a3364b !important; }
+.staff-portal--management .owner-finance-lines>div,
+.staff-portal--executive .owner-finance-lines>div,
+.staff-portal--management .owner-control-list button,
+.staff-portal--executive .owner-control-list button { border-color:rgba(143,47,68,.12) !important; }
+.staff-portal--management .owner-control-list button,
+.staff-portal--executive .owner-control-list button { color:#49373d !important; }
+.staff-portal--management .owner-footnote,
+.staff-portal--executive .owner-footnote { color:#85767b !important; }
+
+@media (max-width:1100px) { .staff-portal--executive .owner-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:760px) {
+  .staff-portal--management .owner-executive-banner,
+  .staff-portal--executive .owner-executive-banner { flex-direction:column; align-items:flex-start; padding:22px 20px !important; }
+  .staff-portal--management .owner-banner-date,
+  .staff-portal--executive .owner-banner-date { text-align:left; }
+}
+@media (max-width:480px) {
+  .staff-portal--management .owner-kpi-grid,
+  .staff-portal--executive .owner-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .staff-portal--management *, .staff-portal--management *::before, .staff-portal--management *::after,
+  .staff-portal--executive *, .staff-portal--executive *::before, .staff-portal--executive *::after { animation:none !important; transition:none !important; }
+}
 </style>
 
 </head>
