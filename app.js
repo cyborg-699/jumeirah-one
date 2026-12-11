@@ -132,7 +132,7 @@
     ["exterior", "The resort", "b630469837"],
     ["pool", "Pool deck", "t46"],
     ["ocean-view", "Ocean view", "t1b"],
-    ["studio", "Studio", "b629050187"],
+    ["studio", "Studio", "b630470587"],
     ["living", "Living area", "b633438387"],
     ["bedroom", "Bedroom", "aBed1"],
     ["kitchen", "Kitchen", "aKitchen"],
@@ -187,7 +187,7 @@
       description: "Open-plan luxury accommodation with a private balcony, kitchenette and pool and Indian Ocean views.",
       longDescription: "An open-plan studio designed for effortless coastal living. The living and sleeping areas flow together beneath a private balcony, with a kitchenette for light meals and views across the pool towards the Indian Ocean. Ideal for couples and solo travellers who want a refined base in Nyali.",
       filters: ["ocean-view", "pool-ocean-view"],
-      images: [im("studio", "Studio interior"), im("ocean-view", "Studio balcony view"), im("pool", "Pool view"), ix("b630470587", "Studio living space"), ix("b630470440", "Studio details")],
+      images: [im("studio", "Studio interior"), im("ocean-view", "Studio balcony view"), im("pool", "Pool view"), ix("b630470440", "Studio details"), ix("b629050187", "Studio bathroom")],
       sizeLabel: "Studio with balcony", bedrooms: "Studio (open plan)", bathrooms: "1, walk-in shower", beds: "Sleeps 2",
       capacity: 2, capacityLabel: "Up to 2 guests",
       amenities: ["Private balcony", "Kitchenette", "Pool & ocean views", "Open-plan living"],
@@ -251,11 +251,13 @@
   ];
 
   var GALLERY_CATS = ["Residences", "Resort & pool", "Ocean views", "Penthouse", "Dining"];
+  /* Add your own photos here: ["https://…/photo.jpg", "Residences", "Caption"] (categories: Residences, Resort & pool, Ocean views, Penthouse, Dining) */
+  var EXTRA_GALLERY = [];
   var GALLERY_DEFAULTS = [
     ["t21", "Resort & pool", "Pool deck facing the Indian Ocean"], ["t46", "Resort & pool", "Pool and sun loungers"],
     ["t1b", "Ocean views", "Balcony with an ocean outlook"], ["b630469837", "Resort & pool", "The resort, Nyali"],
     ["b633438387", "Residences", "Apartment with balcony"], ["b629050267", "Residences", "Oceanfront one-bedroom residence"],
-    ["b629050187", "Residences", "Studio with balcony"], ["t20", "Resort & pool", "Outdoor terrace"],
+    ["b629050187", "Residences", "Bathroom"], ["t20", "Resort & pool", "Outdoor terrace"],
     ["t22", "Ocean views", "Beachfront at Jumeirah Palms"], ["b629050840", "Residences", "Living area"],
     ["b629050308", "Residences", "Bedroom"], ["b629050278", "Residences", "Bedroom with fresh linen"],
     ["t2e1f", "Ocean views", "Sea view from the residences"], ["b630470587", "Residences", "Lounge"],
@@ -279,7 +281,7 @@
     ["aKitchen", "Penthouse", "Penthouse kitchen"], ["aBalcony", "Penthouse", "Penthouse balcony"],
     ["aBed1", "Penthouse", "Penthouse primary suite"], ["aBed2", "Penthouse", "Penthouse second suite"],
     ["aBed3", "Penthouse", "Penthouse third bedroom"], ["aLiving", "Dining", "Dining and living space"]
-  ].map(function (g, i) { return { id: "g-" + g[0], ref: IMG_SRC[g[0]], category: g[1], alt: g[2], aspect: i % 5 === 1 ? "portrait" : "landscape", builtIn: true }; });
+  ].concat(EXTRA_GALLERY).map(function (g, i) { return { id: "g-" + (IMG_SRC[g[0]] ? g[0] : "u" + i), ref: IMG_SRC[g[0]] || g[0], category: g[1], alt: g[2], aspect: i % 5 === 1 ? "portrait" : "landscape", builtIn: true }; });
   var GALLERY = []; // rebuilt by rebuildGallery() from defaults + management changes
 
   var FAQS = [
@@ -1000,12 +1002,26 @@
       '<div class="jp-gal-cta"><p>Seen a residence you like?</p>' + btn("Plan your stay", { act: "book" }) + '</div>' +
       '</div></section>';
   }
+  function lbPad(n) { return (n < 10 ? "0" : "") + n; }
+  function lbTitle(c) { var w = String(c).split(" "); return "<span>" + esc(w[0]) + "</span>" + (w.length > 1 ? " <em>" + esc(w.slice(1).join(" ")) + "</em>" : ""); }
   function lightboxHtml() {
     var list = galleryList(), n = list.length, g = list[S.lb];
     if (!g) return "";
-    return '<div class="lightbox on-dark" role="dialog" aria-modal="true" aria-label="Photo viewer"><div class="top"><p aria-live="polite">' + (S.lb + 1) + " / " + n + " · " + esc(g.category) + '</p><button type="button" data-act="lb-close" aria-label="Close viewer">' + icon("x") + "</button></div>" +
-      '<div class="stage"><button type="button" class="nav-btn l" data-act="lb-nav" data-d="-1" aria-label="Previous photo">' + icon("chevron-left") + '</button><img src="' + esc(g.src) + '" alt="' + esc(g.alt) + '"><button type="button" class="nav-btn r" data-act="lb-nav" data-d="1" aria-label="Next photo">' + icon("chevron-right") + "</button></div>" +
-      '<p class="cap">' + esc(g.alt) + '</p></div>';
+    var canFs = !!(document.fullscreenEnabled && $("#lb-root") && $("#lb-root").requestFullscreen);
+    var rail = list.map(function (x, i) {
+      return '<button type="button" class="lb2-thumb' + (i === S.lb ? " on" : "") + '" data-act="lb-go" data-i="' + i + '" aria-label="Photo ' + (i + 1) + ": " + esc(x.alt) + '"' + (i === S.lb ? ' aria-current="true"' : "") + '><img src="' + esc(x.src) + '" alt="" loading="lazy" decoding="async"></button>';
+    }).join("");
+    return '<div class="lb2 on-dark" role="dialog" aria-modal="true" aria-label="Photo viewer"><div class="lb2-panel">' +
+      '<img class="lb2-bg" src="' + esc(g.src) + '" alt="' + esc(g.alt) + '">' +
+      '<div class="lb2-shade"></div>' +
+      '<p class="lb2-brand">Jumeirah <em>Palms</em></p>' +
+      '<div class="lb2-tools">' + (canFs ? '<button type="button" data-act="lb-full" aria-label="Toggle full screen">' + icon("maximize") + "</button>" : "") + '<button type="button" class="lb2-close" data-act="lb-close" aria-label="Close viewer">' + icon("x") + "</button></div>" +
+      '<div class="lb2-title"><p class="lb2-eyebrow"><i></i>' + esc(g.category) + '</p><h2>' + lbTitle(g.category) + "</h2></div>" +
+      '<div class="lb2-info"><p class="lb2-cap">' + esc(g.alt) + '</p><span class="lb2-tag">' + esc(g.category) + '</span><a class="lb2-cta" href="#/booking" data-act="book">Reserve a stay <b>→</b></a></div>' +
+      '<div class="lb2-count" aria-live="polite"><button type="button" class="lb2-arrow" data-act="lb-nav" data-d="-1" aria-label="Previous photo">←</button>' +
+      '<div class="lb2-num"><strong>' + lbPad(S.lb + 1) + "</strong><span> / " + n + '</span><div class="lb2-bar"><i style="width:' + ((S.lb + 1) / n * 100).toFixed(2) + '%"></i></div></div>' +
+      '<button type="button" class="lb2-arrow" data-act="lb-nav" data-d="1" aria-label="Next photo">→</button></div>' +
+      '<div class="lb2-rail hide-scrollbar" aria-label="Photo thumbnails">' + rail + "</div></div></div>";
   }
 
   /* ---- location ---- */
@@ -2335,7 +2351,15 @@
     var root = $("#lb-root");
     root.innerHTML = S.lb !== null ? lightboxHtml() : "";
     document.body.style.overflow = (S.lb !== null || S.modal || S.menu) ? "hidden" : "";
-    var c = $(".lightbox .top button", root); if (c) c.focus();
+    if (S.lb === null) { if (document.fullscreenElement && document.exitFullscreen) { try { document.exitFullscreen(); } catch (e) {} } return; }
+    var c = $(".lb2-close", root); if (c) c.focus({ preventScroll: true });
+    var rail = $(".lb2-rail", root), on = $(".lb2-thumb.on", root);
+    if (rail && on) {
+      if (getComputedStyle(rail).flexDirection === "column") rail.scrollTop = on.offsetTop - (rail.clientHeight - on.offsetHeight) / 2;
+      else rail.scrollLeft = on.offsetLeft - (rail.clientWidth - on.offsetWidth) / 2;
+    }
+    var list = galleryList(), n = list.length;
+    [1, -1].forEach(function (d) { var x = list[(S.lb + d + n) % n]; if (x) { var im = new Image(); im.src = x.src; } });
   }
 
   /* ---------------------------------------------------------
@@ -2590,6 +2614,8 @@
       case "filter": S.filter = id; render(); break;
       case "galcat": S.galCat = id; render(); break;
       case "lb": S.lb = Number(t.getAttribute("data-i")); lastFocus = t; renderLightbox(); break;
+      case "lb-go": S.lb = Number(t.getAttribute("data-i")); renderLightbox(); break;
+      case "lb-full": var lr = $("#lb-root"); if (document.fullscreenElement) { document.exitFullscreen(); } else if (lr && lr.requestFullscreen) { lr.requestFullscreen().catch(function () {}); } break;
       case "lb-close": S.lb = null; renderLightbox(); if (lastFocus && lastFocus.focus) lastFocus.focus(); break;
       case "lb-nav": var n = galleryList().length; S.lb = (S.lb + Number(t.getAttribute("data-d")) + n) % n; renderLightbox(); break;
       case "faq": S.faqOpen = S.faqOpen === id ? null : id; render(); break;
@@ -2749,6 +2775,18 @@
       S.busy = false; location.hash = "#/booking/summary";
     });
   }
+
+  /* lightbox swipe */
+  (function () {
+    var x0 = null, y0 = 0, lbr = document.getElementById("lb-root");
+    if (!lbr) return;
+    lbr.addEventListener("touchstart", function (e) { if (e.target.closest(".lb2-rail") || e.touches.length !== 1) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    lbr.addEventListener("touchend", function (e) {
+      if (x0 === null || S.lb === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { var n = galleryList().length; S.lb = (S.lb + (dx < 0 ? 1 : -1) + n) % n; renderLightbox(); }
+    }, { passive: true });
+  })();
 
   /* keyboard: modal focus trap + Escape, lightbox arrows */
   document.addEventListener("keydown", function (e) {
