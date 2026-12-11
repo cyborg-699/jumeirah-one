@@ -683,7 +683,8 @@
     if (!images.length) return '<div class="carousel"></div>';
     var id = o.id || "";
     return '<div class="carousel' + (o.wide ? " r16-10" : "") + '" data-carousel="' + id + '" data-i="0" role="group" aria-roledescription="carousel" aria-label="Accommodation images">' +
-      images.map(function (im, i) { return '<img src="' + esc(im.src) + '" alt="' + esc(im.alt) + '" loading="' + (o.eager && i === 0 ? "eager" : "lazy") + '" class="' + (i === 0 ? "on" : "") + '">'; }).join("") +
+      images.map(function (im, i) { return '<img src="' + esc(im.src) + '" alt="' + esc(im.alt) + '" loading="' + (o.eager && i === 0 ? "eager" : "lazy") + '" class="' + (i === 0 ? "on" : "") + '" onerror="this.classList.add(\'bad\')">'; }).join("") +
+      (images[0].alt ? '<p class="car-cap" aria-live="polite">' + esc(images[0].alt) + "</p>" : "") +
       (images.length > 1 ?
         '<button type="button" class="arrow prev" data-act="car" data-d="-1" aria-label="Previous image">' + icon("chevron-left") + "</button>" +
         '<button type="button" class="arrow next" data-act="car" data-d="1" aria-label="Next image">' + icon("chevron-right") + "</button>" +
@@ -2556,7 +2557,10 @@
   }
   function carouselGo(car, to) {
     var imgs = $$("img", car), n = imgs.length;
+    var cur = Number(car.getAttribute("data-i")) || 0, dir = to >= cur ? 1 : -1;
     to = (to + n) % n;
+    for (var g = 0; g < n && imgs[to].classList.contains("bad"); g++) to = (to + dir + n) % n;
+    var cap = $(".car-cap", car); if (cap) cap.textContent = imgs[to].getAttribute("alt") || "";
     imgs.forEach(function (im, i) { im.classList.toggle("on", i === to); im.setAttribute("aria-hidden", String(i !== to)); });
     $$(".dots button", car).forEach(function (d, i) { d.classList.toggle("on", i === to); d.setAttribute("aria-current", String(i === to)); });
     car.setAttribute("data-i", to);
@@ -2775,6 +2779,17 @@
       S.busy = false; location.hash = "#/booking/summary";
     });
   }
+
+  /* carousel swipe */
+  (function () {
+    var x0 = null, y0 = 0, car0 = null;
+    document.addEventListener("touchstart", function (e) { car0 = e.target.closest && e.target.closest("[data-carousel]"); if (!car0 || e.touches.length !== 1) { car0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    document.addEventListener("touchend", function (e) {
+      if (!car0) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0, c = car0; car0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) carouselGo(c, (Number(c.getAttribute("data-i")) || 0) + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  })();
 
   /* lightbox swipe */
   (function () {
